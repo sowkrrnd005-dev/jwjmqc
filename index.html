@@ -666,7 +666,61 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
 
 @media(max-width:1150px){.quality-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.quality-head{flex-direction:column}.quality-source{white-space:normal}.quality-cards{grid-template-columns:1fr 1fr}.quality-issue-fields label,.quality-issue-fields label:nth-child(-n+2){grid-column:span 6}.quality-page{padding:8px 0 25px}.quality-kpi strong{font-size:21px}}
-</style></head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
+</style>
+<style id="quality-photo-prominent-layout">
+/* Only the partial-quality special-notes area; preserve other KPI sections. */
+#qualityPage .quality-issues-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:16px 0 20px}
+#qualityPage .quality-issue-entry{background:#fff;border:1px solid #d8e4f2;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(18,50,88,.08)}
+#qualityPage .quality-issue-entry-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #dde8f5;background:#f1f6fe}
+#qualityPage .quality-issue-entry-head>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
+#qualityPage .quality-issue-entry-head strong{font-size:18px;font-weight:850;color:#183e68;line-height:1.5;overflow-wrap:anywhere}
+#qualityPage .quality-issue-count{font-size:12px;font-weight:850;letter-spacing:.1px;background:#1b5ea9;color:#fff;padding:6px 10px;border-radius:8px;white-space:nowrap}
+#qualityPage .quality-issue-actions{display:flex;gap:8px;flex-shrink:0}
+#qualityPage .quality-issue-actions button{font-size:14px;font-weight:750;padding:8px 13px;border:1px solid #cadcf1;border-radius:8px;background:white;color:#28568a;cursor:pointer}
+#qualityPage .quality-issue-actions button[data-delete]{color:#b43b4b;border-color:#eebac5}
+#qualityPage .quality-issue-entry-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:24px;padding:20px;align-items:start}
+#qualityPage .quality-issue-photo-panel{min-width:0}
+#qualityPage .quality-issue-photo-heading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;color:#204b7b}
+#qualityPage .quality-issue-photo-heading strong{font-size:17px;font-weight:850}
+#qualityPage .quality-issue-photo-heading span{font-size:13px;color:#5a7490}
+#qualityPage .quality-issue-photo-gallery{display:flex;flex-direction:column;gap:10px;min-width:0}
+#qualityPage .quality-photo-feature{position:relative;display:block;width:100%;margin:0!important;border:1px solid #d6e4f4!important;border-radius:13px!important;padding:0!important;background:#101c2c!important;overflow:hidden;cursor:zoom-in;box-sizing:border-box;text-align:left}
+#qualityPage .quality-photo-feature:hover{outline:3px solid #5aa8ff;outline-offset:0}
+#qualityPage .quality-photo-feature:focus-visible{outline:3px solid #3f94e4;outline-offset:2px}
+#qualityPage .quality-photo-feature img{display:block;width:100%;height:100%;object-fit:contain;background:#0b1826}
+#qualityPage .quality-photo-feature>span{position:absolute;left:0;right:0;bottom:0;padding:11px 13px;color:#fff;background:linear-gradient(transparent,rgba(4,13,26,.90));font-weight:700;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#qualityPage .quality-photo-feature>span em{font-style:normal;font-size:12px;color:#b4ddff;float:right;margin-left:6px}
+#qualityPage .quality-photo-main{height:390px}
+#qualityPage .quality-photo-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#qualityPage .quality-photo-extra{height:155px}
+#qualityPage .quality-photo-extra>span{font-size:12px;padding:8px}
+#qualityPage .quality-photo-extra>span em{display:none}
+#qualityPage .quality-no-photo{display:grid;place-items:center;min-height:250px;padding:20px;border:1px dashed #c2d5e8;border-radius:14px;background:#f5f8fc;color:#758ba3;font-size:15px;text-align:center}
+#qualityPage .quality-issue-details{display:grid;gap:12px;margin:0;min-width:0}
+#qualityPage .quality-issue-detail{border-bottom:1px solid #e9eff6;padding:0 0 12px;min-width:0}
+#qualityPage .quality-issue-detail:last-child{border:0}
+#qualityPage .quality-issue-detail dt{font-size:13px;font-weight:800;color:#597698;margin:0 0 6px}
+#qualityPage .quality-issue-detail dd{font-size:15px;font-weight:650;color:#243f61;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#qualityPage .quality-issues-empty{padding:30px;text-align:center;color:#758ca5;background:#f7faff;border:1px dashed #cbd9ea;border-radius:12px}
+/* Larger in-form previews; close to what will appear on the saved issue card. */
+#qualityPage .quality-photo-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,220px));gap:14px}
+#qualityPage .quality-photo-card{width:100%;padding:7px;border-radius:11px}
+#qualityPage .quality-photo-card img{width:100%;height:166px;object-fit:contain;background:#12233b;border-radius:7px}
+#qualityPage .quality-photo-card span{font-size:12px}
+/* Floating photo window, not a full-screen image takeover. */
+body.quality-photo-open{overflow:hidden}
+.quality-photo-lightbox:not([hidden]){display:flex!important;position:fixed!important;inset:0!important;align-items:center!important;justify-content:center!important;background:rgba(8,17,29,.72)!important;padding:18px!important;z-index:2147483600!important}
+.quality-photo-dialog{display:flex;flex-direction:column;max-width:1100px;width:min(1100px,94vw);max-height:91vh;background:#f9fbff;border-radius:17px;box-shadow:0 28px 90px #000b;overflow:hidden;border:1px solid #8daac9}
+.quality-photo-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#112a47;color:#fff;padding:12px 17px;min-height:60px}
+.quality-photo-dialog-head strong{font-size:17px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.quality-photo-dialog .quality-photo-close{position:static!important;width:auto!important;height:auto!important;flex-shrink:0;font-size:15px!important;font-weight:800;padding:9px 14px;border-radius:8px;background:#285b91;color:white;border:1px solid #6996c4;cursor:pointer}
+.quality-photo-dialog-image{display:flex;align-items:center;justify-content:center;min-height:0;flex:1;background:#0d1725;overflow:auto;padding:10px}
+.quality-photo-dialog-image img{display:block;object-fit:contain;max-width:100%;max-height:calc(91vh - 120px);width:auto;height:auto;box-shadow:0 4px 24px #0004}
+.quality-photo-dialog-bottom{background:#f1f6fd;color:#58718b;font-size:12px;line-height:1.4;padding:8px 15px;text-align:center}
+@media(max-width:1020px){#qualityPage .quality-issue-entry-body{grid-template-columns:minmax(0,1fr);gap:18px}#qualityPage .quality-photo-main{height:360px}#qualityPage .quality-no-photo{min-height:180px}}
+@media(max-width:620px){#qualityPage .quality-issue-entry-head{padding:12px;align-items:flex-start}#qualityPage .quality-issue-entry-head strong{font-size:16px}#qualityPage .quality-issue-entry-body{padding:12px}#qualityPage .quality-photo-main{height:260px}#qualityPage .quality-photo-extra{height:100px}#qualityPage .quality-photo-extras{gap:6px}#qualityPage .quality-photo-feature>span{font-size:11px;padding:7px}#qualityPage .quality-photo-extra>span{display:none}.quality-photo-dialog{width:96vw;max-height:88vh}.quality-photo-dialog-image img{max-height:calc(88vh - 125px)}.quality-photo-dialog-head strong{font-size:14px}}
+</style>
+</head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
 <details class="jw-topnav-details jw-topnav-partial">
 <summary>▦ &nbsp; 부분별 현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
@@ -753,9 +807,7 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
   </article>
   <article class="quality-panel">
     <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
-    <div class="quality-table-scroll"><table class="quality-issues-table" aria-label="고객 유출 불량 특기사항">
-     <thead><tr><th>번호</th><th>문제점 및 원인 · 현상</th><th>처리 및 개선 현황</th><th>추진 일정</th><th>담당자</th><th>비고</th><th>첨부 사진</th><th data-edit>관리</th></tr></thead><tbody id="qualityIssuesRows"></tbody>
-    </table></div>
+    <div class="quality-issues-gallery" id="qualityIssuesRows" aria-label="고객 유출 불량 특기사항"></div>
     <form id="qualityIssueForm" class="quality-issue-form" data-edit>
       <div class="quality-form-title" id="qualityIssueFormTitle">특기사항 추가</div>
       <div class="quality-issue-fields">
@@ -774,10 +826,15 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
       <div class="quality-actions"><button class="quality-primary" type="submit" id="qualityIssueSubmit">특기사항 저장</button><button type="button" id="qualityIssueCancel" class="quality-secondary" hidden>편집 취소</button></div>
     </form>
   </article>
-  <div id="qualityPhotoLightbox" class="quality-photo-lightbox" hidden role="dialog" aria-label="첨부 사진 크게 보기" aria-modal="true">
-    <button type="button" class="quality-photo-close" id="qualityPhotoClose" aria-label="사진 닫기">×</button>
-    <img id="qualityPhotoFull" alt="첨부 사진 확대 보기" />
-    <span id="qualityPhotoCaption"></span>
+  <div id="qualityPhotoLightbox" class="quality-photo-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="qualityPhotoCaption">
+    <div class="quality-photo-dialog">
+      <header class="quality-photo-dialog-head">
+        <strong id="qualityPhotoCaption">불량사진 확대 보기</strong>
+        <button type="button" class="quality-photo-close" id="qualityPhotoClose" aria-label="사진 확대창 닫기">✕ 닫기</button>
+      </header>
+      <div class="quality-photo-dialog-image"><img id="qualityPhotoFull" alt="불량사진 확대 보기" /></div>
+      <div class="quality-photo-dialog-bottom">사진을 자세히 확인한 뒤 우측 상단의 닫기 또는 Esc 키를 누르세요.</div>
+    </div>
   </div>
 </section><div hidden="" id="customerPage"><div class="top"><div><h1 id="pageTitle">KPI 종합 대시보드</h1><p id="pageDesc">제조 품질 지표를 한눈에 확인하세요.</p></div><span class="chip">● Firebase 공유 데이터</span></div><div class="toolbar"><h2>고객 유출불량 현황</h2><div class="filters"><select aria-label="연도" id="yearFilter"></select><select aria-label="월" id="monthFilter"><option value="all">전체 월</option></select><button class="btn" id="exportBtn">엑셀 다운로드</button><button class="btn primary" id="addBtn">+ 불량 등록</button></div><div class="upload-panel"><div><strong class="unified-upload-heading">엑셀 업로드 영역</strong><div><strong id="shipmentMonthTitle">선택 월 업로드</strong><div class="hint">.xlsx / .xls 파일 · 업로드 시 선택 월 기존 내역 교체</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input accept=".xlsx,.xls" aria-label="출하 반품 엑셀 업로드" id="shipmentFile" type="file"/><button class="btn" id="cancelShipmentFile" type="button">선택 취소</button><button class="btn danger" id="removeShipmentFile" style="display:none" type="button">등록 파일 삭제</button></div></div></div><section class="grid2 customer-trend-grid">
  <div class="card process-trend-card customer-trend-card"><h3>월별 출하수량 (EA)</h3><p class="process-hint">등록된 월별 출하수량 · 정확한 수량 표시</p><div class="chart customer-trend-host" id="chart"></div></div>
@@ -1173,13 +1230,24 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
   const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
   function setPhotoStatus(message){q('qualityPhotoStatus').textContent=message}
+  let focusBeforePhoto=null;
   function lightbox(photo){
     if(!photo?.data||!photo.data.startsWith('data:image/jpeg;base64,'))return;
+    focusBeforePhoto=document.activeElement;
     q('qualityPhotoFull').src=photo.data;
-    q('qualityPhotoCaption').textContent=photo.name||'첨부 사진';
+    q('qualityPhotoFull').alt=(photo.name||'불량사진')+' 확대 보기';
+    q('qualityPhotoCaption').textContent=photo.name||'불량사진 확대 보기';
     q('qualityPhotoLightbox').hidden=false;
+    document.body.classList.add('quality-photo-open');
+    q('qualityPhotoClose').focus({preventScroll:true});
   }
-  function closeLightbox(){q('qualityPhotoLightbox').hidden=true;q('qualityPhotoFull').removeAttribute('src')}
+  function closeLightbox(){
+    q('qualityPhotoLightbox').hidden=true;
+    q('qualityPhotoFull').removeAttribute('src');
+    document.body.classList.remove('quality-photo-open');
+    if(focusBeforePhoto?.isConnected)focusBeforePhoto.focus({preventScroll:true});
+    focusBeforePhoto=null;
+  }
   q('qualityPhotoClose').onclick=closeLightbox;
   q('qualityPhotoLightbox').addEventListener('click',e=>{if(e.target===q('qualityPhotoLightbox'))closeLightbox()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('qualityPhotoLightbox').hidden)closeLightbox()});
@@ -1243,11 +1311,37 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   });
   function drawIssues(){
     const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
-    q('qualityIssuesRows').innerHTML=list.length?list.map((item,i)=>`<tr>
-      <td>${i+1}</td><td>${escape(item.problem)}</td><td>${escape(item.action)}</td><td>${escape(item.schedule)}</td><td>${escape(item.owner)}</td><td>${escape(item.note)}</td>
-      <td class="quality-thumb-cell"><div class="quality-issue-photos">${getIssuePhotos(item).length?getIssuePhotos(item).map((photo,index)=>`<button type="button" class="quality-photo-thumb" data-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name)} 크게 보기"><img src="${photo.data}" alt="첨부 사진 ${index+1}" loading="lazy" /></button>`).join(''):'<span class="quality-photo-empty">—</span>'}</div></td>
-      <td data-edit><button type="button" data-quality-edit="${escape(item.id)}">수정</button><button type="button" data-delete data-quality-delete="${escape(item.id)}">삭제</button></td>
-    </tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:#7288a2;padding:24px">등록된 특기사항이 없습니다.</td></tr>';
+    q('qualityIssuesRows').innerHTML=list.length?list.map((item,i)=>{
+      const photos=getIssuePhotos(item);
+      const photoButton=(photo,index,primary=false)=>`<button type="button" class="quality-photo-feature ${primary?'quality-photo-main':'quality-photo-extra'}" data-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name||'불량사진')} 확대해서 보기" aria-label="${index+1}번째 불량사진을 별도 창에서 확대 보기">
+          <img src="${photo.data}" alt="불량사진 ${index+1} — ${escape(photo.name||'첨부 사진')}" loading="lazy" />
+          <span>${primary?'대표 불량사진 · ':''}${escape(photo.name||'불량사진')} <em>확대 보기 ↗</em></span>
+        </button>`;
+      const gallery=photos.length?`<div class="quality-issue-photo-gallery">
+          ${photoButton(photos[0],0,true)}
+          ${photos.length>1?`<div class="quality-photo-extras">${photos.slice(1).map((photo,j)=>photoButton(photo,j+1)).join('')}</div>`:''}
+        </div>`:'<div class="quality-no-photo">첨부된 불량사진이 없습니다.</div>';
+      const detail=(label,text)=>`<div class="quality-issue-detail"><dt>${label}</dt><dd>${escape(text||'—')}</dd></div>`;
+      return `<article class="quality-issue-entry">
+        <header class="quality-issue-entry-head">
+          <div><span class="quality-issue-count">특기사항 ${i+1}</span><strong>${escape(item.problem||'불량 현황')}</strong></div>
+          <div class="quality-issue-actions" data-edit><button type="button" data-quality-edit="${escape(item.id)}">수정</button><button type="button" data-delete data-quality-delete="${escape(item.id)}">삭제</button></div>
+        </header>
+        <div class="quality-issue-entry-body">
+          <section class="quality-issue-photo-panel" aria-label="첨부된 불량사진">
+            <div class="quality-issue-photo-heading"><strong>불량사진</strong><span>${photos.length}장 · 사진 클릭 시 확대</span></div>
+            ${gallery}
+          </section>
+          <dl class="quality-issue-details">
+            ${detail('문제점 및 원인 · 현상',item.problem)}
+            ${detail('처리 및 개선 현황',item.action)}
+            ${detail('추진 일정',item.schedule)}
+            ${detail('담당자',item.owner)}
+            ${detail('비고',item.note)}
+          </dl>
+        </div>
+      </article>`;
+    }).join(''):'<div class="quality-issues-empty">등록된 특기사항이 없습니다.</div>';
     q('qualityIssueForm').hidden=!isAdmin();
   }
   function render(){
