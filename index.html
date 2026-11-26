@@ -639,16 +639,41 @@ body.jw-landing .jw-topnav-submenu button.active{background:#2859a2!important}
 .quality-issue-fields input,.quality-issue-fields textarea{width:100%;min-height:42px;border:1px solid #ccd9e9;border-radius:9px;background:#fff;padding:10px;font:inherit;color:#193b60;resize:vertical}
 .quality-actions{margin-top:12px;display:flex;gap:8px}
 html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.5}
+
+/* Quality issue photo attachments: independent of the other KPI layouts. */
+.quality-issues-table{min-width:1130px}
+.quality-issues-table .quality-thumb-cell{min-width:135px;max-width:220px}
+.quality-issue-photos{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.quality-photo-thumb{border:1px solid #cfddec!important;background:#f4f8ff!important;padding:3px!important;border-radius:9px!important;cursor:zoom-in!important;margin:0!important}
+.quality-photo-thumb img{width:76px;height:61px;object-fit:cover;border-radius:6px;display:block}
+.quality-photo-empty{color:#8698aa;font-size:13px}
+.quality-photo-field{margin-top:14px;padding:14px;background:#fff;border:1px dashed #9fbada;border-radius:12px;color:#234c75}
+.quality-photo-field>label{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:15px;font-weight:800}
+.quality-photo-field label small{font-size:12px;color:#68829c;font-weight:500}
+.quality-photo-field input[type=file]{display:block;margin-top:9px;max-width:100%;font-size:14px;color:#274867}
+.quality-photo-status{margin-top:8px;font-size:12px;color:#607e99;line-height:1.5}
+.quality-photo-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.quality-photo-card{position:relative;border:1px solid #ccddec;background:#fff;border-radius:10px;padding:6px;width:123px;box-sizing:border-box;min-width:0}
+.quality-photo-card img{display:block;width:109px;height:86px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.quality-photo-card span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#48627c;padding-top:4px}
+.quality-photo-card .quality-photo-remove{position:absolute;right:0;top:0;transform:translate(30%,-30%);background:#af3651;border:2px solid white;border-radius:50%;color:white;width:27px;height:27px;cursor:pointer;line-height:20px;font-size:18px}
+.quality-photo-lightbox:not([hidden]){position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.91);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:35px 14px;box-sizing:border-box}
+.quality-photo-lightbox[hidden]{display:none!important}
+.quality-photo-lightbox img{max-width:96vw;max-height:80vh;object-fit:contain}
+.quality-photo-lightbox span{color:#fff;font-size:14px;text-align:center;max-width:90vw;overflow-wrap:anywhere}
+.quality-photo-close{position:absolute;top:14px;right:22px;color:#fff;background:#243f60;border:1px solid #8099bc;border-radius:12px;width:44px;height:44px;font-size:28px;cursor:pointer}
+@media(max-width:700px){.quality-photo-card{width:106px}.quality-photo-card img{width:92px;height:75px}.quality-photo-thumb img{width:68px;height:54px}}
+
 @media(max-width:1150px){.quality-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.quality-head{flex-direction:column}.quality-source{white-space:normal}.quality-cards{grid-template-columns:1fr 1fr}.quality-issue-fields label,.quality-issue-fields label:nth-child(-n+2){grid-column:span 6}.quality-page{padding:8px 0 25px}.quality-kpi strong{font-size:21px}}
 </style></head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
 <details class="jw-topnav-details jw-topnav-partial">
 <summary>▦ &nbsp; 부분별 현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
-<div class="jw-topnav-submenu"><button data-page="quality" type="button">◉ &nbsp; 고객유출불량 목표 달성률</button></div>
+<div class="jw-topnav-submenu"><button data-page="quality" type="button">◉ &nbsp; 고객유출불량</button></div>
 </details>
 <details class="jw-topnav-details">
-<summary>▤ &nbsp; 상세현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
+<summary>▤ &nbsp; 상세 집계 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
 <div class="jw-topnav-submenu">
 <button data-page="customer" type="button">◉ &nbsp; 고객유출불량</button>
 <button data-page="process" type="button">▦ &nbsp; 공정품질실적</button>
@@ -657,10 +682,10 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
 </details></nav><div class="jw-cinema-sidefoot">JWJM · QUALITY KPI SYSTEM</div></aside><div class="layout"><aside><div class="brand"><div aria-label="JWJM 로고" class="jw-brand-mark" role="img">JWJM</div><span>전우정밀<br/>품질 KPI</span></div><div class="sub">MAIN</div><button class="nav active" data-page="dashboard">⌂ 메인페이지</button><div class="jw-side-menu-groups" aria-label="품질 관리 메뉴">
   <details class="jw-side-category-group" open>
 <summary class="jw-side-category">▦ 부분별 현황</summary>
-<div class="jw-side-children"><button class="nav" data-page="quality" type="button">◉ 고객유출불량 목표 달성률</button></div>
+<div class="jw-side-children"><button class="nav" data-page="quality" type="button">◉ 고객유출불량</button></div>
 </details>
   <details class="jw-side-category-group" open>
-    <summary class="jw-side-category">▤ 상세현황</summary>
+    <summary class="jw-side-category">▤ 상세 집계</summary>
     <div class="jw-side-children">
       <button class="nav" data-page="customer" type="button">◉ 고객유출불량</button>
       <button class="nav" data-page="process" type="button">▦ 공정품질실적</button>
@@ -695,12 +720,12 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
 <article class="vendor-panel"><div class="vendor-panel-head"><div><h2>협력사별 현황</h2><p>반출수량 기준 · 업체별 비교</p></div></div><div id="vendorSupplierChart"></div></article></div>
 <div class="vendor-grid"><article class="vendor-panel"><h2>불량 유형 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>불량 유형</th><th>불량수량</th><th>PPM</th></tr></thead><tbody id="vendorDefectRows"></tbody></table></div></article><article class="vendor-panel"><h2>협력사별 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>협력사</th><th>반출수량</th><th>PPM</th></tr></thead><tbody id="vendorSupplierRows"></tbody></table></div></article></div>
 <article class="vendor-panel vendor-bottom"><h2>월별 집계 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>기간</th><th>입고수량</th><th>반출수량</th><th>PPM</th><th>목표 대비</th></tr></thead><tbody id="vendorMonthlyRows"></tbody></table></div><p class="vendor-hint">엑셀의 「협력사 입고불량」 시트 값을 그대로 읽습니다. 불량 유형과 업체별 PPM은 해당 기간 전체 입고수량을 분모로 계산합니다. 파일 업데이트 시 기존 자료를 교체합니다.</p></article>
-</section><section id="qualityPage" class="quality-page" aria-label="부분별 현황: 고객 유출 불량 목표 달성률" hidden>
+</section><section id="qualityPage" class="quality-page" aria-label="부분별 현황: 고객유출불량" hidden>
   <header class="quality-head">
     <div><div class="quality-eyebrow">QUALITY PERFORMANCE · ANNUAL KPI</div>
-    <h1>고객 유출 불량 목표 달성률</h1>
-    <p>부분별 현황 · 연도별 목표는 직접 설정하고, 유출품질 실적은 상세현황의 출하·반품 데이터를 자동 반영합니다.</p></div>
-    <div class="quality-source">● 상세현황 고객유출불량 PPM 연동</div>
+    <h1>고객유출불량</h1>
+    <p>부분별 현황 · 연도별 목표는 직접 설정하고, 유출품질 실적은 상세 집계의 출하·반품 데이터를 자동 반영합니다.</p></div>
+    <div class="quality-source">● 상세 집계 고객유출불량 PPM 연동</div>
   </header>
   <div class="quality-toolbar">
     <label class="quality-field">조회 연도 <select id="qualityYear" aria-label="부분별 현황 조회 연도"></select></label>
@@ -729,7 +754,7 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
   <article class="quality-panel">
     <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
     <div class="quality-table-scroll"><table class="quality-issues-table" aria-label="고객 유출 불량 특기사항">
-     <thead><tr><th>번호</th><th>문제점 및 원인 · 현상</th><th>처리 및 개선 현황</th><th>추진 일정</th><th>담당자</th><th>비고</th><th data-edit>관리</th></tr></thead><tbody id="qualityIssuesRows"></tbody>
+     <thead><tr><th>번호</th><th>문제점 및 원인 · 현상</th><th>처리 및 개선 현황</th><th>추진 일정</th><th>담당자</th><th>비고</th><th>첨부 사진</th><th data-edit>관리</th></tr></thead><tbody id="qualityIssuesRows"></tbody>
     </table></div>
     <form id="qualityIssueForm" class="quality-issue-form" data-edit>
       <div class="quality-form-title" id="qualityIssueFormTitle">특기사항 추가</div>
@@ -740,9 +765,20 @@ html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.
        <label>담당자<input name="owner" type="text" placeholder="담당자" /></label>
        <label>비고<input name="note" type="text" placeholder="비고" /></label>
       </div>
+      <div class="quality-photo-field">
+        <label for="qualityIssuePhotos">사진 첨부 <small>(특기사항당 최대 4장 · JPG/PNG/WebP · 자동 용량 최적화)</small></label>
+        <input id="qualityIssuePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        <div class="quality-photo-status" id="qualityPhotoStatus" aria-live="polite">첨부한 사진은 다른 PC에서도 확인할 수 있습니다.</div>
+        <div class="quality-photo-preview" id="qualityPhotoPreview"></div>
+      </div>
       <div class="quality-actions"><button class="quality-primary" type="submit" id="qualityIssueSubmit">특기사항 저장</button><button type="button" id="qualityIssueCancel" class="quality-secondary" hidden>편집 취소</button></div>
     </form>
   </article>
+  <div id="qualityPhotoLightbox" class="quality-photo-lightbox" hidden role="dialog" aria-label="첨부 사진 크게 보기" aria-modal="true">
+    <button type="button" class="quality-photo-close" id="qualityPhotoClose" aria-label="사진 닫기">×</button>
+    <img id="qualityPhotoFull" alt="첨부 사진 확대 보기" />
+    <span id="qualityPhotoCaption"></span>
+  </div>
 </section><div hidden="" id="customerPage"><div class="top"><div><h1 id="pageTitle">KPI 종합 대시보드</h1><p id="pageDesc">제조 품질 지표를 한눈에 확인하세요.</p></div><span class="chip">● Firebase 공유 데이터</span></div><div class="toolbar"><h2>고객 유출불량 현황</h2><div class="filters"><select aria-label="연도" id="yearFilter"></select><select aria-label="월" id="monthFilter"><option value="all">전체 월</option></select><button class="btn" id="exportBtn">엑셀 다운로드</button><button class="btn primary" id="addBtn">+ 불량 등록</button></div><div class="upload-panel"><div><strong class="unified-upload-heading">엑셀 업로드 영역</strong><div><strong id="shipmentMonthTitle">선택 월 업로드</strong><div class="hint">.xlsx / .xls 파일 · 업로드 시 선택 월 기존 내역 교체</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input accept=".xlsx,.xls" aria-label="출하 반품 엑셀 업로드" id="shipmentFile" type="file"/><button class="btn" id="cancelShipmentFile" type="button">선택 취소</button><button class="btn danger" id="removeShipmentFile" style="display:none" type="button">등록 파일 삭제</button></div></div></div><section class="grid2 customer-trend-grid">
  <div class="card process-trend-card customer-trend-card"><h3>월별 출하수량 (EA)</h3><p class="process-hint">등록된 월별 출하수량 · 정확한 수량 표시</p><div class="chart customer-trend-host" id="chart"></div></div>
  <div class="card process-trend-card customer-trend-card"><h3>월별 반품수량 (EA)</h3><p class="process-hint">등록된 월별 반품수량 · 정확한 수량 표시</p><div class="chart customer-trend-host" id="returnQtyChart"></div></div>
@@ -1117,7 +1153,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   function editYear(patch){const year=getYear(),before=getMeta(),next={...before,[year]:{...getYearRecord(year),...patch}};persist(next)}
   function drawChart(data,goal){
     const host=q('qualityMonthlyChart'),has=data.filter(d=>d.has&&d.ppm!==null);
-    if(!has.length){host.innerHTML='<div class="quality-chart-empty">상세현황 → 고객유출불량에서 월별 출하·반품 파일을 등록하면 PPM 실적이 자동으로 표시됩니다.</div>';return}
+    if(!has.length){host.innerHTML='<div class="quality-chart-empty">상세 집계 → 고객유출불량에서 월별 출하·반품 파일을 등록하면 PPM 실적이 자동으로 표시됩니다.</div>';return}
     const W=1100,H=320,L=76,R=28,T=51,B=46,pw=W-L-R,ph=H-T-B,base=T+ph;
     const max=Math.max(1,...has.map(x=>x.ppm),goal||0)*1.19;
     const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;
@@ -1132,13 +1168,86 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
     lines.push('</svg>');host.innerHTML=lines.join('');
   }
   let editingIssueId=null;
-  function resetIssueForm(){editingIssueId=null;q('qualityIssueForm').reset();q('qualityIssueFormTitle').textContent='특기사항 추가';q('qualityIssueSubmit').textContent='특기사항 저장';q('qualityIssueCancel').hidden=true}
+  let issuePhotos=[];
+  let photoProcessing=false;
+  const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
+  const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
+  function setPhotoStatus(message){q('qualityPhotoStatus').textContent=message}
+  function lightbox(photo){
+    if(!photo?.data||!photo.data.startsWith('data:image/jpeg;base64,'))return;
+    q('qualityPhotoFull').src=photo.data;
+    q('qualityPhotoCaption').textContent=photo.name||'첨부 사진';
+    q('qualityPhotoLightbox').hidden=false;
+  }
+  function closeLightbox(){q('qualityPhotoLightbox').hidden=true;q('qualityPhotoFull').removeAttribute('src')}
+  q('qualityPhotoClose').onclick=closeLightbox;
+  q('qualityPhotoLightbox').addEventListener('click',e=>{if(e.target===q('qualityPhotoLightbox'))closeLightbox()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('qualityPhotoLightbox').hidden)closeLightbox()});
+  function displayPhotoPreview(){
+    const host=q('qualityPhotoPreview');host.replaceChildren();
+    issuePhotos.forEach((p,i)=>{
+      const card=document.createElement('div');card.className='quality-photo-card';
+      const image=document.createElement('img');image.src=p.data;image.alt=p.name||'첨부 사진';image.title='클릭하여 확대';image.onclick=()=>lightbox(p);card.append(image);
+      const name=document.createElement('span');name.textContent=p.name||'첨부 사진';card.append(name);
+      const remove=document.createElement('button');remove.type='button';remove.className='quality-photo-remove';remove.textContent='×';remove.title='사진 제거';remove.setAttribute('aria-label',`사진 ${i+1} 제거`);
+      remove.disabled=photoProcessing;
+      remove.onclick=()=>{if(photoProcessing)return;issuePhotos.splice(i,1);displayPhotoPreview()};card.append(remove);host.append(card);
+    });
+    if(!photoProcessing)setPhotoStatus(`${issuePhotos.length}/${MAX_PHOTOS}장 선택 · 사진은 특기사항 저장 시 함께 등록됩니다.`);
+  }
+  function compressPhoto(file){
+    return new Promise((resolve,reject)=>{
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){reject(Error('JPG, PNG, WebP 사진만 첨부할 수 있습니다.'));return}
+      if(file.size>MAX_ORIGINAL){reject(Error('사진 한 장은 15MB 이하로 선택해 주세요.'));return}
+      const url=URL.createObjectURL(file),img=new Image();
+      const cleanup=()=>URL.revokeObjectURL(url);
+      img.onerror=()=>{cleanup();reject(Error(file.name+' 사진을 읽을 수 없습니다.'))};
+      img.onload=()=>{
+        cleanup();
+        try{
+          const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+          if(!ctx)throw Error('브라우저에서 사진을 변환할 수 없습니다.');
+          const maxSide=Math.max(img.naturalWidth,img.naturalHeight);
+          if(maxSide<=0)throw Error('사진 크기를 확인할 수 없습니다.');
+          let bound=1280,output=null;
+          for(let scale=0;scale<5&&!output;scale++){
+            const ratio=Math.min(1,bound/maxSide),w=Math.max(1,Math.round(img.naturalWidth*ratio)),h=Math.max(1,Math.round(img.naturalHeight*ratio));
+            canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+            for(const quality of [0.78,0.68,0.57,0.45]){
+              const data=canvas.toDataURL('image/jpeg',quality);
+              if(data.startsWith('data:image/jpeg;')&&Math.ceil((data.length-data.indexOf(',')-1)*3/4)<=MAX_PHOTO_BYTES){output=data;break}
+            }
+            bound=Math.round(bound*0.77);
+          }
+          canvas.width=canvas.height=0;
+          if(!output)throw Error('사진 크기를 충분히 줄이지 못했습니다. 더 작은 사진을 선택해 주세요.');
+          resolve({name:file.name.slice(0,100),data:output});
+        }catch(err){reject(err)}
+      };
+      img.src=url;
+    });
+  }
+  function resetIssueForm(){editingIssueId=null;issuePhotos=[];photoProcessing=false;q('qualityIssueForm').reset();q('qualityIssueFormTitle').textContent='특기사항 추가';q('qualityIssueSubmit').textContent='특기사항 저장';q('qualityIssueSubmit').disabled=false;q('qualityIssueCancel').hidden=true;displayPhotoPreview()}
+  q('qualityIssuePhotos').addEventListener('change',async e=>{
+    const input=e.currentTarget,files=Array.from(input.files||[]);input.value='';
+    if(!files.length)return;
+    if(photoProcessing)return;
+    if(files.length+issuePhotos.length>MAX_PHOTOS){alert(`특기사항 하나에 사진은 최대 ${MAX_PHOTOS}장까지 등록할 수 있습니다.`);return}
+    photoProcessing=true;q('qualityIssueSubmit').disabled=true;setPhotoStatus('사진 용량을 줄이고 있습니다…');
+    try{
+      const converted=[];
+      for(const file of files)converted.push(await compressPhoto(file));
+      issuePhotos.push(...converted);
+    }catch(err){alert('사진 첨부 실패: '+err.message)}
+    finally{photoProcessing=false;q('qualityIssueSubmit').disabled=false;displayPhotoPreview()}
+  });
   function drawIssues(){
     const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
     q('qualityIssuesRows').innerHTML=list.length?list.map((item,i)=>`<tr>
       <td>${i+1}</td><td>${escape(item.problem)}</td><td>${escape(item.action)}</td><td>${escape(item.schedule)}</td><td>${escape(item.owner)}</td><td>${escape(item.note)}</td>
+      <td class="quality-thumb-cell"><div class="quality-issue-photos">${getIssuePhotos(item).length?getIssuePhotos(item).map((photo,index)=>`<button type="button" class="quality-photo-thumb" data-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name)} 크게 보기"><img src="${photo.data}" alt="첨부 사진 ${index+1}" loading="lazy" /></button>`).join(''):'<span class="quality-photo-empty">—</span>'}</div></td>
       <td data-edit><button type="button" data-quality-edit="${escape(item.id)}">수정</button><button type="button" data-delete data-quality-delete="${escape(item.id)}">삭제</button></td>
-    </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#7288a2;padding:24px">등록된 특기사항이 없습니다.</td></tr>';
+    </tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:#7288a2;padding:24px">등록된 특기사항이 없습니다.</td></tr>';
     q('qualityIssueForm').hidden=!isAdmin();
   }
   function render(){
@@ -1178,21 +1287,30 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
     try{editYear({goal:v});render()}catch(err){alert('목표 저장 실패: '+err.message)}
   });
   q('qualityIssueForm').addEventListener('submit',e=>{
-    e.preventDefault();const f=e.currentTarget;
+    e.preventDefault();if(photoProcessing){alert('사진을 처리하고 있습니다. 완료 후 저장해 주세요.');return}
+    const f=e.currentTarget;
     const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
-      problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim()};
+      problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim(),photos:issuePhotos.slice()};
     if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
     const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
     const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
+    const meta=getMeta(),year=getYear(),all={...meta,[year]:{...getYearRecord(year),issues:next}};
+    const totalPhotoBytes=Object.values(all).reduce((sum,record)=>sum+(Array.isArray(record?.issues)?record.issues:[]).reduce((a,item)=>a+getIssuePhotos(item).reduce((b,p)=>b+p.data.length,0),0),0);
+    if(totalPhotoBytes>2.4*1024*1024){alert('사진의 총 저장 용량 한도(약 2.4MB)를 넘었습니다. 기존 사진을 줄이거나 삭제해 주세요.');return}
     try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
   });
   q('qualityIssueCancel').addEventListener('click',resetIssueForm);
   q('qualityIssuesRows').addEventListener('click',e=>{
+    const view=e.target.closest('[data-quality-photo-view]');
+    if(view){const token=view.dataset.qualityPhotoView||'',sep=token.lastIndexOf(':'),id=token.slice(0,sep),index=Number(token.slice(sep+1));
+      const record=(getYearRecord(getYear()).issues||[]).find(item=>item.id===id);
+      const photo=getIssuePhotos(record)[index];if(photo)lightbox(photo);return}
     const edit=e.target.closest('[data-quality-edit]'),del=e.target.closest('[data-quality-delete]');if(!isAdmin()||(!edit&&!del))return;
     const id=edit?.dataset.qualityEdit||del?.dataset.qualityDelete;
     const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
     if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
       for(const name of ['problem','action','schedule','owner','note'])q('qualityIssueForm').elements[name].value=item[name]||'';
+      issuePhotos=getIssuePhotos(item).slice();displayPhotoPreview();
       q('qualityIssueFormTitle').textContent='특기사항 수정';q('qualityIssueSubmit').textContent='수정 저장';q('qualityIssueCancel').hidden=false;q('qualityIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
     }else if(del){if(!confirm('선택한 특기사항을 삭제할까요?'))return;
       try{editYear({issues:items.filter(x=>x.id!==id)});resetIssueForm();render()}catch(err){alert('삭제 실패: '+err.message)}
