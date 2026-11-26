@@ -590,9 +590,63 @@ body.jw-landing .jw-topnav-submenu button.active{background:#2859a2!important}
   }
 }
 </style>
-</head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
+<style id="quality-partial-styles">
+.quality-page[hidden]{display:none!important}
+.quality-page{max-width:1600px;margin:0 auto;padding:4px 0 34px;color:#183252;font-family:'Gowun Dodum','Malgun Gothic',sans-serif}
+.quality-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:17px 0 20px}
+.quality-head h1{font-size:clamp(24px,2.1vw,32px);margin:5px 0 10px;font-weight:850;color:#14365d}
+.quality-head p{font-size:15px;color:#4c6480;line-height:1.6;margin:0}
+.quality-eyebrow{font-size:11px;font-weight:800;color:#315ca1;letter-spacing:1.7px}
+.quality-source{border-radius:30px;background:#e5f0ff;color:#245bac;white-space:nowrap;padding:9px 15px;font-size:13px;font-weight:750}
+.quality-toolbar{background:#fff;border:1px solid #dce5ef;border-radius:15px;padding:16px;display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.quality-field{display:flex;flex-direction:column;font-weight:800;gap:5px;color:#28486c;font-size:14px}
+.quality-field select,.quality-field input{border:1px solid #cbd8e7;border-radius:8px;background:#fff;color:#163858;min-height:42px;padding:8px 12px;font-weight:700;font-size:16px;min-width:150px}
+.quality-primary,.quality-secondary{border-radius:9px;padding:10px 17px;font-size:15px;font-weight:800;min-height:42px;border:1px solid #245eb4;white-space:nowrap}
+.quality-primary{background:#245eb4;color:#fff}.quality-primary:hover{background:#19488d}
+.quality-secondary{background:#fff;color:#245eb4}.quality-help{color:#56718c;font-size:13px;font-weight:600;margin-left:auto;align-self:center}
+.quality-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.quality-kpi{background:#fff;border:1px solid #e0e8f2;border-radius:15px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 10px #1a345009}
+.quality-kpi span{font-size:14px;font-weight:750;color:#56708d}.quality-kpi strong{font-size:clamp(20px,2vw,30px);color:#184b89;word-break:keep-all}
+.quality-kpi small{font-size:12px;color:#65809c}
+.quality-panel{background:#fff;border:1px solid #e0e8f2;border-radius:15px;padding:21px;margin-bottom:16px;min-width:0}
+.quality-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.quality-section-title h2{font-size:20px;color:#17385d;margin:0;font-weight:850}.quality-section-title span{font-size:13px;color:#67809a}
+.quality-table-scroll{overflow-x:auto;max-width:100%}
+.quality-matrix{width:100%;border-collapse:separate;border-spacing:0;min-width:1330px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.quality-matrix th,.quality-matrix td{border-bottom:1px solid #e4ecf6;padding:15px 6px;text-align:center;font-size:13px;white-space:nowrap}
+.quality-matrix th:first-child,.quality-matrix td:first-child{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding-left:14px;min-width:170px;width:175px;font-weight:800}
+.quality-matrix thead th{background:#e9f1fd!important;color:#285078;font-weight:800}.quality-matrix thead th:first-child{z-index:2}
+.quality-matrix tbody td{color:#2a4565;font-weight:650}
+.quality-matrix .quality-row-actual td{background:#f4f8ff;color:#1b57a0;font-weight:850}
+.quality-matrix .quality-row-actual td:first-child{background:#f4f8ff}
+.quality-matrix .quality-row-rate td{font-weight:850}
+.quality-matrix .quality-row-rate .quality-ok{color:#11765c}.quality-matrix .quality-row-rate .quality-bad{color:#b33e50}
+.quality-matrix td:last-child,.quality-matrix th:last-child{background:#e9f2fd;font-weight:850}
+.quality-footnote{margin:12px 0 0;color:#607993;font-size:13px;line-height:1.6}
+.quality-chart{width:100%;min-height:270px}.quality-chart svg{display:block;width:100%;height:auto;max-height:360px}
+.quality-chart-empty{padding:68px 20px;color:#778ca4;text-align:center;font-size:15px}
+.quality-issues-table{border-collapse:collapse;width:100%;min-width:1050px}
+.quality-issues-table th,.quality-issues-table td{padding:13px 12px;border-bottom:1px solid #e5edf6;text-align:left;vertical-align:top;font-size:14px;line-height:1.6;color:#294766;white-space:pre-wrap;word-break:break-word}
+.quality-issues-table th{background:#e9f1fd;font-weight:850;white-space:nowrap}.quality-issues-table th:first-child,.quality-issues-table td:first-child{width:55px;text-align:center}
+.quality-issues-table td:nth-child(2),.quality-issues-table td:nth-child(3){min-width:210px}
+.quality-issues-table button{border:1px solid #c8d7eb;background:#fff;border-radius:8px;padding:7px 10px;color:#295990;cursor:pointer;margin-right:5px}
+.quality-issues-table button[data-delete]{color:#b3474b;border-color:#f0bdc5}
+.quality-issue-form{border:1px solid #dfebf6;background:#f7faff;border-radius:13px;margin-top:17px;padding:16px}
+.quality-form-title{font-size:17px;font-weight:850;margin-bottom:12px;color:#214a77}
+.quality-issue-fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.quality-issue-fields label{grid-column:span 2;display:flex;flex-direction:column;gap:6px;color:#365874;font-size:14px;font-weight:750}
+.quality-issue-fields label:nth-child(-n+2){grid-column:span 3}
+.quality-issue-fields input,.quality-issue-fields textarea{width:100%;min-height:42px;border:1px solid #ccd9e9;border-radius:9px;background:#fff;padding:10px;font:inherit;color:#193b60;resize:vertical}
+.quality-actions{margin-top:12px;display:flex;gap:8px}
+html.jwjmqc-cache-pending #qualityPage [data-edit]{pointer-events:none;opacity:.5}
+@media(max-width:1150px){.quality-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.quality-head{flex-direction:column}.quality-source{white-space:normal}.quality-cards{grid-template-columns:1fr 1fr}.quality-issue-fields label,.quality-issue-fields label:nth-child(-n+2){grid-column:span 6}.quality-page{padding:8px 0 25px}.quality-kpi strong{font-size:21px}}
+</style></head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
-<span class="jw-topnav-future" title="부분별 현황 메뉴는 추후 추가">▦ &nbsp; 부분별 현황</span>
+<details class="jw-topnav-details jw-topnav-partial">
+<summary>▦ &nbsp; 부분별 현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
+<div class="jw-topnav-submenu"><button data-page="quality" type="button">◉ &nbsp; 고객유출불량 목표 달성률</button></div>
+</details>
 <details class="jw-topnav-details">
 <summary>▤ &nbsp; 상세현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
 <div class="jw-topnav-submenu">
@@ -601,7 +655,10 @@ body.jw-landing .jw-topnav-submenu button.active{background:#2859a2!important}
 <button data-page="vendor" type="button">▤ &nbsp; 외주불량 현황</button>
 </div>
 </details></nav><div class="jw-cinema-sidefoot">JWJM · QUALITY KPI SYSTEM</div></aside><div class="layout"><aside><div class="brand"><div aria-label="JWJM 로고" class="jw-brand-mark" role="img">JWJM</div><span>전우정밀<br/>품질 KPI</span></div><div class="sub">MAIN</div><button class="nav active" data-page="dashboard">⌂ 메인페이지</button><div class="jw-side-menu-groups" aria-label="품질 관리 메뉴">
-  <div class="jw-side-category jw-side-future" aria-label="부분별 현황">▦ 부분별 현황</div>
+  <details class="jw-side-category-group" open>
+<summary class="jw-side-category">▦ 부분별 현황</summary>
+<div class="jw-side-children"><button class="nav" data-page="quality" type="button">◉ 고객유출불량 목표 달성률</button></div>
+</details>
   <details class="jw-side-category-group" open>
     <summary class="jw-side-category">▤ 상세현황</summary>
     <div class="jw-side-children">
@@ -638,6 +695,54 @@ body.jw-landing .jw-topnav-submenu button.active{background:#2859a2!important}
 <article class="vendor-panel"><div class="vendor-panel-head"><div><h2>협력사별 현황</h2><p>반출수량 기준 · 업체별 비교</p></div></div><div id="vendorSupplierChart"></div></article></div>
 <div class="vendor-grid"><article class="vendor-panel"><h2>불량 유형 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>불량 유형</th><th>불량수량</th><th>PPM</th></tr></thead><tbody id="vendorDefectRows"></tbody></table></div></article><article class="vendor-panel"><h2>협력사별 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>협력사</th><th>반출수량</th><th>PPM</th></tr></thead><tbody id="vendorSupplierRows"></tbody></table></div></article></div>
 <article class="vendor-panel vendor-bottom"><h2>월별 집계 상세</h2><div class="vendor-table-wrap"><table class="vendor-table"><thead><tr><th>기간</th><th>입고수량</th><th>반출수량</th><th>PPM</th><th>목표 대비</th></tr></thead><tbody id="vendorMonthlyRows"></tbody></table></div><p class="vendor-hint">엑셀의 「협력사 입고불량」 시트 값을 그대로 읽습니다. 불량 유형과 업체별 PPM은 해당 기간 전체 입고수량을 분모로 계산합니다. 파일 업데이트 시 기존 자료를 교체합니다.</p></article>
+</section><section id="qualityPage" class="quality-page" aria-label="부분별 현황: 고객 유출 불량 목표 달성률" hidden>
+  <header class="quality-head">
+    <div><div class="quality-eyebrow">QUALITY PERFORMANCE · ANNUAL KPI</div>
+    <h1>고객 유출 불량 목표 달성률</h1>
+    <p>부분별 현황 · 연도별 목표는 직접 설정하고, 유출품질 실적은 상세현황의 출하·반품 데이터를 자동 반영합니다.</p></div>
+    <div class="quality-source">● 상세현황 고객유출불량 PPM 연동</div>
+  </header>
+  <div class="quality-toolbar">
+    <label class="quality-field">조회 연도 <select id="qualityYear" aria-label="부분별 현황 조회 연도"></select></label>
+    <label class="quality-field" data-edit>연간 목표 (PPM) <input id="qualityTargetInput" type="number" min="1" max="1000000" step="1" placeholder="목표 PPM 입력" inputmode="numeric" /></label>
+    <button id="qualitySaveGoal" type="button" class="quality-primary" data-edit>목표 저장</button>
+    <span id="qualitySavedTarget" class="quality-help" aria-live="polite"></span>
+  </div>
+  <div class="quality-cards">
+    <article class="quality-kpi"><span>연간 목표 PPM</span><strong id="qualityGoalKpi">—</strong><small>선택 연도 직접 설정</small></article>
+    <article class="quality-kpi"><span>유출품질 실적 PPM</span><strong id="qualityActualKpi">—</strong><small>등록 월 출하·반품 합산 기준</small></article>
+    <article class="quality-kpi"><span>연간 목표 달성률</span><strong id="qualityAchievementKpi">—</strong><small>업로드 엑셀의 달성률 산식 기준</small></article>
+    <article class="quality-kpi"><span>연간 반품 / 출하 수량</span><strong id="qualityQuantityKpi">—</strong><small>EA · 등록된 월 실적 합산</small></article>
+  </div>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2 id="qualityYearTableTitle">2026년도 성과지표 상세 실적 현황</h2><span>단위: PPM · EA · %</span></div>
+    <div class="quality-table-scroll"><table class="quality-matrix" aria-label="연간 고객 유출 품질 실적">
+      <thead><tr><th scope="col">항목</th><th scope="col">1월</th><th scope="col">2월</th><th scope="col">3월</th><th scope="col">4월</th><th scope="col">5월</th><th scope="col">6월</th><th scope="col">7월</th><th scope="col">8월</th><th scope="col">9월</th><th scope="col">10월</th><th scope="col">11월</th><th scope="col">12월</th><th scope="col">연간</th></tr></thead>
+      <tbody id="qualityMatrixRows"></tbody>
+    </table></div>
+    <p class="quality-footnote">미등록 월은 ‘—’로 표시합니다. 연간 PPM은 월별 PPM 단순 평균이 아닌 반품수량 합계 ÷ 출하수량 합계 × 1,000,000으로 계산합니다.</p>
+  </article>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2>월별 목표 대비 유출품질 실적 (PPM)</h2><span>선형: 실적 / 점선: 목표</span></div>
+    <div id="qualityMonthlyChart" class="quality-chart"></div>
+  </article>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
+    <div class="quality-table-scroll"><table class="quality-issues-table" aria-label="고객 유출 불량 특기사항">
+     <thead><tr><th>번호</th><th>문제점 및 원인 · 현상</th><th>처리 및 개선 현황</th><th>추진 일정</th><th>담당자</th><th>비고</th><th data-edit>관리</th></tr></thead><tbody id="qualityIssuesRows"></tbody>
+    </table></div>
+    <form id="qualityIssueForm" class="quality-issue-form" data-edit>
+      <div class="quality-form-title" id="qualityIssueFormTitle">특기사항 추가</div>
+      <div class="quality-issue-fields">
+       <label>문제점 및 원인 · 현상<textarea name="problem" rows="3" required placeholder="발생 품목, 현상 및 원인을 입력"></textarea></label>
+       <label>처리 및 개선 현황<textarea name="action" rows="3" placeholder="처리 및 개선 계획, 진행 내용 입력"></textarea></label>
+       <label>추진 일정<input name="schedule" type="text" placeholder="예: 12월 15일 완료 예정" /></label>
+       <label>담당자<input name="owner" type="text" placeholder="담당자" /></label>
+       <label>비고<input name="note" type="text" placeholder="비고" /></label>
+      </div>
+      <div class="quality-actions"><button class="quality-primary" type="submit" id="qualityIssueSubmit">특기사항 저장</button><button type="button" id="qualityIssueCancel" class="quality-secondary" hidden>편집 취소</button></div>
+    </form>
+  </article>
 </section><div hidden="" id="customerPage"><div class="top"><div><h1 id="pageTitle">KPI 종합 대시보드</h1><p id="pageDesc">제조 품질 지표를 한눈에 확인하세요.</p></div><span class="chip">● Firebase 공유 데이터</span></div><div class="toolbar"><h2>고객 유출불량 현황</h2><div class="filters"><select aria-label="연도" id="yearFilter"></select><select aria-label="월" id="monthFilter"><option value="all">전체 월</option></select><button class="btn" id="exportBtn">엑셀 다운로드</button><button class="btn primary" id="addBtn">+ 불량 등록</button></div><div class="upload-panel"><div><strong class="unified-upload-heading">엑셀 업로드 영역</strong><div><strong id="shipmentMonthTitle">선택 월 업로드</strong><div class="hint">.xlsx / .xls 파일 · 업로드 시 선택 월 기존 내역 교체</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input accept=".xlsx,.xls" aria-label="출하 반품 엑셀 업로드" id="shipmentFile" type="file"/><button class="btn" id="cancelShipmentFile" type="button">선택 취소</button><button class="btn danger" id="removeShipmentFile" style="display:none" type="button">등록 파일 삭제</button></div></div></div><section class="grid2 customer-trend-grid">
  <div class="card process-trend-card customer-trend-card"><h3>월별 출하수량 (EA)</h3><p class="process-hint">등록된 월별 출하수량 · 정확한 수량 표시</p><div class="chart customer-trend-host" id="chart"></div></div>
  <div class="card process-trend-card customer-trend-card"><h3>월별 반품수량 (EA)</h3><p class="process-hint">등록된 월별 반품수량 · 정확한 수량 표시</p><div class="chart customer-trend-host" id="returnQtyChart"></div></div>
@@ -751,7 +856,7 @@ $('removeShipmentFile').onclick=()=>{const key=monthKey();if(!shipmentStore[key]
 $('shipmentFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});let found=null;for(const sheet of wb.SheetNames){const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});const parsed=[];for(const row of raw){const customer=String(row[1]??'').trim();const typ=String(row[11]??'').trim();if(!customer||/\[.*(?:거래처계|합\s*계|소계|총계).*\]|^(합\s*계|총계|소계|total)$/i.test(customer))continue;if(typ!=='출하'&&typ!=='출하반품')continue;const money=amount(row[10]),qty=amount(row[8]);if(!money&&!qty)continue;parsed.push({customer,type:typ,qty,money})}if(parsed.length){found={rows:parsed,sheet};break}}if(!found)throw new Error('MES 원본 양식(B/I/K/L열)의 출하·출하반품 데이터를 찾지 못했습니다.');const key=monthKey();if(shipmentStore[key]&&!confirm(`${key}에 이미 등록된 자료가 있습니다. 새 엑셀로 교체할까요?`))return;const previous=shipmentStore[key];shipmentStore[key]={file:file.name,uploaded:new Date().toISOString(),rows:found.rows};try{localStorage.setItem(SHIPMENT_KEY,JSON.stringify(shipmentStore))}catch{if(previous)shipmentStore[key]=previous;else delete shipmentStore[key];throw new Error('브라우저 저장 공간이 부족합니다.')}renderShipments();alert(`${key} 자료 ${found.rows.length}행을 MES SUMIFS 방식으로 집계했습니다.`)}catch(err){console.error(err);alert('업로드 실패: '+err.message)}finally{e.target.value=''}};
 $('downloadShipmentBtn').onclick=async()=>{try{if(!window.ExcelJS)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});const wb=new ExcelJS.Workbook();const sh=wb.addWorksheet('고객별 출하반품');[20,19,19,22,22,19,18].forEach((w,i)=>sh.getColumn(i+1).width=w);sh.mergeCells('A1:G2');sh.getCell('A1').value=`JWJMQC | ${$('yearFilter').value}년 ${shipmentMonth}월 고객별 출하·반품 현황`;sh.getCell('A1').font={size:16,bold:true,color:{argb:'FFFFFFFF'}};sh.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF17365D'}};sh.getCell('A1').alignment={vertical:'middle',horizontal:'center'};sh.getRow(4).values=['고객사','출하수량 (EA)','반품수량 (EA)','출하금액 (원)','반품금액 (원)','수량 반품률 (PPM)','금액 반품률 (%)'];const group=totalsFor(monthKey());let a=0,b=0;CLIENTS.forEach((c,i)=>{const v=group[c];a+=v.shipment;b+=v.returns;sh.getRow(5+i).values=[c,v.shipmentQty,v.returnQty,v.shipment,v.returns,v.shipmentQty?Math.abs(v.returnQty/v.shipmentQty)*1000000:null,v.shipment?Math.abs(v.returns/v.shipment):null]});sh.getRow(11).values=['합계',group['합계'].shipmentQty,group['합계'].returnQty,group['합계'].shipment,group['합계'].returns,group['합계'].shipmentQty?Math.abs(group['합계'].returnQty/group['합계'].shipmentQty)*1000000:null,group['합계'].shipment?Math.abs(group['합계'].returns/group['합계'].shipment):null];for(let i=4;i<=11;i++){const row=sh.getRow(i);row.height=25;row.eachCell({includeEmpty:true},cell=>{cell.border={bottom:{style:'thin',color:{argb:'FFDCE5F0'}}};cell.alignment={vertical:'middle',horizontal:cell.col===1?'left':'right'};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:i===4||i===11?'FF17365D':i%2?'FFFFFFFF':'FFF2F6FB'}};if(i===4||i===11)cell.font={bold:true,color:{argb:'FFFFFFFF'}}});if(i>4){row.getCell(2).numFmt='#,##0';row.getCell(3).numFmt='#,##0';row.getCell(4).numFmt='#,##0';row.getCell(5).numFmt='#,##0';row.getCell(6).numFmt='#,##0 "PPM"';row.getCell(7).numFmt='0.00%'}}sh.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1};const buf=await wb.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const link=document.createElement('a');link.href=url;link.download=`JWJMQC_출하반품_${monthKey()}.xlsx`;link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(err){alert('엑셀 다운로드 실패: '+err.message)}};
 $('yearFilter').addEventListener('change',renderShipments);renderShipments();
-function showPage(page){document.body.classList.toggle('jw-landing',page==='dashboard');const customer=page==='customer',process=page==='process',vendor=page==='vendor';$('homePage').hidden=customer||process||vendor;$('customerPage').hidden=!customer;$('processPage').hidden=!process;$('vendorPage').hidden=!vendor;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent='고객 유출불량 현황';$('pageDesc').textContent='고객 유출불량을 등록하고 월별 현황을 관리하세요.';window.scrollTo({top:0,behavior:'instant'})}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('topKpi').onclick=()=>showPage('customer');$('topHome').onclick=()=>showPage('dashboard');showPage('dashboard');render();
+function showPage(page){document.body.classList.toggle('jw-landing',page==='dashboard');const customer=page==='customer',process=page==='process',vendor=page==='vendor',quality=page==='quality';$('homePage').hidden=customer||process||vendor||quality;$('customerPage').hidden=!customer;$('processPage').hidden=!process;$('vendorPage').hidden=!vendor;$('qualityPage').hidden=!quality;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent='고객 유출불량 현황';$('pageDesc').textContent='고객 유출불량을 등록하고 월별 현황을 관리하세요.';if(quality&&window.renderPartialQuality)window.renderPartialQuality();window.scrollTo({top:0,behavior:'instant'})}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('topKpi').onclick=()=>showPage('customer');$('topHome').onclick=()=>showPage('dashboard');showPage('dashboard');render();
 
 // JWJMQC: unified current-data Excel export (MES aggregate values are never recomputed differently).
 async function exportCurrentMESReport(){
@@ -973,7 +1078,129 @@ function render(){const empty=!data;const months=data?.months||Array.from({lengt
 $v('vendorFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(!window.XLSX){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('엑셀 분석 라이브러리를 불러오지 못했습니다.'));document.head.appendChild(sc)})}const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const name=wb.SheetNames.find(n=>n.includes('입고불량'))||wb.SheetNames[0];const parsed=parse(wb.Sheets[name],file.name);parsed.year=selectedVendorYear;vendorYears[selectedVendorYear]=parsed;data=parsed;saveVendorYears();show();alert('외주불량 종합 엑셀을 등록했습니다.')}catch(err){alert('외주불량 엑셀 업로드 실패: '+err.message)}finally{e.target.value=''}});
 $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value;show()});$v('vendorMonth').addEventListener('change',render);$v('vendorClear').addEventListener('click',()=>{if(!confirm(selectedVendorYear+'년 외주불량 자료를 삭제할까요?'))return;data=null;delete vendorYears[selectedVendorYear];saveVendorYears();show()});show();
 })();
-</script><style id="kpi-gate-css">body{visibility:hidden}#kpi-gate{visibility:visible;position:fixed;inset:0;z-index:2147483647;background:#080e1d;color:#e8f1ff;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}#kpi-gate .panel{width:min(360px,90vw);background:#131f33;border:1px solid #355071;border-radius:20px;padding:28px;text-align:center;box-shadow:0 18px 70px #0008}#kpi-gate input{width:100%;box-sizing:border-box;padding:14px;font-size:22px;letter-spacing:9px;text-align:center;border-radius:9px;border:1px solid #5278a6;background:#081223;color:white}#kpi-gate button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:9px;background:#36a4f5;color:#06101d;font-weight:bold;cursor:pointer}#kpi-gate small{display:block;margin-top:14px;color:#aebbd1}body.kpi-ready{visibility:visible}body.kpi-ready #kpi-gate{display:none}</style>
+</script><script id="embedded-kpi-part-quality" type="text/plain">(function(){
+  'use strict';
+  const root=document.getElementById('qualityPage');if(!root||typeof shipmentStore==='undefined'||typeof totalsFor!=='function')return;
+  const q=id=>document.getElementById(id);
+  const META='__qualityGoalAnnual';
+  const defaultGoal=year=>year==='2026'?8500:null;
+  const getMeta=()=>{const x=shipmentStore[META];return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
+  const getYear=()=>q('qualityYear').value||'2026';
+  const getYearRecord=year=>getMeta()[year]||{};
+  const getGoal=year=>{
+    const record=getYearRecord(year);
+    if(Object.prototype.hasOwnProperty.call(record,'goal')){
+      const n=Number(record.goal);return Number.isFinite(n)&&n>0?n:null;
+    }
+    return defaultGoal(year);
+  };
+  const isAdmin=()=>sessionStorage.getItem('jwjmqc_login_role')==='admin';
+  const number=v=>Math.round(Number(v)||0).toLocaleString('ko-KR');
+  const percent=v=>Number.isFinite(v)?(v*100).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
+  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const monthData=year=>Array.from({length:12},(_,i)=>{
+    const m=i+1,key=year+'-'+String(m).padStart(2,'0');
+    const stored=shipmentStore[key];
+    if(!stored?.rows?.length)return{month:m,has:false,shipment:0,returns:0,ppm:null};
+    const total=totalsFor(key)['합계'];
+    const shipment=Math.abs(Number(total.shipmentQty)||0),returns=Math.abs(Number(total.returnQty)||0);
+    return{month:m,has:shipment>0,shipment,returns,ppm:shipment>0?returns/shipment*1000000:null};
+  });
+  const achievement=(goal,actual)=>goal>0&&actual!==null?2-actual/goal:null; // Uploaded workbook formula, including negative achievements.
+  function persist(next){
+    if(!isAdmin())throw Error('관리자만 수정할 수 있습니다.');
+    if(document.documentElement.classList.contains('jwjmqc-cache-pending'))throw Error('서버 데이터 확인 후 수정해 주세요.');
+    const old=shipmentStore[META];shipmentStore[META]=next;
+    try{localStorage.setItem('jwjmqc_shipments_v1',JSON.stringify(shipmentStore))}
+    catch(err){if(old===undefined)delete shipmentStore[META];else shipmentStore[META]=old;throw err}
+  }
+  function editYear(patch){const year=getYear(),before=getMeta(),next={...before,[year]:{...getYearRecord(year),...patch}};persist(next)}
+  function drawChart(data,goal){
+    const host=q('qualityMonthlyChart'),has=data.filter(d=>d.has&&d.ppm!==null);
+    if(!has.length){host.innerHTML='<div class="quality-chart-empty">상세현황 → 고객유출불량에서 월별 출하·반품 파일을 등록하면 PPM 실적이 자동으로 표시됩니다.</div>';return}
+    const W=1100,H=320,L=76,R=28,T=51,B=46,pw=W-L-R,ph=H-T-B,base=T+ph;
+    const max=Math.max(1,...has.map(x=>x.ppm),goal||0)*1.19;
+    const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;
+    const lines=[];
+    lines.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 유출품질 실적 PPM과 설정 목표 PPM 비교">`);
+    for(let k=0;k<=4;k++){const val=max*k/4,yy=y(val);lines.push(`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e0e9f4"/><text x="${L-11}" y="${yy+5}" font-size="13" text-anchor="end" fill="#64758a">${number(val)}</text>`)}
+    for(let m=1;m<=12;m++)lines.push(`<text x="${x(m)}" y="${H-13}" font-size="14" text-anchor="middle" fill="#5e7892">${m}월</text>`);
+    if(goal){const gy=y(goal);lines.push(`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="#e18f52" stroke-width="3" stroke-dasharray="8 6"/><text x="${W-R-5}" y="${Math.max(16,gy-9)}" text-anchor="end" font-size="14" font-weight="800" fill="#bd6631">목표 ${number(goal)} PPM</text>`)}
+    for(let i=1;i<has.length;i++)if(has[i].month===has[i-1].month+1)lines.push(`<line x1="${x(has[i-1].month)}" y1="${y(has[i-1].ppm)}" x2="${x(has[i].month)}" y2="${y(has[i].ppm)}" stroke="#276dbf" stroke-width="3.5" stroke-linecap="round"/>`);
+    for(const d of has){const xx=x(d.month),yy=y(d.ppm);lines.push(`<circle cx="${xx}" cy="${yy}" r="6" fill="#276dbf" stroke="white" stroke-width="2"><title>${d.month}월: ${number(d.ppm)} PPM</title></circle>`)}
+    for(const d of has){const xx=x(d.month),yy=y(d.ppm);lines.push(`<text x="${xx}" y="${Math.max(20,yy-14)}" text-anchor="middle" font-size="13" font-weight="800" fill="#234b78">${number(d.ppm)}</text>`)}
+    lines.push('</svg>');host.innerHTML=lines.join('');
+  }
+  let editingIssueId=null;
+  function resetIssueForm(){editingIssueId=null;q('qualityIssueForm').reset();q('qualityIssueFormTitle').textContent='특기사항 추가';q('qualityIssueSubmit').textContent='특기사항 저장';q('qualityIssueCancel').hidden=true}
+  function drawIssues(){
+    const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    q('qualityIssuesRows').innerHTML=list.length?list.map((item,i)=>`<tr>
+      <td>${i+1}</td><td>${escape(item.problem)}</td><td>${escape(item.action)}</td><td>${escape(item.schedule)}</td><td>${escape(item.owner)}</td><td>${escape(item.note)}</td>
+      <td data-edit><button type="button" data-quality-edit="${escape(item.id)}">수정</button><button type="button" data-delete data-quality-delete="${escape(item.id)}">삭제</button></td>
+    </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#7288a2;padding:24px">등록된 특기사항이 없습니다.</td></tr>';
+    q('qualityIssueForm').hidden=!isAdmin();
+  }
+  function render(){
+    const year=getYear(),goal=getGoal(year),data=monthData(year);
+    const valid=data.filter(x=>x.has),returnSum=valid.reduce((a,x)=>a+x.returns,0),shipmentSum=valid.reduce((a,x)=>a+x.shipment,0);
+    const actual=shipmentSum?returnSum/shipmentSum*1000000:null,ach=achievement(goal,actual);
+    q('qualityYearTableTitle').textContent=`${year}년도 성과지표 상세 실적 현황`;
+    q('qualityTargetInput').value=goal===null?'':String(goal);
+    q('qualitySavedTarget').textContent=goal===null?'이 연도의 목표 PPM을 입력해 주세요.':`${year}년 목표 ${number(goal)} PPM`;
+    q('qualityGoalKpi').textContent=goal===null?'미설정':number(goal)+' PPM';
+    q('qualityActualKpi').textContent=actual===null?'미등록':number(actual)+' PPM';
+    q('qualityAchievementKpi').textContent=ach===null?'—':percent(ach);
+    q('qualityQuantityKpi').textContent=valid.length?`${number(returnSum)} / ${number(shipmentSum)}`:'—';
+    const row=(name,cells,last,cls='')=>`<tr class="${cls}"><td>${name}</td>${cells.map(v=>`<td>${v}</td>`).join('')}<td>${last}</td></tr>`;
+    const goals=data.map(()=>goal===null?'—':number(goal));
+    const actuals=data.map(d=>d.has?number(d.ppm):'—');
+    const achieved=data.map(d=>{
+      const value=achievement(goal,d.ppm);
+      if(!d.has||value===null)return '—';
+      return `<span class="${value>=1?'quality-ok':'quality-bad'}">${percent(value)}</span>`;
+    });
+    q('qualityMatrixRows').innerHTML=[
+      row('고객 유출품질 목표 (PPM)',goals,goal===null?'—':number(goal)),
+      row('고객 유출품질 실적 (PPM)',actuals,actual===null?'—':number(actual),'quality-row-actual'),
+      row('목표 달성률 (%)',achieved,ach===null?'—':percent(ach),'quality-row-rate'),
+      row('반품 수량 (EA)',data.map(d=>d.has?number(d.returns):'—'),valid.length?number(returnSum):'—'),
+      row('출하 수량 (EA)',data.map(d=>d.has?number(d.shipment):'—'),valid.length?number(shipmentSum):'—')
+    ].join('');
+    drawChart(data,goal);drawIssues();
+    root.querySelectorAll('[data-edit]').forEach(el=>{if(!isAdmin())el.style.display='none';else el.style.removeProperty('display')});
+  }
+  const selector=q('qualityYear');for(let year=2026;year<=2050;year++)selector.add(new Option(year+'년',String(year)));
+  selector.value='2026';selector.addEventListener('change',()=>{resetIssueForm();render()});
+  q('qualitySaveGoal').addEventListener('click',()=>{
+    const v=Number(q('qualityTargetInput').value);
+    if(!Number.isFinite(v)||!Number.isInteger(v)||v<=0||v>1000000){alert('목표 PPM을 1~1,000,000 사이의 정수로 입력해 주세요.');return}
+    try{editYear({goal:v});render()}catch(err){alert('목표 저장 실패: '+err.message)}
+  });
+  q('qualityIssueForm').addEventListener('submit',e=>{
+    e.preventDefault();const f=e.currentTarget;
+    const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+      problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim()};
+    if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
+    const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
+    try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
+  });
+  q('qualityIssueCancel').addEventListener('click',resetIssueForm);
+  q('qualityIssuesRows').addEventListener('click',e=>{
+    const edit=e.target.closest('[data-quality-edit]'),del=e.target.closest('[data-quality-delete]');if(!isAdmin()||(!edit&&!del))return;
+    const id=edit?.dataset.qualityEdit||del?.dataset.qualityDelete;
+    const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
+      for(const name of ['problem','action','schedule','owner','note'])q('qualityIssueForm').elements[name].value=item[name]||'';
+      q('qualityIssueFormTitle').textContent='특기사항 수정';q('qualityIssueSubmit').textContent='수정 저장';q('qualityIssueCancel').hidden=false;q('qualityIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
+    }else if(del){if(!confirm('선택한 특기사항을 삭제할까요?'))return;
+      try{editYear({issues:items.filter(x=>x.id!==id)});resetIssueForm();render()}catch(err){alert('삭제 실패: '+err.message)}
+    }
+  });
+  window.renderPartialQuality=render;
+  render();
+})();</script><style id="kpi-gate-css">body{visibility:hidden}#kpi-gate{visibility:visible;position:fixed;inset:0;z-index:2147483647;background:#080e1d;color:#e8f1ff;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}#kpi-gate .panel{width:min(360px,90vw);background:#131f33;border:1px solid #355071;border-radius:20px;padding:28px;text-align:center;box-shadow:0 18px 70px #0008}#kpi-gate input{width:100%;box-sizing:border-box;padding:14px;font-size:22px;letter-spacing:9px;text-align:center;border-radius:9px;border:1px solid #5278a6;background:#081223;color:white}#kpi-gate button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:9px;background:#36a4f5;color:#06101d;font-weight:bold;cursor:pointer}#kpi-gate small{display:block;margin-top:14px;color:#aebbd1}body.kpi-ready{visibility:visible}body.kpi-ready #kpi-gate{display:none}</style>
 <div id="kpi-gate"><div class="panel"><h2>JWJMQC 품질 KPI</h2><p>접속 비밀번호 4자리</p><form id="kpi-login"><input autocomplete="off" autofocus="" id="kpi-pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required="" type="password"/><button type="submit">접속하기</button></form><small id="kpi-login-status">관리자 / 조회자 구분</small></div></div>
 <script>
 (async()=>{
@@ -1007,6 +1234,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   }
   for(let i=1;i<=2;i++){const src=document.getElementById('embedded-kpi-part-'+i).textContent;const sc=document.createElement('script');sc.textContent=src;document.body.appendChild(sc)}
   {const enhancement=document.createElement('script');enhancement.textContent="(function(){\n const yearSelect=document.getElementById('yearFilter');\n if(!yearSelect||typeof totalsFor!=='function'||typeof renderQuantityCharts!=='function')return;\n const previously=Number(yearSelect.value);\n yearSelect.replaceChildren();\n for(let year=2050;year>=2026;year--)yearSelect.add(new Option(year+'년',String(year)));\n yearSelect.value=String(previously>=2026&&previously<=2050?previously:2026);\n const graphs=document.getElementById('returnQtyChart');\n const title=graphs?.parentElement?.querySelector('h3');\n if(title)title.textContent='월별 반품수량 (EA) · 수량 반품률 (PPM)';\n const wrapper=document.getElementById('customerPage');\n const section=document.createElement('section');section.className='card';section.id='customerAnnualSection';section.style.marginTop='20px';\n section.innerHTML='<div class=\"toolbar\" style=\"margin:0 0 12px;gap:12px;flex-wrap:wrap\"><h2 style=\"margin:0\">고객유출불량 연간 집계</h2><button type=\"button\" class=\"btn\" id=\"customerAnnualToggle\">연간 집계 보기</button></div><div id=\"customerAnnualContent\" hidden><p style=\"margin:0 0 12px;opacity:.8\">선택한 연도의 1~12월 출하·반품 실적 및 연간 합계 (등록된 월만 합산)</p><div class=\"tablewrap\" style=\"overflow-x:auto\"><table class=\"process-table\" style=\"width:100%;min-width:770px;text-align:right\"><thead><tr><th>월</th><th>출하수량 (EA)</th><th>반품수량 (EA)</th><th>수량 반품률 (PPM)</th><th>출하금액 (원)</th><th>반품금액 (원)</th><th>금액 반품률 (%)</th></tr></thead><tbody id=\"customerAnnualRows\"></tbody></table></div></div>';\n const charts=wrapper.querySelector('.grid2');charts.insertAdjacentElement('afterend',section);\n const style=document.createElement('style');style.textContent='#returnQtyChart.jw-ppm-chart{display:block!important;height:auto!important;min-height:245px!important;overflow-x:auto}#returnQtyChart.jw-ppm-chart svg{display:block;width:100%;min-width:550px;height:auto;max-height:300px}#customerAnnualSection .tablewrap td,#customerAnnualSection .tablewrap th{padding:9px 12px;white-space:nowrap}#customerAnnualSection .jw-total{font-weight:800;background:rgba(78,144,235,.12)}';document.head.appendChild(style);\n let open=false;\n document.getElementById('customerAnnualToggle').onclick=()=>{open=!open;document.getElementById('customerAnnualContent').hidden=!open;document.getElementById('customerAnnualToggle').textContent=open?'연간 집계 닫기':'연간 집계 보기';if(open)renderAnnual()};\n const fmt=n=>Math.round(n).toLocaleString('ko-KR');\n function monthly(){const year=yearSelect.value;return Array.from({length:12},(_,i)=>{const key=year+'-'+String(i+1).padStart(2,'0');const present=!!shipmentStore[key];const x=present?totalsFor(key)['합계']:null;return {month:i+1,present,shipmentQty:x?Math.abs(Number(x.shipmentQty)||0):0,returnQty:x?Math.abs(Number(x.returnQty)||0):0,shipment:x?Math.abs(Number(x.shipment)||0):0,returns:x?Math.abs(Number(x.returns)||0):0}})}\n function renderAnnual(){if(!open)return;const data=monthly(),total={shipmentQty:0,returnQty:0,shipment:0,returns:0};const rows=data.map(d=>{if(d.present)for(const k of Object.keys(total))total[k]+=d[k];const ppm=d.shipmentQty?fmt(d.returnQty/d.shipmentQty*1e6):'—',rate=d.shipment?(d.returns/d.shipment*100).toFixed(2)+'%':'—';return '<tr><td>'+d.month+'월'+(d.present?'':' (미등록)')+'</td><td>'+(d.present?fmt(d.shipmentQty):'—')+'</td><td>'+(d.present?fmt(d.returnQty):'—')+'</td><td>'+ppm+'</td><td>'+(d.present?fmt(d.shipment):'—')+'</td><td>'+(d.present?fmt(d.returns):'—')+'</td><td>'+rate+'</td></tr>'});rows.push('<tr class=\"jw-total\"><td>연간 합계</td><td>'+fmt(total.shipmentQty)+'</td><td>'+fmt(total.returnQty)+'</td><td>'+(total.shipmentQty?fmt(total.returnQty/total.shipmentQty*1e6):'—')+'</td><td>'+fmt(total.shipment)+'</td><td>'+fmt(total.returns)+'</td><td>'+(total.shipment?(total.returns/total.shipment*100).toFixed(2)+'%':'—')+'</td></tr>');document.getElementById('customerAnnualRows').innerHTML=rows.join('')}\n function renderPpmOnly(){\n  const host=document.getElementById('customerPpmChart');\n  if(!host)return;\n  const data=monthly(),W=800,H=298,L=68,R=22,T=72,B=41,pw=W-L-R,ph=H-T-B,base=T+ph;\n  const available=data.filter(d=>d.present&&d.shipmentQty>0).map(d=>({...d,ppm:d.returnQty/d.shipmentQty*1000000}));\n  if(!available.length){host.innerHTML='<div class=\"process-trend-empty\">월별 출하·반품 자료를 등록하면 PPM 추이가 표시됩니다.</div>';return;}\n  const max=Math.max(1,...available.map(d=>d.ppm))*1.18;\n  const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;\n  let parts=[`<svg class=\"kpi-precise-svg kpi-customer-svg\" viewBox=\"0 0 ${W} ${H}\" role=\"img\" aria-label=\"월별 수량 반품률 PPM 선형그래프\">`];\n  for(let k=0;k<=4;k++){\n   const yy=base-k*ph/4;\n   parts.push(`<line x1=\"${L}\" y1=\"${yy}\" x2=\"${W-R}\" y2=\"${yy}\" class=\"kpi-plot-line\"/><text x=\"${L-10}\" y=\"${yy+4}\" text-anchor=\"end\" class=\"kpi-axis-label\">${kpiChartAxis(max*k/4)}</text>`);\n  }\n  for(let m=1;m<=12;m++)parts.push(`<text x=\"${x(m)}\" y=\"${H-14}\" text-anchor=\"middle\" class=\"kpi-month-label\">${m}월</text>`);\n  // Missing monthly records break the line: never display an unregistered month as 0 PPM.\n  const points=available.map(d=>({m:d.month,x:x(d.month),y:y(d.ppm),ppm:d.ppm}));\n  for(let i=1;i<points.length;i++){\n   const a=points[i-1],b=points[i];\n   if(b.m===a.m+1)parts.push(`<line x1=\"${a.x}\" y1=\"${a.y}\" x2=\"${b.x}\" y2=\"${b.y}\" stroke=\"#8b6dcb\" stroke-width=\"3.3\" stroke-linecap=\"round\"/>`);\n  }\n  for(const p of points)parts.push(`<circle cx=\"${p.x}\" cy=\"${p.y}\" r=\"5\" fill=\"#8b6dcb\" stroke=\"#fff\" stroke-width=\"1.5\"><title>${p.m}월 ${kpiChartNumber(p.ppm)} PPM</title></circle>`);\n  const labels=points.map(p=>({x:p.x,y:p.y-14,text:kpiChartNumber(p.ppm),title:`${p.m}월 ${kpiChartNumber(p.ppm)} PPM`}));\n  for(const label of kpiSafeLabels(labels,[],24))parts.push(`<text x=\"${label.x}\" y=\"${Math.max(18,label.y)}\" class=\"kpi-exact-label\" text-anchor=\"middle\"><title>${label.title}</title>${label.text}</text>`);\n  parts.push('</svg>');\n  const totalShipment=available.reduce((sum,d)=>sum+d.shipmentQty,0);\n  const totalReturns=available.reduce((sum,d)=>sum+d.returnQty,0);\n  const totalPpm=totalShipment?kpiChartNumber(totalReturns/totalShipment*1000000):'—';\n  host.classList.add('kpi-precise-host');\n  host.innerHTML=`<div class=\"process-trend-body\">${parts.join('')}<div class=\"process-trend-meta\">${available.length}개월 등록 · 연간 종합 <b style=\"color:#17365d\">${totalPpm} PPM</b></div></div>`;\n }\n\n const original=window.renderQuantityCharts;\n window.renderQuantityCharts=function(){original();renderPpmOnly();renderAnnual()};\n window.renderQuantityCharts();\n yearSelect.dispatchEvent(new Event('change'));\n})();";document.body.appendChild(enhancement)}
+  {const partial=document.getElementById('embedded-kpi-part-quality');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
   if(result.role!=='admin'){
    document.querySelectorAll('input[type="file"]').forEach(x=>{x.disabled=true;x.style.display='none'});
    const ob=new MutationObserver(()=>{document.querySelectorAll('[data-edit],[data-delete]').forEach(x=>x.style.display='none')});ob.observe(document.body,{childList:true,subtree:true});
@@ -1014,7 +1242,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   // 새로고침 시에는 앞서 보던 KPI 화면을 복원한다.
   if(quick){
    const page=sessionStorage.getItem('jwjmqc_open_page');
-   if(['customer','process','vendor','dashboard'].includes(page)&&typeof showPage==='function')showPage(page);
+   if(['customer','process','vendor','quality','dashboard'].includes(page)&&typeof showPage==='function')showPage(page);
   }
   document.documentElement.classList.add('jwjmqc-app-loaded');
   if(quick){
@@ -1066,7 +1294,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const btn=e.target.closest?.('[data-page],#topHome,#topKpi');
   if(!btn)return;
   const page=btn.id==='topHome'?'dashboard':btn.id==='topKpi'?'customer':btn.dataset.page;
-  if(['dashboard','customer','process','vendor'].includes(page))sessionStorage.setItem('jwjmqc_open_page',page);
+  if(['dashboard','customer','process','vendor','quality'].includes(page))sessionStorage.setItem('jwjmqc_open_page',page);
  },true);
  document.getElementById('kpi-login').addEventListener('submit',async e=>{e.preventDefault();status.textContent='연결 중...';try{await request('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('kpi-pin').value})});await start();sessionStorage.setItem(loginFlag,'1')}catch(err){status.textContent=err.message}});
  if(isReload&&sessionStorage.getItem(loginFlag)==='1'){try{await start({quick:true})}catch(e){sessionStorage.removeItem(loginFlag);document.documentElement.classList.remove('kpi-reload-session');status.textContent='비밀번호를 입력해 주세요.'}}
