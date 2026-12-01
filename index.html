@@ -728,6 +728,24 @@ body.quality-photo-open{overflow:hidden}
 #removeShipmentFile:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
 #removeShipmentFile:not(:disabled){white-space:nowrap}
 </style>
+<style id="jwjmqc-process-monthly-upload-css">
+#processPage .process-view-actions{margin:18px 0 12px;align-items:center;gap:12px}
+#processPage .process-view-actions label{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#24405f}
+#processPage .process-month-upload{display:block!important;margin:12px 0 15px!important;padding:18px!important;background:#f4f8ff!important;border:1px dashed #9dbce9!important;border-radius:12px!important;color:#1d3555!important}
+#processPage .process-month-upload-header{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:13px}
+#processPage .process-month-upload-header>.unified-upload-heading{font-size:17px!important;line-height:1.5!important}
+#processPage .process-month-upload-header>#processUploadTitle{font-size:15px;line-height:1.5;color:#173c68}
+#processPage .process-month-upload-buttons{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#processPage .process-month-upload-buttons>label{font-weight:700;color:#254668;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#processPage .process-month-upload-buttons select{min-width:100px}
+#processPage .process-month-upload-buttons input[type=file]{max-width:330px;min-width:160px;padding:7px;border:1px solid #bdcde1;border-radius:9px;background:#fff;color:#243e5d;box-sizing:border-box}
+#processPage #processRemove:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
+#processPage .process-upload-status{font-size:12px;font-weight:600;color:#506b89;margin:13px 0 10px;overflow-wrap:anywhere}
+#processPage .process-upload-month-tabs{display:grid;grid-template-columns:repeat(12,minmax(43px,1fr));gap:5px;overflow-x:auto;padding:3px 0 4px}
+#processPage .process-upload-month-tabs .month-tab{min-width:43px;white-space:nowrap;padding:9px 4px;font-size:12px;font-weight:700}
+#processPage .process-price-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+@media(max-width:760px){#processPage .process-month-upload-buttons{align-items:stretch}#processPage .process-month-upload-buttons input[type=file]{max-width:100%;width:100%}#processPage .process-upload-month-tabs{grid-template-columns:repeat(12,48px)}#processPage .process-price-tools .process-note{flex-basis:100%}}
+</style>
 </head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
 <details class="jw-topnav-details jw-topnav-partial">
@@ -767,8 +785,31 @@ body.quality-photo-open{overflow:hidden}
  <div class="jw-home-group-links" id="jwHomeGroupLinks"></div>
 </div><button aria-label="메인" class="jw-ref-hotspot" data-page="dashboard" style="left:0.8999999999999999%;top:18.2%;width:13.3%;height:6.800000000000001%" title="메인" type="button"></button><button aria-label="공정품질실적" class="jw-ref-hotspot" data-page="process" style="left:0.8999999999999999%;top:26.200000000000003%;width:13.3%;height:6.5%" title="공정품질실적" type="button"></button><button aria-label="고객유출불량" class="jw-ref-hotspot" data-page="customer" style="left:0.8999999999999999%;top:33.900000000000006%;width:13.3%;height:6.5%" title="고객유출불량" type="button"></button><button aria-label="공정품질실적 카드" class="jw-ref-hotspot" data-page="process" style="left:18.0%;top:55.400000000000006%;width:18.8%;height:24.5%" title="공정품질실적 카드" type="button"></button><button aria-label="고객유출불량 카드" class="jw-ref-hotspot" data-page="customer" style="left:38.1%;top:55.400000000000006%;width:18.8%;height:24.5%" title="고객유출불량 카드" type="button"></button><button aria-label="외주불량 현황" class="jw-ref-hotspot jw-vendor-side-hotspot" data-page="vendor" title="외주불량 현황" type="button"></button><div aria-label="JWJM 전우정밀" class="jw-ref-logo"><b>JWJM</b><small>전우정밀</small></div><div class="home-bottom"><span>JW · QUALITY INTELLIGENCE</span><span>PRECISION THROUGH DATA</span></div></section><section aria-label="공정품질실적" class="process-page" hidden="" id="processPage">
 <div class="process-hero"><div class="eyebrow">QUALITY PERFORMANCE · PROCESS KPI</div><h1>공정품질 실적</h1><p>대형프레스 · 소형프레스 · 자동화 · 조립검사반 | 생산수량 · 불량수량 · PPM · 실패비용</p></div>
-<div class="process-actions"><strong class="unified-upload-heading">엑셀 업로드 영역</strong><select aria-label="연도" id="processYear"></select><label class="btn primary" style="cursor:pointer">MES 엑셀 등록 <input accept=".xlsx,.xls" id="processFile" style="display:none" type="file"/></label><label class="btn primary" style="cursor:pointer;background:#0e7490">단가표 엑셀 업로드 <input accept=".xlsx,.xls" id="processPriceFile" style="display:none" type="file"/></label><button class="btn" id="processPriceTemplate" type="button">단가표 양식 다운로드</button><button class="btn danger" id="processRemove" type="button">등록 데이터 삭제</button><label>조회 기간 <select id="processMonth"></select></label><label>업로드 대상 월 <select id="processUploadMonth"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label><button class="btn" id="processAnnualBtn" style="border:1px solid #2563eb;color:#1d4ed8;font-weight:800" type="button">연간 집계 보기</button><span id="processPeriodLabel" style="font-size:12px;font-weight:800;color:#1e40af"></span><label>공정 <select id="processLine"><option value="all">전체 공정</option><option>대형프레스</option><option>소형프레스</option><option>자동화</option><option>조립검사반</option></select></label><span class="process-hint" id="processStatus"></span></div>
-<div class="process-note" id="processPriceStatus" style="margin:10px 0"></div><div class="process-kpis"><div class="process-kpi"><div class="label">생산수량</div><div class="value" id="pkProduction">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">불량수량</div><div class="value" id="pkDefects">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">공정 불량률</div><div class="value" id="pkPpm">—</div><div class="unit">PPM</div></div><div class="process-kpi"><div class="label">실패비용</div><div class="value" id="pkCost">—</div><div class="unit">원 · 등록 단가표 기준</div></div></div>
+<div class="process-actions process-view-actions">
+<label>연도 <select aria-label="연도" id="processYear"></select></label>
+<label>조회 기간 <select id="processMonth"></select></label>
+<button class="btn" id="processAnnualBtn" style="border:1px solid #2563eb;color:#1d4ed8;font-weight:800" type="button">연간 집계 보기</button>
+<label>공정 <select id="processLine"><option value="all">전체 공정</option><option>대형프레스</option><option>소형프레스</option><option>자동화</option><option>조립검사반</option></select></label>
+<span id="processPeriodLabel" style="font-size:12px;font-weight:800;color:#1e40af"></span>
+<span class="process-hint" id="processStatus"></span>
+</div>
+<div class="upload-panel process-month-upload" id="processMonthUploadPanel">
+<div class="process-month-upload-header"><strong class="unified-upload-heading">엑셀 업로드 영역</strong><strong id="processUploadTitle">선택 월 엑셀 업로드</strong><div class="hint">.xlsx / .xls 파일 · 선택한 연도·월의 MES 자료만 등록·교체합니다.</div></div>
+<div class="process-month-upload-buttons">
+<label>등록·삭제 대상 월 <select aria-label="MES 등록 및 삭제 대상 월" id="processUploadMonth"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label>
+<input type="file" accept=".xlsx,.xls" aria-label="MES 엑셀 파일 선택" id="processFile"/>
+<button class="btn" id="processCancel" type="button">파일 선택 취소</button>
+<button class="btn danger" id="processRemove" type="button" disabled>선택 월 자료 삭제</button>
+</div>
+<div class="process-upload-status" id="processUploadStatus" aria-live="polite">선택한 월의 등록 자료를 확인하세요.</div>
+<div class="process-upload-month-tabs" id="processUploadMonthTabs" aria-label="공정품질 엑셀 대상 월 선택"></div>
+</div>
+<div class="process-price-tools">
+<label class="btn primary" style="cursor:pointer;background:#0e7490">단가표 엑셀 업로드 <input accept=".xlsx,.xls" id="processPriceFile" style="display:none" type="file"/></label>
+<button class="btn" id="processPriceTemplate" type="button">단가표 양식 다운로드</button>
+<div class="process-note" id="processPriceStatus" style="margin:0;flex:1;min-width:250px"></div>
+</div>
+<div class="process-kpis"><div class="process-kpi"><div class="label">생산수량</div><div class="value" id="pkProduction">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">불량수량</div><div class="value" id="pkDefects">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">공정 불량률</div><div class="value" id="pkPpm">—</div><div class="unit">PPM</div></div><div class="process-kpi"><div class="label">실패비용</div><div class="value" id="pkCost">—</div><div class="unit">원 · 등록 단가표 기준</div></div></div>
 <div class="process-tabs"><button class="active" data-ptab="overview" type="button">공정별 실적</button><button data-ptab="defects" type="button">불량 유형별 현황</button><button data-ptab="monthly" type="button">월별 추이</button></div>
 <div id="processOverview"><div class="process-panel"><h2>공정별 생산 · 품질 실적</h2><p class="process-hint">프레스반 소계 및 전체 합계 포함</p><div class="tablewrap"><table class="process-table"><thead><tr><th>공정</th><th>생산수량 (EA)</th><th>불량수량 (EA)</th><th>PPM</th><th>실패비용 (원)</th></tr></thead><tbody id="processSummaryRows"></tbody></table></div></div><div class="process-two"><div class="process-panel"><h2>공정별 불량률 비교</h2><div class="process-graph" id="processPpmGraph"></div></div><div class="process-panel"><h2>공정별 실패비용</h2><div class="process-graph" id="processCostGraph"></div></div></div><div class="process-two"><div class="process-panel"><h2>불량 유형 WORST 5</h2><p class="process-hint">선택한 월·공정의 불량수량 기준 상위 5개</p><div id="processWorstTypes"></div></div><div class="process-panel"><h2>설비별 WORST 5</h2><p class="process-hint">선택한 월·공정의 설비별 불량수량 기준 상위 5개</p><div id="processWorstEquipment"></div></div></div></div>
 <div hidden="" id="processDefects"><div class="process-panel"><h2>공정별 불량 유형 상세</h2><p class="process-hint">공정품질실적 불량 유형별 상세 · 가로 스크롤 가능</p><div class="tablewrap"><table class="process-table" id="processDefectTable"></table></div>
@@ -1076,7 +1117,20 @@ function processLineFor(workplace,equipment,code){
 function emptyProcess(line){return {line,production:0,defects:0,cost:0,types:Object.fromEntries(PROCESS_TYPES.map(t=>[t,0])),unpriced:0,records:0}}
 function monthProcess(m){const rows=processData[String(m)]?.rows||[];const groups=Object.fromEntries(PROCESS_LINES.map(l=>[l,emptyProcess(l)]));let unclassified=0,unpriced=0,mismatch=0;for(const r of rows){const line=monthEquipmentLine(m,r.workplace,r.equipment,r.code);if(!line){unclassified++;continue}const g=groups[line];g.records++;g.production+=r.production;g.defects+=r.defects;const unit=priceFor(r.part);if(r.defects>0&&unit===null){g.unpriced++;unpriced++}else{g.cost+=r.defects*(unit??0)};for(const [k,v] of Object.entries(r.types||{})){const category=(k==='불량 미분류'||k==='미분류')?'도장불량':k;g.types[category]=(g.types[category]||0)+v;}const t=Object.values(r.types||{}).reduce((a,b)=>a+b,0);if(Math.abs(t-r.defects)>0.01){g.types['도장불량']=(g.types['도장불량']||0)+r.defects-t;mismatch++}}return {groups,unclassified,unpriced,mismatch,rows:rows.length}}
 function combineProcess(months){const combined=Object.fromEntries(PROCESS_LINES.map(l=>[l,emptyProcess(l)]));let unclassified=0,unpriced=0,mismatch=0,rows=0;for(const m of months){const x=monthProcess(m);unclassified+=x.unclassified;unpriced+=x.unpriced;mismatch+=x.mismatch;rows+=x.rows;for(const l of PROCESS_LINES){const a=combined[l],b=x.groups[l];a.production+=b.production;a.defects+=b.defects;a.cost+=b.cost;a.records+=b.records;for(const t of PROCESS_TYPES)a.types[t]+=b.types[t]||0}}return {groups:combined,unclassified,unpriced,mismatch,rows}}
-const processMonth=$('processMonth');$('processUploadMonth').value=String(new Date().getMonth()+1);processMonth.innerHTML='<option value="all">연간 전체</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===9?'selected':''}>${i+1}월</option>`).join('');
+const processMonth=$('processMonth');
+processMonth.innerHTML='<option value="all">연간 전체</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===9?'selected':''}>${i+1}월</option>`).join('');
+$('processUploadMonth').value=processMonth.value==='all'?'10':processMonth.value;
+function renderProcessUploadControls(){
+ const month=Number($('processUploadMonth').value),year=processYear.value;
+ const record=processData[String(month)];
+ $('processUploadTitle').textContent=`${year}년 ${month}월 엑셀 업로드`;
+ const remove=$('processRemove');remove.disabled=!record;
+ remove.textContent=`${month}월 등록 자료 삭제`;
+ remove.title=record?`${year}년 ${month}월 MES 자료만 삭제 (다른 월 및 단가표 유지)`:`${year}년 ${month}월 등록된 MES 자료가 없습니다.`;
+ $('processUploadStatus').textContent=record?`등록 완료: ${record.file||'MES 엑셀'} · ${(record.rows||[]).length.toLocaleString('ko-KR')}행`:'해당 월에 등록된 MES 자료가 없습니다.';
+ $('processUploadMonthTabs').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1;return `<button type="button" class="month-tab ${m===month?'selected':''} ${processData[String(m)]?'has-data':''}" data-process-month="${m}" title="${year}년 ${m}월 선택">${m}월</button>`}).join('');
+}
+
 function renderProcess(){const mo=processMonth.value,line=$('processLine').value;$('processPeriodLabel').textContent=mo==='all'?'연간 전체 (등록된 월 합계)':mo+'월 실적';$('processAnnualBtn').textContent=mo==='all'?'월별 집계 보기':'연간 집계 보기';const months=mo==='all'?Array.from({length:12},(_,i)=>i+1):[Number(mo)];const result=combineProcess(months);const all=PROCESS_LINES.map(l=>result.groups[l]);const selected=line==='all'?all:all.filter(x=>x.line===line);const sum=(arr,k)=>arr.reduce((a,x)=>a+(x[k]||0),0);const p=sum(selected,'production'),d=sum(selected,'defects'),cost=sum(selected,'cost');const available=months.some(m=>processData[String(m)]);
 $('pkProduction').textContent=available?pf(p):'—';$('pkDefects').textContent=available?pf(d):'—';$('pkPpm').textContent=available?pf(ppm(d,p)):'—';$('pkCost').textContent=available?(result.unpriced?'집계중 '+pf(cost):pf(cost)):'—';priceRefresh();
 $('processStatus').textContent=available?`업로드 ${months.filter(m=>processData[String(m)]).map(m=>m+'월').join(', ')} · ${pf(result.rows)}행 · 미분류 ${pf(result.unclassified)}건 · 단가누락 ${pf(result.unpriced)}건 · 불량수량 불일치 ${pf(result.mismatch)}건`:'업로드된 MES 자료 없음';
@@ -1126,8 +1180,45 @@ renderProcessTrend('processTrendProduction','production','#3275cc');
 renderProcessTrend('processTrendDefects','defects','#e77b6e');
 renderProcessTrend('processTrendPpm','ppm','#8a67cb');
 renderProcessTrend('processTrendCost','cost','#149e9b');
-$('processMonthlyRows').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1,rs=combineProcess([m]),ss=line==='all'?PROCESS_LINES.map(l=>rs.groups[l]):[rs.groups[line]],a=sum(ss,'production'),b=sum(ss,'defects');return `<tr><td>${m}월</td><td>${processData[String(m)]?pf(a):'—'}</td><td>${processData[String(m)]?pf(b):'—'}</td><td>${processData[String(m)]?pf(ppm(b,a)):'—'}</td><td>${processData[String(m)]?pf(sum(ss,'cost')):'—'}</td></tr>`}).join('')+(()=>{const availableMonths=Array.from({length:12},(_,i)=>i+1).filter(m=>processData[String(m)]);if(!availableMonths.length)return '';const annual=combineProcess(availableMonths);const gs=line==='all'?PROCESS_LINES.map(l=>annual.groups[l]):[annual.groups[line]];const p=sum(gs,'production'),d=sum(gs,'defects');return `<tr class="total"><td>연간 합계 (${availableMonths.length}개월)</td><td>${pf(p)}</td><td>${pf(d)}</td><td>${pf(ppm(d,p))}</td><td>${pf(sum(gs,'cost'))}</td></tr>`})() ;}
-$('processFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});let added=0,issues=[];for(const sheet of wb.SheetNames){const parsedMonth=Number((sheet.match(/^(\d{1,2})월$/)||[])[1]);const m=(parsedMonth>=1&&parsedMonth<=12)?parsedMonth:(wb.SheetNames.length===1?Number($('processUploadMonth').value):NaN);if(!(m>=1&&m<=12))continue;const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});const h=raw.findIndex(r=>String(r[1]||'').trim()==='작업장'&&String(r[11]||'').trim()==='실적량');if(h<0)continue;const headers=raw[h];const equipmentSummary=extractMonthEquipmentMap(raw);const rows=[];for(const r of raw.slice(h+1)){if(String(r[2]||'').replace(/\s/g,'').includes('[합계]'))break;const workplace=String(r[1]||'').trim(),equipment=String(r[5]||'').trim();if(!['프레스반','조립검사반'].includes(workplace)||!String(r[2]||'').trim()||!equipment)continue;const production=pn(r[11]),defects=pn(r[12]);if(!production&&!defects)continue;const types={};for(let c=13;c<=29;c++){const label=RAW_TYPE_MAP[String(headers[c]||'').trim()];if(label)types[label]=(types[label]||0)+pn(r[c])}rows.push({workplace,equipment,part:String(r[2]||'').trim(),code:String(r[4]||'').trim(),production,defects,types})}if(rows.length){processData[String(m)]={file:file.name,rows,equipmentMap:equipmentSummary.map,equipmentSourceRow:equipmentSummary.row};added++;issues.push(`${m}월 ${rows.length.toLocaleString()}행 · 설비 ${equipmentSummary.count}개 (집계표 ${equipmentSummary.row||'미검출'}행)`)}}if(!added)throw Error('월별 시트(예: 10월) 또는 단일 시트에서 MES 원본 B열 작업장, L열 실적량 데이터를 찾지 못했습니다.');try{saveProcessYears()}catch{alert('브라우저 저장 용량 초과: 현재 화면에는 반영되지만 새로고침 후 유지되지 않을 수 있습니다.')}processMonth.value=String(Math.max(...Object.keys(processData).map(Number).filter(n=>n>=1&&n<=12)));renderProcess();alert('월별 MES 등록 완료 (기존 다른 월 자료 유지): '+issues.join(', '))}catch(err){console.error(err);alert('MES 업로드 실패: '+err.message)}finally{e.target.value=''}};
+$('processMonthlyRows').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1,rs=combineProcess([m]),ss=line==='all'?PROCESS_LINES.map(l=>rs.groups[l]):[rs.groups[line]],a=sum(ss,'production'),b=sum(ss,'defects');return `<tr><td>${m}월</td><td>${processData[String(m)]?pf(a):'—'}</td><td>${processData[String(m)]?pf(b):'—'}</td><td>${processData[String(m)]?pf(ppm(b,a)):'—'}</td><td>${processData[String(m)]?pf(sum(ss,'cost')):'—'}</td></tr>`}).join('')+(()=>{const availableMonths=Array.from({length:12},(_,i)=>i+1).filter(m=>processData[String(m)]);if(!availableMonths.length)return '';const annual=combineProcess(availableMonths);const gs=line==='all'?PROCESS_LINES.map(l=>annual.groups[l]):[annual.groups[line]];const p=sum(gs,'production'),d=sum(gs,'defects');return `<tr class="total"><td>연간 합계 (${availableMonths.length}개월)</td><td>${pf(p)}</td><td>${pf(d)}</td><td>${pf(ppm(d,p))}</td><td>${pf(sum(gs,'cost'))}</td></tr>`})();renderProcessUploadControls();}
+$('processFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const targetMonth=Number($('processUploadMonth').value),targetYear=processYear.value;
+ try{
+  if(!Number.isInteger(targetMonth)||targetMonth<1||targetMonth>12)throw Error('등록할 월을 먼저 선택해 주세요.');
+  await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+  // 1월~12월 시트를 포함한 파일에서도 선택한 월만 읽는다. 다른 월은 수정하지 않는다.
+  const tagged=wb.SheetNames.map(name=>({name,match:name.trim().match(/^(\d{1,2})월(?:\s|$)/)})).filter(x=>x.match);
+  const selected=tagged.find(x=>Number(x.match[1])===targetMonth);
+  if(tagged.length&&!selected)throw Error(`${targetMonth}월 시트가 없습니다. 엑셀의 월별 시트와 선택한 월을 확인해 주세요.`);
+  const candidates=selected?[selected.name]:wb.SheetNames;
+  let parsed=null;
+  for(const sheet of candidates){
+   const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});
+   const h=raw.findIndex(r=>String(r[1]||'').trim()==='작업장'&&String(r[11]||'').trim()==='실적량');
+   if(h<0)continue;
+   const headers=raw[h],equipmentSummary=extractMonthEquipmentMap(raw),rows=[];
+   for(const r of raw.slice(h+1)){
+    if(String(r[2]||'').replace(/\s/g,'').includes('[합계]'))break;
+    const workplace=String(r[1]||'').trim(),equipment=String(r[5]||'').trim();
+    if(!['프레스반','조립검사반'].includes(workplace)||!String(r[2]||'').trim()||!equipment)continue;
+    const production=pn(r[11]),defects=pn(r[12]);if(!production&&!defects)continue;
+    const types={};for(let c=13;c<=29;c++){const label=RAW_TYPE_MAP[String(headers[c]||'').trim()];if(label)types[label]=(types[label]||0)+pn(r[c])}
+    rows.push({workplace,equipment,part:String(r[2]||'').trim(),code:String(r[4]||'').trim(),production,defects,types});
+   }
+   if(rows.length){parsed={file:file.name,rows,equipmentMap:equipmentSummary.map,equipmentSourceRow:equipmentSummary.row};break}
+  }
+  if(!parsed)throw Error('MES 원본 B열 작업장, L열 실적량 데이터가 없습니다. 엑셀 양식을 확인해 주세요.');
+  if(processYear.value!==targetYear||Number($('processUploadMonth').value)!==targetMonth)throw Error('업로드 중 연도 또는 월이 변경됐습니다. 다시 선택해 주세요.');
+  const key=String(targetMonth),previous=processData[key];
+  if(previous&&!confirm(`${targetYear}년 ${targetMonth}월에 등록된 엑셀 자료를 새 파일로 교체할까요?\n다른 월의 자료는 그대로 유지됩니다.`))return;
+  processData[key]=parsed;
+  try{saveProcessYears()}catch(err){if(previous)processData[key]=previous;else delete processData[key];throw Error('MES 저장 실패: '+err.message)}
+  processMonth.value=key;
+  renderProcess();
+  alert(`${targetYear}년 ${targetMonth}월 MES 등록 완료: ${parsed.rows.length.toLocaleString('ko-KR')}행 (다른 월 유지)`);
+ }catch(err){console.error(err);alert('MES 업로드 실패: '+err.message)}finally{e.target.value=''}
+};
 
 // 품번별 단가표는 별도 업로드하여 브라우저에 보관. MES A:AD 원본만으로 비용 재계산.
 $('processPriceFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});let best={count:0,prices:{},sheet:'',duplicate:0};
@@ -1136,8 +1227,35 @@ $('processPriceFile').onchange=async e=>{const file=e.target.files?.[0];if(!file
 for(const sheet of wb.SheetNames){const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});const prices={},duplicates=new Set();for(const r of raw){const code=normPart(r[0]);const valueRaw=r[22];const value=typeof valueRaw==='number'?valueRaw:Number(String(valueRaw??'').replace(/[,₩원\s]/g,''));if(!code||!String(valueRaw??'').trim()||!Number.isFinite(value)||value<0)continue;if(Object.prototype.hasOwnProperty.call(prices,code)&&prices[code]!==value)duplicates.add(code);prices[code]=value}const count=Object.keys(prices).length;if(count>best.count)best={count,prices,sheet,duplicate:duplicates.size}}
 if(!best.count)throw Error('단가표의 A열 품목코드와 W열 단가를 확인해 주세요. (파일명·시트명은 자유)');if(best.duplicate&&!confirm(`동일 품번에 서로 다른 단가가 ${best.duplicate}개 있습니다. 마지막 값을 적용할까요?`))return;if(!confirm(`${best.sheet} 시트의 ${best.count.toLocaleString()}개 단가로 기존 단가 DB 전체를 교체할까요?`))return;const old=priceDB,oldInfo=priceInfo;priceDB=best.prices;priceInfo={file:file.name,date:new Date().toLocaleString('ko-KR'),sheet:best.sheet};try{localStorage.setItem(PRICE_STORAGE,JSON.stringify({prices:priceDB,info:priceInfo}))}catch(err){priceDB=old;priceInfo=oldInfo;throw Error('단가표 저장 공간 부족: '+err.message)}renderProcess();alert(`단가표 등록 완료: ${best.count.toLocaleString()}개 품번. MES 실패비용을 재계산했습니다.`)}catch(err){console.error(err);alert('단가표 업로드 실패: '+err.message)}finally{e.target.value=''}};
 $('processPriceTemplate').onclick=async()=>{await loadSheetJS();const header=Array(27).fill('');header[0]='품목코드 (A열)';header[22]='단가 (W열)';const sample=Array(27).fill('');sample[0]='JWETC01-PS2';sample[22]=100;const ws=XLSX.utils.aoa_to_sheet([header,sample]);ws['!cols']=Array.from({length:27},(_,i)=>({wch:i===0?28:i===22?18:10}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'단가표');XLSX.writeFile(wb,'JWJMQC_단가표_A열_W열_양식.xlsx')};
-$('processRemove').onclick=()=>{if(!confirm(processYear.value+'년 공정품질 MES 등록 자료를 삭제할까요?'))return;processData={};saveProcessYears();renderProcess()};
-processYear.onchange=setProcessYear;processMonth.onchange=renderProcess;$('processAnnualBtn').onclick=()=>{if(processMonth.value==='all'){const loaded=Object.keys(processData).map(Number).filter(m=>m>=1&&m<=12);processMonth.value=String(loaded.length?Math.max(...loaded):10)}else{processMonth.value='all'}renderProcess()};$('processLine').onchange=renderProcess;
+$('processRemove').onclick=()=>{
+ const month=Number($('processUploadMonth').value),year=processYear.value,key=String(month);
+ const record=processData[key];if(!record){renderProcessUploadControls();return;}
+ if(!confirm(`${year}년 ${month}월 MES 엑셀 자료 [${record.file||'파일명 없음'}]를 삭제할까요?\n다른 연도·월 및 단가표는 유지됩니다.`))return;
+ delete processData[key];
+ try{saveProcessYears()}catch(err){processData[key]=record;alert('삭제 저장 실패: '+err.message);renderProcessUploadControls();return;}
+ $('processFile').value='';renderProcess();
+};
+$('processCancel').onclick=()=>{$('processFile').value='';$('processUploadStatus').textContent='파일 선택을 취소했습니다. 기존 등록 자료는 유지됩니다.';};
+$('processUploadMonth').onchange=()=>{
+ const month=$('processUploadMonth').value;
+ $('processFile').value='';processMonth.value=month;renderProcess();
+};
+$('processUploadMonthTabs').onclick=e=>{
+ const b=e.target.closest('[data-process-month]');if(!b)return;
+ $('processUploadMonth').value=b.dataset.processMonth;
+ $('processUploadMonth').dispatchEvent(new Event('change'));
+};
+processYear.onchange=()=>{$('processFile').value='';setProcessYear()};
+processMonth.onchange=()=>{
+ if(processMonth.value!=='all')$('processUploadMonth').value=processMonth.value;
+ renderProcess();
+};
+$('processAnnualBtn').onclick=()=>{
+ if(processMonth.value==='all')processMonth.value=$('processUploadMonth').value;
+ else processMonth.value='all';
+ renderProcess();
+};
+$('processLine').onchange=renderProcess;
 document.querySelectorAll('[data-ptab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ptab]').forEach(x=>x.classList.toggle('active',x===b));['overview','defects','monthly'].forEach(t=>$('process'+t[0].toUpperCase()+t.slice(1)).hidden=b.dataset.ptab!==t)});renderProcess();
 </script><script id="embedded-kpi-part-2" type="text/plain">
 (function(){
