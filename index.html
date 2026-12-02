@@ -1085,7 +1085,7 @@ const RAW_TYPE_MAP={'BURR':'BURR','찍힘':'찍힘','긁힘':'긁힘','도금':'
 const PRICE_STORAGE='jwjmqc_process_prices_v1';let priceDB={};let priceInfo={};try{const v=JSON.parse(localStorage.getItem(PRICE_STORAGE)||'{}');priceDB=v.prices||{};priceInfo=v.info||{}}catch{};
 const normPart=v=>String(v??'').trim().toUpperCase().replace(/\s+/g,'');
 function priceFor(part){const v=priceDB[normPart(part)];return Number.isFinite(v)?v:null}
-function priceRefresh(){let el=document.getElementById('processPriceStatus');if(!el)return;const n=Object.keys(priceDB).length;el.textContent=n?`등록 단가 ${n.toLocaleString()}개 품번 · ${priceInfo.file||''} · ${priceInfo.date||''} · 단가표 변경 시 MES 비용 자동 재계산`:'단가표 미등록 · 품번별 단가표 엑셀을 먼저 등록하면 실패비용을 계산합니다.'}
+function priceRefresh(){let el=document.getElementById('processPriceStatus');if(!el)return;const n=Object.keys(priceDB).length;el.textContent=n?`적용 단가 ${n.toLocaleString()}개 품번 · 최신 엑셀: ${priceInfo.file||'파일명 없음'} · ${priceInfo.date||''} · 새 엑셀 등록 시 전체 교체 · MES 비용 자동 재계산`:'단가표 미등록 · 품번별 단가표 엑셀을 먼저 등록하면 실패비용을 계산합니다.'}
 const PROCESS_STORAGE='jwjmqc_process_mes_v1';let processYears={};try{const old=JSON.parse(localStorage.getItem(PROCESS_STORAGE)||'{}');processYears=Object.keys(old).some(k=>/^20\d{2}$/.test(k))?old:{'2026':old}}catch{};let processData={};const processYear=$('processYear');for(let y=2026;y<=2050;y++)processYear.add(new Option(y+'년',y));processYear.value='2026';function setProcessYear(){const y=processYear.value;processData=processYears[y]||{};renderProcess()}function saveProcessYears(){processYears[processYear.value]=processData;localStorage.setItem(PROCESS_STORAGE,JSON.stringify(processYears))}processData=processYears[processYear.value]||{};
 const pf=n=>n==null?'—':Math.round(n).toLocaleString('ko-KR');
 const ppm=(d,p)=>p?d/p*1e6:0;
@@ -1305,12 +1305,64 @@ $('processFile').onchange=async e=>{
  }catch(err){console.error(err);alert('MES 업로드 실패: '+err.message)}finally{e.target.value=''}
 };
 
-// 품번별 단가표는 별도 업로드하여 브라우저에 보관. MES A:AD 원본만으로 비용 재계산.
-$('processPriceFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});let best={count:0,prices:{},sheet:'',duplicate:0};
-// VLOOKUP(MES C열, 단가표 A:AA, 23, FALSE): 단가표 A열 품목코드 / W열 단가.
-// 파일명과 시트명은 무관하며, 시트마다 같은 고정 열을 읽는다.
-for(const sheet of wb.SheetNames){const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});const prices={},duplicates=new Set();for(const r of raw){const code=normPart(r[0]);const valueRaw=r[22];const value=typeof valueRaw==='number'?valueRaw:Number(String(valueRaw??'').replace(/[,₩원\s]/g,''));if(!code||!String(valueRaw??'').trim()||!Number.isFinite(value)||value<0)continue;if(Object.prototype.hasOwnProperty.call(prices,code)&&prices[code]!==value)duplicates.add(code);prices[code]=value}const count=Object.keys(prices).length;if(count>best.count)best={count,prices,sheet,duplicate:duplicates.size}}
-if(!best.count)throw Error('단가표의 A열 품목코드와 W열 단가를 확인해 주세요. (파일명·시트명은 자유)');if(best.duplicate&&!confirm(`동일 품번에 서로 다른 단가가 ${best.duplicate}개 있습니다. 마지막 값을 적용할까요?`))return;if(!confirm(`${best.sheet} 시트의 ${best.count.toLocaleString()}개 단가로 기존 단가 DB 전체를 교체할까요?`))return;const old=priceDB,oldInfo=priceInfo;priceDB=best.prices;priceInfo={file:file.name,date:new Date().toLocaleString('ko-KR'),sheet:best.sheet};try{localStorage.setItem(PRICE_STORAGE,JSON.stringify({prices:priceDB,info:priceInfo}))}catch(err){priceDB=old;priceInfo=oldInfo;throw Error('단가표 저장 공간 부족: '+err.message)}renderProcess();alert(`단가표 등록 완료: ${best.count.toLocaleString()}개 품번. MES 실패비용을 재계산했습니다.`)}catch(err){console.error(err);alert('단가표 업로드 실패: '+err.message)}finally{e.target.value=''}};
+// 품번별 단가표는 매달 최신 엑셀로 전체 교체한다. 이전 엑셀의 품번/단가를 누적하지 않는다.
+// 여러 시트를 읽되, 새로운 파일의 유효한 단가만 적용한다. 이후 MES 실패비용 자동 재계산.
+function readPriceWorkbook(wb){
+ const incoming=Object.create(null), sourceSheets=[], conflicts=new Set();
+ let validRows=0, omittedRows=0;
+ const normHead=v=>String(v??'').replace(/[\s()（）\[\]]/g,'').toUpperCase();
+ const isPartHead=v=>/^(품목코드|품목번호|품번|제품코드|자재코드|PARTNO|PARTNUMBER|ITEMCODE)/.test(normHead(v));
+ const isPriceHead=v=>/^(단가|구매단가|제품단가|품목단가|재료단가|적용단가|UNITPRICE|PRICE)/.test(normHead(v));
+ for(const sheet of wb.SheetNames){
+  const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});
+  let codeCol=0,priceCol=22,headerRow=-1;
+  for(let i=0;i<Math.min(40,raw.length);i++){
+   const row=raw[i]||[],partIndex=row.findIndex(isPartHead),priceIndex=row.findIndex(isPriceHead);
+   if(partIndex>=0&&priceIndex>=0){codeCol=partIndex;priceCol=priceIndex;headerRow=i;break;}
+  }
+  let sheetCount=0;
+  for(let i=headerRow+1;i<raw.length;i++){
+   const row=raw[i]||[],code=normPart(row[codeCol]);
+   if(!code||isPartHead(code)||/^(합계|소계|TOTAL)$/.test(code))continue;
+   const priceRaw=row[priceCol],priceText=String(priceRaw??'').trim();
+   if(!priceText){omittedRows++;continue;}
+   const unit=typeof priceRaw==='number'?priceRaw:Number(priceText.replace(/[,₩원\s]/g,''));
+   if(!Number.isFinite(unit)||unit<0){omittedRows++;continue;}
+   if(Object.prototype.hasOwnProperty.call(incoming,code)&&incoming[code]!==unit)conflicts.add(code);
+   incoming[code]=unit;validRows++;sheetCount++;
+  }
+  if(sheetCount)sourceSheets.push(`${sheet} (${sheetCount.toLocaleString('ko-KR')}행, ${String.fromCharCode(65+codeCol)}열 코드 / ${priceCol+1}번째 열 단가)`);
+ }
+ return {incoming,sourceSheets,conflicts:[...conflicts],validRows,omittedRows};
+}
+$('processPriceFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  await loadSheetJS();
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  const result=readPriceWorkbook(wb),codes=Object.keys(result.incoming);
+  if(!codes.length)throw Error('유효한 단가가 없습니다. 엑셀 A열 품목코드 / W열 단가(또는 헤더 이름)를 확인해 주세요.');
+  if(result.conflicts.length&&!confirm(`새 엑셀 안에서 동일 품번에 다른 단가가 ${result.conflicts.length}건 있습니다. 마지막 시트/행 단가를 적용할까요?`))return;
+  // 새 단가표에 있는 품번만 보존한다. 이전 달 엑셀에만 있던 코드는 제거한다.
+  const fresh=Object.assign(Object.create(null),result.incoming);
+  const oldCodes=Object.keys(priceDB),oldSet=new Set(oldCodes),newSet=new Set(codes);
+  const added=codes.filter(code=>!oldSet.has(code)).length;
+  const updated=codes.filter(code=>oldSet.has(code)&&Number(priceDB[code])!==fresh[code]).length;
+  const removed=oldCodes.filter(code=>!newSet.has(code)).length;
+  const unchanged=codes.length-added-updated;
+  const details=`새 파일 ${codes.length.toLocaleString('ko-KR')}개 품번 / 신규 ${added.toLocaleString('ko-KR')}개 / 단가 변경 ${updated.toLocaleString('ko-KR')}개 / 이전 파일에서만 있던 품번 제외 ${removed.toLocaleString('ko-KR')}개`;
+  if(!confirm(`${file.name}\n${details}\n\n기존 단가표 전체를 이 엑셀 내용으로 교체하고 MES 실패비용을 다시 계산할까요?`))return;
+  const previousDB=priceDB,previousInfo=priceInfo;
+  const nextInfo={file:file.name,date:new Date().toLocaleString('ko-KR'),sheet:result.sourceSheets.join('; '),added,updated,removed,unchanged,mode:'replace'};
+  try{
+   // 최신 엑셀로 통째로 교체한다. 기존 키를 사용하므로 기존 Firebase 공유 저장 방식과 연동된다.
+   localStorage.setItem(PRICE_STORAGE,JSON.stringify({prices:fresh,info:nextInfo}));
+   priceDB=fresh;priceInfo=nextInfo;
+  }catch(err){priceDB=previousDB;priceInfo=previousInfo;throw Error('단가표 저장 실패: '+err.message);}
+  renderProcess();
+  alert(`최신 단가표 적용 완료!\n${details}\n\n현재 등록 단가: ${codes.length.toLocaleString('ko-KR')}개 품번\nMES 실패비용을 최신 단가로 다시 계산했습니다.`);
+ }catch(err){console.error(err);alert('단가표 업로드 실패: '+err.message)}finally{e.target.value=''}
+};
 $('processPriceTemplate').onclick=async()=>{await loadSheetJS();const header=Array(27).fill('');header[0]='품목코드 (A열)';header[22]='단가 (W열)';const sample=Array(27).fill('');sample[0]='JWETC01-PS2';sample[22]=100;const ws=XLSX.utils.aoa_to_sheet([header,sample]);ws['!cols']=Array.from({length:27},(_,i)=>({wch:i===0?28:i===22?18:10}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'단가표');XLSX.writeFile(wb,'JWJMQC_단가표_A열_W열_양식.xlsx')};
 $('processRemove').onclick=()=>{
  const month=Number($('processUploadMonth').value),year=processYear.value,key=String(month);
