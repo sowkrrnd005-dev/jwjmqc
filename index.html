@@ -771,7 +771,7 @@ body.quality-photo-open{overflow:hidden}
 .process-table th.jw-rank-cell:first-child{background:#eaf1fb}
 .vendor-table th.jw-rank-cell:first-child{background:#edf3fc}
 </style>
-<style id="jwjmqc-loss-full-won">#lossPage .quality-matrix{min-width:2050px}#lossPage .quality-matrix th:first-child,#lossPage .quality-matrix td:first-child{width:220px}#lossQuantityKpi{font-size:clamp(16px,1.4vw,22px);overflow-wrap:anywhere;word-break:normal}</style></head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
+<style id="jwjmqc-loss-full-won">#lossPage .quality-matrix{min-width:2050px}#lossPage .quality-matrix th:first-child,#lossPage .quality-matrix td:first-child{width:220px}#lossQuantityKpi{font-size:clamp(16px,1.4vw,22px);overflow-wrap:anywhere;word-break:normal}</style><style id="jwjmqc-monthly-issue-controls">.quality-section-title .quality-field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.quality-section-title .quality-field select{min-width:100px}.quality-issue-form .quality-field[hidden],.quality-issue-form[hidden]{display:none!important}.quality-issue-form .quality-field:not([hidden]){margin:0 0 12px}</style></head><body><div id="kpi-sync-warning" hidden></div><aside aria-label="메인 메뉴" class="jw-cinema-side"><div class="jw-cinema-logo"><div class="jw-cinema-wordmark">JWJM</div><small>전우정밀 · 품질팀</small></div><nav class="jw-cinema-nav" aria-label="상단 메뉴">
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
 <details class="jw-topnav-details jw-topnav-partial">
 <summary>▦ &nbsp; 부분별 현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
@@ -891,10 +891,11 @@ body.quality-photo-open{overflow:hidden}
     <div id="qualityMonthlyChart" class="quality-chart"></div>
   </article>
   <article class="quality-panel">
-    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
+    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><label class="quality-field">조회 월 <select id="qualityIssueMonth" aria-label="특기사항 조회 월"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option><option value="legacy" hidden>기존 미분류</option></select></label></div>
     <div class="quality-issues-gallery" id="qualityIssuesRows" aria-label="고객 유출 불량 특기사항"></div>
     <form id="qualityIssueForm" class="quality-issue-form" data-edit>
       <div class="quality-form-title" id="qualityIssueFormTitle">특기사항 추가</div>
+      <label class="quality-field" id="qualityIssueAssignWrap" hidden>등록 월 <select id="qualityIssueAssignMonth" aria-label="기존 특기사항 등록 월"><option value="">월 선택</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label>
       <div class="quality-issue-fields">
        <label>문제점 및 원인 · 현상<textarea name="problem" rows="3" required placeholder="발생 품목, 현상 및 원인을 입력"></textarea></label>
        <label>처리 및 개선 현황<textarea name="action" rows="3" placeholder="처리 및 개선 계획, 진행 내용 입력"></textarea></label>
@@ -953,10 +954,11 @@ body.quality-photo-open{overflow:hidden}
     <div id="internalQualityMonthlyChart" class="quality-chart"></div>
   </article>
   <article class="quality-panel">
-    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
+    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><label class="quality-field">조회 월 <select id="internalQualityIssueMonth" aria-label="특기사항 조회 월"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option><option value="legacy" hidden>기존 미분류</option></select></label></div>
     <div class="quality-issues-gallery" id="internalQualityIssuesRows" aria-label="사내 공정불량 특기사항"></div>
     <form id="internalQualityIssueForm" class="quality-issue-form" data-edit>
       <div class="quality-form-title" id="internalQualityIssueFormTitle">특기사항 추가</div>
+      <label class="quality-field" id="internalQualityIssueAssignWrap" hidden>등록 월 <select id="internalQualityIssueAssignMonth" aria-label="기존 특기사항 등록 월"><option value="">월 선택</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label>
       <div class="quality-issue-fields">
        <label>문제점 및 원인 · 현상<textarea name="problem" rows="3" required placeholder="발생 품목, 현상 및 원인을 입력"></textarea></label>
        <label>처리 및 개선 현황<textarea name="action" rows="3" placeholder="처리 및 개선 계획, 진행 내용 입력"></textarea></label>
@@ -1015,10 +1017,11 @@ body.quality-photo-open{overflow:hidden}
     <div id="lossMonthlyChart" class="quality-chart"></div>
   </article>
   <article class="quality-panel">
-    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
+    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><label class="quality-field">조회 월 <select id="lossIssueMonth" aria-label="특기사항 조회 월"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option><option value="legacy" hidden>기존 미분류</option></select></label></div>
     <div class="quality-issues-gallery" id="lossIssuesRows" aria-label="유출실패비용 특기사항"></div>
     <form id="lossIssueForm" class="quality-issue-form" data-edit>
       <div class="quality-form-title" id="lossIssueFormTitle">특기사항 추가</div>
+      <label class="quality-field" id="lossIssueAssignWrap" hidden>등록 월 <select id="lossIssueAssignMonth" aria-label="기존 특기사항 등록 월"><option value="">월 선택</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label>
       <div class="quality-issue-fields">
        <label>문제점 및 원인 · 현상<textarea name="problem" rows="3" required placeholder="발생 품목, 현상 및 원인을 입력"></textarea></label>
        <label>처리 및 개선 현황<textarea name="action" rows="3" placeholder="처리 및 개선 계획, 진행 내용 입력"></textarea></label>
@@ -1591,6 +1594,18 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const getMeta=()=>{const x=shipmentStore[META];return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
   const getYear=()=>q('qualityYear').value||'2026';
   const getYearRecord=year=>getMeta()[year]||{};
+  const issueMonthSelect=q('qualityIssueMonth');
+  const defaultIssueMonth=()=>String(new Date().getMonth()+1);
+  const getIssueMonth=()=>issueMonthSelect.value||defaultIssueMonth();
+  const normalizeIssueMonth=item=>{const m=Number(item?.month);return Number.isInteger(m)&&m>=1&&m<=12?String(m):'legacy'};
+  const allYearIssues=()=>Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+  const visibleIssues=()=>allYearIssues().filter(item=>normalizeIssueMonth(item)===getIssueMonth());
+  function syncIssueMonth(){
+    const legacy=allYearIssues().some(item=>normalizeIssueMonth(item)==='legacy');
+    const option=issueMonthSelect.querySelector('option[value="legacy"]');
+    option.hidden=!legacy;option.disabled=!legacy;
+    if(!legacy&&getIssueMonth()==='legacy')issueMonthSelect.value=defaultIssueMonth();
+  }
   const getGoal=year=>{
     const record=getYearRecord(year);
     if(Object.prototype.hasOwnProperty.call(record,'goal')){
@@ -1638,6 +1653,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   let editingIssueId=null;
   let issuePhotos=[];
   let photoProcessing=false;
+  let issueFormGeneration=0;
   const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
   const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
   function setPhotoStatus(message){q('qualityPhotoStatus').textContent=message}
@@ -1706,22 +1722,24 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
       img.src=url;
     });
   }
-  function resetIssueForm(){editingIssueId=null;issuePhotos=[];photoProcessing=false;q('qualityIssueForm').reset();q('qualityIssueFormTitle').textContent='특기사항 추가';q('qualityIssueSubmit').textContent='특기사항 저장';q('qualityIssueSubmit').disabled=false;q('qualityIssueCancel').hidden=true;displayPhotoPreview()}
+  function resetIssueForm(){issueFormGeneration++;q('qualityIssueAssignWrap').hidden=true;q('qualityIssueAssignMonth').value='';editingIssueId=null;issuePhotos=[];photoProcessing=false;q('qualityIssueForm').reset();q('qualityIssueFormTitle').textContent='특기사항 추가';q('qualityIssueSubmit').textContent='특기사항 저장';q('qualityIssueSubmit').disabled=false;q('qualityIssueCancel').hidden=true;displayPhotoPreview()}
   q('qualityIssuePhotos').addEventListener('change',async e=>{
     const input=e.currentTarget,files=Array.from(input.files||[]);input.value='';
     if(!files.length)return;
     if(photoProcessing)return;
     if(files.length+issuePhotos.length>MAX_PHOTOS){alert(`특기사항 하나에 사진은 최대 ${MAX_PHOTOS}장까지 등록할 수 있습니다.`);return}
+    const generation=issueFormGeneration;
     photoProcessing=true;q('qualityIssueSubmit').disabled=true;setPhotoStatus('사진 용량을 줄이고 있습니다…');
     try{
       const converted=[];
       for(const file of files)converted.push(await compressPhoto(file));
-      issuePhotos.push(...converted);
-    }catch(err){alert('사진 첨부 실패: '+err.message)}
-    finally{photoProcessing=false;q('qualityIssueSubmit').disabled=false;displayPhotoPreview()}
+      if(generation===issueFormGeneration)issuePhotos.push(...converted);
+    }catch(err){if(generation===issueFormGeneration)alert('사진 첨부 실패: '+err.message)}
+    finally{if(generation!==issueFormGeneration)return;photoProcessing=false;q('qualityIssueSubmit').disabled=false;displayPhotoPreview()}
   });
   function drawIssues(){
-    const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    syncIssueMonth();
+    const list=visibleIssues();
     q('qualityIssuesRows').innerHTML=list.length?list.map((item,i)=>{
       const photos=getIssuePhotos(item);
       const photoButton=(photo,index,primary=false)=>`<button type="button" class="quality-photo-feature ${primary?'quality-photo-main':'quality-photo-extra'}" data-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name||'불량사진')} 확대해서 보기" aria-label="${index+1}번째 불량사진을 별도 창에서 확대 보기">
@@ -1753,7 +1771,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
         </div>
       </article>`;
     }).join(''):'<div class="quality-issues-empty">등록된 특기사항이 없습니다.</div>';
-    q('qualityIssueForm').hidden=!isAdmin();
+    q('qualityIssueForm').hidden=!isAdmin()||(getIssueMonth()==='legacy'&&!editingIssueId);
   }
   function render(){
     const year=getYear(),goal=getGoal(year),data=monthData(year);
@@ -1786,6 +1804,8 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   }
   const selector=q('qualityYear');for(let year=2026;year<=2050;year++)selector.add(new Option(year+'년',String(year)));
   selector.value='2026';selector.addEventListener('change',()=>{resetIssueForm();render()});
+  issueMonthSelect.value=defaultIssueMonth();
+  issueMonthSelect.addEventListener('change',()=>{resetIssueForm();drawIssues();});
   q('qualitySaveGoal').addEventListener('click',()=>{
     const v=Number(q('qualityTargetInput').value);
     if(!Number.isFinite(v)||!Number.isInteger(v)||v<=0||v>1000000){alert('목표 PPM을 1~1,000,000 사이의 정수로 입력해 주세요.');return}
@@ -1793,27 +1813,32 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   });
   q('qualityIssueForm').addEventListener('submit',e=>{
     e.preventDefault();if(photoProcessing){alert('사진을 처리하고 있습니다. 완료 후 저장해 주세요.');return}
+    if(!isAdmin())return;
     const f=e.currentTarget;
-    const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+    const selectedMonth=getIssueMonth()==='legacy'?q('qualityIssueAssignMonth').value:getIssueMonth();
+    if(!/^(?:[1-9]|1[0-2])$/.test(selectedMonth)||(getIssueMonth()==='legacy'&&!editingIssueId)){alert('등록할 월을 선택해 주세요.');return}
+    const issue={month:Number(selectedMonth),id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
       problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim(),photos:issuePhotos.slice()};
     if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
-    const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    const old=allYearIssues();
     const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
     const meta=getMeta(),year=getYear(),all={...meta,[year]:{...getYearRecord(year),issues:next}};
     const totalPhotoBytes=Object.values(all).reduce((sum,record)=>sum+(Array.isArray(record?.issues)?record.issues:[]).reduce((a,item)=>a+getIssuePhotos(item).reduce((b,p)=>b+p.data.length,0),0),0);
     if(totalPhotoBytes>2.4*1024*1024){alert('사진의 총 저장 용량 한도(약 2.4MB)를 넘었습니다. 기존 사진을 줄이거나 삭제해 주세요.');return}
-    try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
+    try{editYear({issues:next});issueMonthSelect.value=selectedMonth;resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
   });
-  q('qualityIssueCancel').addEventListener('click',resetIssueForm);
+  q('qualityIssueCancel').addEventListener('click',()=>{resetIssueForm();drawIssues()});
   q('qualityIssuesRows').addEventListener('click',e=>{
     const view=e.target.closest('[data-quality-photo-view]');
     if(view){const token=view.dataset.qualityPhotoView||'',sep=token.lastIndexOf(':'),id=token.slice(0,sep),index=Number(token.slice(sep+1));
-      const record=(getYearRecord(getYear()).issues||[]).find(item=>item.id===id);
+      const record=visibleIssues().find(item=>item.id===id);
       const photo=getIssuePhotos(record)[index];if(photo)lightbox(photo);return}
     const edit=e.target.closest('[data-quality-edit]'),del=e.target.closest('[data-quality-delete]');if(!isAdmin()||(!edit&&!del))return;
     const id=edit?.dataset.qualityEdit||del?.dataset.qualityDelete;
-    const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
-    if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
+    const items=allYearIssues();
+    if(!visibleIssues().some(item=>item.id===id))return;
+    if(edit){const item=items.find(x=>x.id===id);if(!item)return;resetIssueForm();editingIssueId=id;
+      q('qualityIssueForm').hidden=false;q('qualityIssueAssignWrap').hidden=getIssueMonth()!=='legacy';
       for(const name of ['problem','action','schedule','owner','note'])q('qualityIssueForm').elements[name].value=item[name]||'';
       issuePhotos=getIssuePhotos(item).slice();displayPhotoPreview();
       q('qualityIssueFormTitle').textContent='특기사항 수정';q('qualityIssueSubmit').textContent='수정 저장';q('qualityIssueCancel').hidden=false;q('qualityIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
@@ -1832,6 +1857,18 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const getMeta=()=>{const x=shipmentStore[META];return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
   const getYear=()=>q('lossYear').value||'2026';
   const getYearRecord=year=>getMeta()[year]||{};
+  const issueMonthSelect=q('lossIssueMonth');
+  const defaultIssueMonth=()=>String(new Date().getMonth()+1);
+  const getIssueMonth=()=>issueMonthSelect.value||defaultIssueMonth();
+  const normalizeIssueMonth=item=>{const m=Number(item?.month);return Number.isInteger(m)&&m>=1&&m<=12?String(m):'legacy'};
+  const allYearIssues=()=>Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+  const visibleIssues=()=>allYearIssues().filter(item=>normalizeIssueMonth(item)===getIssueMonth());
+  function syncIssueMonth(){
+    const legacy=allYearIssues().some(item=>normalizeIssueMonth(item)==='legacy');
+    const option=issueMonthSelect.querySelector('option[value="legacy"]');
+    option.hidden=!legacy;option.disabled=!legacy;
+    if(!legacy&&getIssueMonth()==='legacy')issueMonthSelect.value=defaultIssueMonth();
+  }
   const getGoal=year=>{
     const record=getYearRecord(year);
     if(Object.prototype.hasOwnProperty.call(record,'goal')){
@@ -1884,6 +1921,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   let editingIssueId=null;
   let issuePhotos=[];
   let photoProcessing=false;
+  let issueFormGeneration=0;
   const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
   const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
   function setPhotoStatus(message){q('lossPhotoStatus').textContent=message}
@@ -1952,22 +1990,24 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
       img.src=url;
     });
   }
-  function resetIssueForm(){editingIssueId=null;issuePhotos=[];photoProcessing=false;q('lossIssueForm').reset();q('lossIssueFormTitle').textContent='특기사항 추가';q('lossIssueSubmit').textContent='특기사항 저장';q('lossIssueSubmit').disabled=false;q('lossIssueCancel').hidden=true;displayPhotoPreview()}
+  function resetIssueForm(){issueFormGeneration++;q('lossIssueAssignWrap').hidden=true;q('lossIssueAssignMonth').value='';editingIssueId=null;issuePhotos=[];photoProcessing=false;q('lossIssueForm').reset();q('lossIssueFormTitle').textContent='특기사항 추가';q('lossIssueSubmit').textContent='특기사항 저장';q('lossIssueSubmit').disabled=false;q('lossIssueCancel').hidden=true;displayPhotoPreview()}
   q('lossIssuePhotos').addEventListener('change',async e=>{
     const input=e.currentTarget,files=Array.from(input.files||[]);input.value='';
     if(!files.length)return;
     if(photoProcessing)return;
     if(files.length+issuePhotos.length>MAX_PHOTOS){alert(`특기사항 하나에 사진은 최대 ${MAX_PHOTOS}장까지 등록할 수 있습니다.`);return}
+    const generation=issueFormGeneration;
     photoProcessing=true;q('lossIssueSubmit').disabled=true;setPhotoStatus('사진 용량을 줄이고 있습니다…');
     try{
       const converted=[];
       for(const file of files)converted.push(await compressPhoto(file));
-      issuePhotos.push(...converted);
-    }catch(err){alert('사진 첨부 실패: '+err.message)}
-    finally{photoProcessing=false;q('lossIssueSubmit').disabled=false;displayPhotoPreview()}
+      if(generation===issueFormGeneration)issuePhotos.push(...converted);
+    }catch(err){if(generation===issueFormGeneration)alert('사진 첨부 실패: '+err.message)}
+    finally{if(generation!==issueFormGeneration)return;photoProcessing=false;q('lossIssueSubmit').disabled=false;displayPhotoPreview()}
   });
   function drawIssues(){
-    const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    syncIssueMonth();
+    const list=visibleIssues();
     q('lossIssuesRows').innerHTML=list.length?list.map((item,i)=>{
       const photos=getIssuePhotos(item);
       const photoButton=(photo,index,primary=false)=>`<button type="button" class="quality-photo-feature ${primary?'quality-photo-main':'quality-photo-extra'}" data-loss-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name||'불량사진')} 확대해서 보기" aria-label="${index+1}번째 불량사진을 별도 창에서 확대 보기">
@@ -1999,7 +2039,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
         </div>
       </article>`;
     }).join(''):'<div class="quality-issues-empty">등록된 특기사항이 없습니다.</div>';
-    q('lossIssueForm').hidden=!isAdmin();
+    q('lossIssueForm').hidden=!isAdmin()||(getIssueMonth()==='legacy'&&!editingIssueId);
   }
   function render(){
     const year=getYear(),goal=getGoal(year),data=monthData(year),valid=data.filter(d=>d.has);
@@ -2027,6 +2067,8 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   }
   const selector=q('lossYear');for(let year=2026;year<=2050;year++)selector.add(new Option(year+'년',String(year)));
   selector.value='2026';selector.addEventListener('change',()=>{resetIssueForm();render()});
+  issueMonthSelect.value=defaultIssueMonth();
+  issueMonthSelect.addEventListener('change',()=>{resetIssueForm();drawIssues();});
   q('lossSaveGoal').addEventListener('click',()=>{
     const v=Number(q('lossTargetInput').value);
     if(!Number.isFinite(v)||v<=0||v>100){alert('목표를 0% 초과~100% 이하로 입력해 주세요. (예: 1)');return}
@@ -2034,27 +2076,32 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   });
   q('lossIssueForm').addEventListener('submit',e=>{
     e.preventDefault();if(photoProcessing){alert('사진을 처리하고 있습니다. 완료 후 저장해 주세요.');return}
+    if(!isAdmin())return;
     const f=e.currentTarget;
-    const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+    const selectedMonth=getIssueMonth()==='legacy'?q('lossIssueAssignMonth').value:getIssueMonth();
+    if(!/^(?:[1-9]|1[0-2])$/.test(selectedMonth)||(getIssueMonth()==='legacy'&&!editingIssueId)){alert('등록할 월을 선택해 주세요.');return}
+    const issue={month:Number(selectedMonth),id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
       problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim(),photos:issuePhotos.slice()};
     if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
-    const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    const old=allYearIssues();
     const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
     const meta=getMeta(),year=getYear(),all={...meta,[year]:{...getYearRecord(year),issues:next}};
     const totalPhotoBytes=[...Object.values(all),...Object.values(shipmentStore.__qualityGoalAnnual||{})].reduce((sum,record)=>sum+(Array.isArray(record?.issues)?record.issues:[]).reduce((a,item)=>a+getIssuePhotos(item).reduce((b,p)=>b+p.data.length,0),0),0);
     if(totalPhotoBytes>2.4*1024*1024){alert('사진의 총 저장 용량 한도(약 2.4MB)를 넘었습니다. 기존 사진을 줄이거나 삭제해 주세요.');return}
-    try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
+    try{editYear({issues:next});issueMonthSelect.value=selectedMonth;resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
   });
-  q('lossIssueCancel').addEventListener('click',resetIssueForm);
+  q('lossIssueCancel').addEventListener('click',()=>{resetIssueForm();drawIssues()});
   q('lossIssuesRows').addEventListener('click',e=>{
     const view=e.target.closest('[data-loss-photo-view]');
     if(view){const token=view.dataset.lossPhotoView||'',sep=token.lastIndexOf(':'),id=token.slice(0,sep),index=Number(token.slice(sep+1));
-      const record=(getYearRecord(getYear()).issues||[]).find(item=>item.id===id);
+      const record=visibleIssues().find(item=>item.id===id);
       const photo=getIssuePhotos(record)[index];if(photo)lightbox(photo);return}
     const edit=e.target.closest('[data-loss-edit]'),del=e.target.closest('[data-loss-delete]');if(!isAdmin()||(!edit&&!del))return;
     const id=edit?.dataset.lossEdit||del?.dataset.lossDelete;
-    const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
-    if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
+    const items=allYearIssues();
+    if(!visibleIssues().some(item=>item.id===id))return;
+    if(edit){const item=items.find(x=>x.id===id);if(!item)return;resetIssueForm();editingIssueId=id;
+      q('lossIssueForm').hidden=false;q('lossIssueAssignWrap').hidden=getIssueMonth()!=='legacy';
       for(const name of ['problem','action','schedule','owner','note'])q('lossIssueForm').elements[name].value=item[name]||'';
       issuePhotos=getIssuePhotos(item).slice();displayPhotoPreview();
       q('lossIssueFormTitle').textContent='특기사항 수정';q('lossIssueSubmit').textContent='수정 저장';q('lossIssueCancel').hidden=false;q('lossIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
@@ -2073,6 +2120,18 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const getMeta=()=>{const x=shipmentStore[META];return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
   const getYear=()=>q('internalQualityYear').value||'2026';
   const getYearRecord=year=>getMeta()[year]||{};
+  const issueMonthSelect=q('internalQualityIssueMonth');
+  const defaultIssueMonth=()=>String(new Date().getMonth()+1);
+  const getIssueMonth=()=>issueMonthSelect.value||defaultIssueMonth();
+  const normalizeIssueMonth=item=>{const m=Number(item?.month);return Number.isInteger(m)&&m>=1&&m<=12?String(m):'legacy'};
+  const allYearIssues=()=>Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+  const visibleIssues=()=>allYearIssues().filter(item=>normalizeIssueMonth(item)===getIssueMonth());
+  function syncIssueMonth(){
+    const legacy=allYearIssues().some(item=>normalizeIssueMonth(item)==='legacy');
+    const option=issueMonthSelect.querySelector('option[value="legacy"]');
+    option.hidden=!legacy;option.disabled=!legacy;
+    if(!legacy&&getIssueMonth()==='legacy')issueMonthSelect.value=defaultIssueMonth();
+  }
   const getGoal=year=>{
     const record=getYearRecord(year);
     if(Object.prototype.hasOwnProperty.call(record,'goal')){
@@ -2122,6 +2181,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   let editingIssueId=null;
   let issuePhotos=[];
   let photoProcessing=false;
+  let issueFormGeneration=0;
   const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
   const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
   function setPhotoStatus(message){q('internalQualityPhotoStatus').textContent=message}
@@ -2190,22 +2250,24 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
       img.src=url;
     });
   }
-  function resetIssueForm(){editingIssueId=null;issuePhotos=[];photoProcessing=false;q('internalQualityIssueForm').reset();q('internalQualityIssueFormTitle').textContent='특기사항 추가';q('internalQualityIssueSubmit').textContent='특기사항 저장';q('internalQualityIssueSubmit').disabled=false;q('internalQualityIssueCancel').hidden=true;displayPhotoPreview()}
+  function resetIssueForm(){issueFormGeneration++;q('internalQualityIssueAssignWrap').hidden=true;q('internalQualityIssueAssignMonth').value='';editingIssueId=null;issuePhotos=[];photoProcessing=false;q('internalQualityIssueForm').reset();q('internalQualityIssueFormTitle').textContent='특기사항 추가';q('internalQualityIssueSubmit').textContent='특기사항 저장';q('internalQualityIssueSubmit').disabled=false;q('internalQualityIssueCancel').hidden=true;displayPhotoPreview()}
   q('internalQualityIssuePhotos').addEventListener('change',async e=>{
     const input=e.currentTarget,files=Array.from(input.files||[]);input.value='';
     if(!files.length)return;
     if(photoProcessing)return;
     if(files.length+issuePhotos.length>MAX_PHOTOS){alert(`특기사항 하나에 사진은 최대 ${MAX_PHOTOS}장까지 등록할 수 있습니다.`);return}
+    const generation=issueFormGeneration;
     photoProcessing=true;q('internalQualityIssueSubmit').disabled=true;setPhotoStatus('사진 용량을 줄이고 있습니다…');
     try{
       const converted=[];
       for(const file of files)converted.push(await compressPhoto(file));
-      issuePhotos.push(...converted);
-    }catch(err){alert('사진 첨부 실패: '+err.message)}
-    finally{photoProcessing=false;q('internalQualityIssueSubmit').disabled=false;displayPhotoPreview()}
+      if(generation===issueFormGeneration)issuePhotos.push(...converted);
+    }catch(err){if(generation===issueFormGeneration)alert('사진 첨부 실패: '+err.message)}
+    finally{if(generation!==issueFormGeneration)return;photoProcessing=false;q('internalQualityIssueSubmit').disabled=false;displayPhotoPreview()}
   });
   function drawIssues(){
-    const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    syncIssueMonth();
+    const list=visibleIssues();
     q('internalQualityIssuesRows').innerHTML=list.length?list.map((item,i)=>{
       const photos=getIssuePhotos(item);
       const photoButton=(photo,index,primary=false)=>`<button type="button" class="quality-photo-feature ${primary?'quality-photo-main':'quality-photo-extra'}" data-internal-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name||'불량사진')} 확대해서 보기" aria-label="${index+1}번째 불량사진을 별도 창에서 확대 보기">
@@ -2237,7 +2299,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
         </div>
       </article>`;
     }).join(''):'<div class="quality-issues-empty">등록된 특기사항이 없습니다.</div>';
-    q('internalQualityIssueForm').hidden=!isAdmin();
+    q('internalQualityIssueForm').hidden=!isAdmin()||(getIssueMonth()==='legacy'&&!editingIssueId);
   }
   function render(){
     const year=getYear(),goal=getGoal(year),data=monthData(year);
@@ -2270,6 +2332,8 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   }
   const selector=q('internalQualityYear');for(let year=2026;year<=2050;year++)selector.add(new Option(year+'년',String(year)));
   selector.value='2026';selector.addEventListener('change',()=>{resetIssueForm();render()});
+  issueMonthSelect.value=defaultIssueMonth();
+  issueMonthSelect.addEventListener('change',()=>{resetIssueForm();drawIssues();});
   q('internalQualitySaveGoal').addEventListener('click',()=>{
     const v=Number(q('internalQualityTargetInput').value);
     if(!Number.isFinite(v)||!Number.isInteger(v)||v<=0||v>1000000){alert('목표 PPM을 1~1,000,000 사이의 정수로 입력해 주세요.');return}
@@ -2277,27 +2341,32 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   });
   q('internalQualityIssueForm').addEventListener('submit',e=>{
     e.preventDefault();if(photoProcessing){alert('사진을 처리하고 있습니다. 완료 후 저장해 주세요.');return}
+    if(!isAdmin())return;
     const f=e.currentTarget;
-    const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+    const selectedMonth=getIssueMonth()==='legacy'?q('internalQualityIssueAssignMonth').value:getIssueMonth();
+    if(!/^(?:[1-9]|1[0-2])$/.test(selectedMonth)||(getIssueMonth()==='legacy'&&!editingIssueId)){alert('등록할 월을 선택해 주세요.');return}
+    const issue={month:Number(selectedMonth),id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
       problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim(),photos:issuePhotos.slice()};
     if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
-    const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    const old=allYearIssues();
     const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
     const meta=getMeta(),year=getYear(),all={...meta,[year]:{...getYearRecord(year),issues:next}};
     const totalPhotoBytes=[...Object.values(all),...Object.values(shipmentStore.__qualityGoalAnnual||{}),...Object.values(shipmentStore.__qualityLossAnnual||{})].reduce((sum,record)=>sum+(Array.isArray(record?.issues)?record.issues:[]).reduce((a,item)=>a+getIssuePhotos(item).reduce((b,p)=>b+p.data.length,0),0),0);
     if(totalPhotoBytes>2.4*1024*1024){alert('사진의 총 저장 용량 한도(약 2.4MB)를 넘었습니다. 기존 사진을 줄이거나 삭제해 주세요.');return}
-    try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
+    try{editYear({issues:next});issueMonthSelect.value=selectedMonth;resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
   });
-  q('internalQualityIssueCancel').addEventListener('click',resetIssueForm);
+  q('internalQualityIssueCancel').addEventListener('click',()=>{resetIssueForm();drawIssues()});
   q('internalQualityIssuesRows').addEventListener('click',e=>{
     const view=e.target.closest('[data-internal-quality-photo-view]');
     if(view){const token=view.dataset.internalQualityPhotoView||'',sep=token.lastIndexOf(':'),id=token.slice(0,sep),index=Number(token.slice(sep+1));
-      const record=(getYearRecord(getYear()).issues||[]).find(item=>item.id===id);
+      const record=visibleIssues().find(item=>item.id===id);
       const photo=getIssuePhotos(record)[index];if(photo)lightbox(photo);return}
     const edit=e.target.closest('[data-internal-quality-edit]'),del=e.target.closest('[data-internal-quality-delete]');if(!isAdmin()||(!edit&&!del))return;
     const id=edit?.dataset.internalQualityEdit||del?.dataset.internalQualityDelete;
-    const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
-    if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
+    const items=allYearIssues();
+    if(!visibleIssues().some(item=>item.id===id))return;
+    if(edit){const item=items.find(x=>x.id===id);if(!item)return;resetIssueForm();editingIssueId=id;
+      q('internalQualityIssueForm').hidden=false;q('internalQualityIssueAssignWrap').hidden=getIssueMonth()!=='legacy';
       for(const name of ['problem','action','schedule','owner','note'])q('internalQualityIssueForm').elements[name].value=item[name]||'';
       issuePhotos=getIssuePhotos(item).slice();displayPhotoPreview();
       q('internalQualityIssueFormTitle').textContent='특기사항 수정';q('internalQualityIssueSubmit').textContent='수정 저장';q('internalQualityIssueCancel').hidden=false;q('internalQualityIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
