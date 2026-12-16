@@ -642,7 +642,7 @@ body.jw-landing .jw-topnav-submenu button.active{background:#2859a2!important}
 .quality-issue-fields label:nth-child(-n+2){grid-column:span 3}
 .quality-issue-fields input,.quality-issue-fields textarea{width:100%;min-height:42px;border:1px solid #ccd9e9;border-radius:9px;background:#fff;padding:10px;font:inherit;color:#193b60;resize:vertical}
 .quality-actions{margin-top:12px;display:flex;gap:8px}
-html.jwjmqc-cache-pending :is(#qualityPage,#lossPage) [data-edit]{pointer-events:none;opacity:.5}
+html.jwjmqc-cache-pending :is(#qualityPage,#lossPage,#internalQualityPage) [data-edit]{pointer-events:none;opacity:.5}
 
 /* Quality issue photo attachments: independent of the other KPI layouts. */
 .quality-issues-table{min-width:1130px}
@@ -673,44 +673,44 @@ html.jwjmqc-cache-pending :is(#qualityPage,#lossPage) [data-edit]{pointer-events
 </style>
 <style id="quality-photo-prominent-layout">
 /* Only the partial-quality special-notes area; preserve other KPI sections. */
-:is(#qualityPage,#lossPage) .quality-issues-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:16px 0 20px}
-:is(#qualityPage,#lossPage) .quality-issue-entry{background:#fff;border:1px solid #d8e4f2;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(18,50,88,.08)}
-:is(#qualityPage,#lossPage) .quality-issue-entry-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #dde8f5;background:#f1f6fe}
-:is(#qualityPage,#lossPage) .quality-issue-entry-head>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
-:is(#qualityPage,#lossPage) .quality-issue-entry-head strong{font-size:18px;font-weight:850;color:#183e68;line-height:1.5;overflow-wrap:anywhere}
-:is(#qualityPage,#lossPage) .quality-issue-count{font-size:12px;font-weight:850;letter-spacing:.1px;background:#1b5ea9;color:#fff;padding:6px 10px;border-radius:8px;white-space:nowrap}
-:is(#qualityPage,#lossPage) .quality-issue-actions{display:flex;gap:8px;flex-shrink:0}
-:is(#qualityPage,#lossPage) .quality-issue-actions button{font-size:14px;font-weight:750;padding:8px 13px;border:1px solid #cadcf1;border-radius:8px;background:white;color:#28568a;cursor:pointer}
-:is(#qualityPage,#lossPage) .quality-issue-actions button[data-delete]{color:#b43b4b;border-color:#eebac5}
-:is(#qualityPage,#lossPage) .quality-issue-entry-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:24px;padding:20px;align-items:start}
-:is(#qualityPage,#lossPage) .quality-issue-photo-panel{min-width:0}
-:is(#qualityPage,#lossPage) .quality-issue-photo-heading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;color:#204b7b}
-:is(#qualityPage,#lossPage) .quality-issue-photo-heading strong{font-size:17px;font-weight:850}
-:is(#qualityPage,#lossPage) .quality-issue-photo-heading span{font-size:13px;color:#5a7490}
-:is(#qualityPage,#lossPage) .quality-issue-photo-gallery{display:flex;flex-direction:column;gap:10px;min-width:0}
-:is(#qualityPage,#lossPage) .quality-photo-feature{position:relative;display:block;width:100%;margin:0!important;border:1px solid #d6e4f4!important;border-radius:13px!important;padding:0!important;background:#101c2c!important;overflow:hidden;cursor:zoom-in;box-sizing:border-box;text-align:left}
-:is(#qualityPage,#lossPage) .quality-photo-feature:hover{outline:3px solid #5aa8ff;outline-offset:0}
-:is(#qualityPage,#lossPage) .quality-photo-feature:focus-visible{outline:3px solid #3f94e4;outline-offset:2px}
-:is(#qualityPage,#lossPage) .quality-photo-feature img{display:block;width:100%;height:100%;object-fit:contain;background:#0b1826}
-:is(#qualityPage,#lossPage) .quality-photo-feature>span{position:absolute;left:0;right:0;bottom:0;padding:11px 13px;color:#fff;background:linear-gradient(transparent,rgba(4,13,26,.90));font-weight:700;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-:is(#qualityPage,#lossPage) .quality-photo-feature>span em{font-style:normal;font-size:12px;color:#b4ddff;float:right;margin-left:6px}
-:is(#qualityPage,#lossPage) .quality-photo-main{height:390px}
-:is(#qualityPage,#lossPage) .quality-photo-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-:is(#qualityPage,#lossPage) .quality-photo-extra{height:155px}
-:is(#qualityPage,#lossPage) .quality-photo-extra>span{font-size:12px;padding:8px}
-:is(#qualityPage,#lossPage) .quality-photo-extra>span em{display:none}
-:is(#qualityPage,#lossPage) .quality-no-photo{display:grid;place-items:center;min-height:250px;padding:20px;border:1px dashed #c2d5e8;border-radius:14px;background:#f5f8fc;color:#758ba3;font-size:15px;text-align:center}
-:is(#qualityPage,#lossPage) .quality-issue-details{display:grid;gap:12px;margin:0;min-width:0}
-:is(#qualityPage,#lossPage) .quality-issue-detail{border-bottom:1px solid #e9eff6;padding:0 0 12px;min-width:0}
-:is(#qualityPage,#lossPage) .quality-issue-detail:last-child{border:0}
-:is(#qualityPage,#lossPage) .quality-issue-detail dt{font-size:13px;font-weight:800;color:#597698;margin:0 0 6px}
-:is(#qualityPage,#lossPage) .quality-issue-detail dd{font-size:15px;font-weight:650;color:#243f61;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-:is(#qualityPage,#lossPage) .quality-issues-empty{padding:30px;text-align:center;color:#758ca5;background:#f7faff;border:1px dashed #cbd9ea;border-radius:12px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issues-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:16px 0 20px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry{background:#fff;border:1px solid #d8e4f2;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(18,50,88,.08)}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #dde8f5;background:#f1f6fe}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-head>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-head strong{font-size:18px;font-weight:850;color:#183e68;line-height:1.5;overflow-wrap:anywhere}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-count{font-size:12px;font-weight:850;letter-spacing:.1px;background:#1b5ea9;color:#fff;padding:6px 10px;border-radius:8px;white-space:nowrap}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-actions{display:flex;gap:8px;flex-shrink:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-actions button{font-size:14px;font-weight:750;padding:8px 13px;border:1px solid #cadcf1;border-radius:8px;background:white;color:#28568a;cursor:pointer}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-actions button[data-delete]{color:#b43b4b;border-color:#eebac5}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:24px;padding:20px;align-items:start}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-photo-panel{min-width:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-photo-heading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;color:#204b7b}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-photo-heading strong{font-size:17px;font-weight:850}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-photo-heading span{font-size:13px;color:#5a7490}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-photo-gallery{display:flex;flex-direction:column;gap:10px;min-width:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature{position:relative;display:block;width:100%;margin:0!important;border:1px solid #d6e4f4!important;border-radius:13px!important;padding:0!important;background:#101c2c!important;overflow:hidden;cursor:zoom-in;box-sizing:border-box;text-align:left}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature:hover{outline:3px solid #5aa8ff;outline-offset:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature:focus-visible{outline:3px solid #3f94e4;outline-offset:2px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature img{display:block;width:100%;height:100%;object-fit:contain;background:#0b1826}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature>span{position:absolute;left:0;right:0;bottom:0;padding:11px 13px;color:#fff;background:linear-gradient(transparent,rgba(4,13,26,.90));font-weight:700;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature>span em{font-style:normal;font-size:12px;color:#b4ddff;float:right;margin-left:6px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-main{height:390px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extra{height:155px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extra>span{font-size:12px;padding:8px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extra>span em{display:none}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-no-photo{display:grid;place-items:center;min-height:250px;padding:20px;border:1px dashed #c2d5e8;border-radius:14px;background:#f5f8fc;color:#758ba3;font-size:15px;text-align:center}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-details{display:grid;gap:12px;margin:0;min-width:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-detail{border-bottom:1px solid #e9eff6;padding:0 0 12px;min-width:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-detail:last-child{border:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-detail dt{font-size:13px;font-weight:800;color:#597698;margin:0 0 6px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-detail dd{font-size:15px;font-weight:650;color:#243f61;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issues-empty{padding:30px;text-align:center;color:#758ca5;background:#f7faff;border:1px dashed #cbd9ea;border-radius:12px}
 /* Larger in-form previews; close to what will appear on the saved issue card. */
-:is(#qualityPage,#lossPage) .quality-photo-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,220px));gap:14px}
-:is(#qualityPage,#lossPage) .quality-photo-card{width:100%;padding:7px;border-radius:11px}
-:is(#qualityPage,#lossPage) .quality-photo-card img{width:100%;height:166px;object-fit:contain;background:#12233b;border-radius:7px}
-:is(#qualityPage,#lossPage) .quality-photo-card span{font-size:12px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,220px));gap:14px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-card{width:100%;padding:7px;border-radius:11px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-card img{width:100%;height:166px;object-fit:contain;background:#12233b;border-radius:7px}
+:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-card span{font-size:12px}
 /* Floating photo window, not a full-screen image takeover. */
 body.quality-photo-open{overflow:hidden}
 .quality-photo-lightbox:not([hidden]){display:flex!important;position:fixed!important;inset:0!important;align-items:center!important;justify-content:center!important;background:rgba(8,17,29,.72)!important;padding:18px!important;z-index:2147483600!important}
@@ -721,8 +721,8 @@ body.quality-photo-open{overflow:hidden}
 .quality-photo-dialog-image{display:flex;align-items:center;justify-content:center;min-height:0;flex:1;background:#0d1725;overflow:auto;padding:10px}
 .quality-photo-dialog-image img{display:block;object-fit:contain;max-width:100%;max-height:calc(91vh - 120px);width:auto;height:auto;box-shadow:0 4px 24px #0004}
 .quality-photo-dialog-bottom{background:#f1f6fd;color:#58718b;font-size:12px;line-height:1.4;padding:8px 15px;text-align:center}
-@media(max-width:1020px){:is(#qualityPage,#lossPage) .quality-issue-entry-body{grid-template-columns:minmax(0,1fr);gap:18px}:is(#qualityPage,#lossPage) .quality-photo-main{height:360px}:is(#qualityPage,#lossPage) .quality-no-photo{min-height:180px}}
-@media(max-width:620px){:is(#qualityPage,#lossPage) .quality-issue-entry-head{padding:12px;align-items:flex-start}:is(#qualityPage,#lossPage) .quality-issue-entry-head strong{font-size:16px}:is(#qualityPage,#lossPage) .quality-issue-entry-body{padding:12px}:is(#qualityPage,#lossPage) .quality-photo-main{height:260px}:is(#qualityPage,#lossPage) .quality-photo-extra{height:100px}:is(#qualityPage,#lossPage) .quality-photo-extras{gap:6px}:is(#qualityPage,#lossPage) .quality-photo-feature>span{font-size:11px;padding:7px}:is(#qualityPage,#lossPage) .quality-photo-extra>span{display:none}.quality-photo-dialog{width:96vw;max-height:88vh}.quality-photo-dialog-image img{max-height:calc(88vh - 125px)}.quality-photo-dialog-head strong{font-size:14px}}
+@media(max-width:1020px){:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-body{grid-template-columns:minmax(0,1fr);gap:18px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-main{height:360px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-no-photo{min-height:180px}}
+@media(max-width:620px){:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-head{padding:12px;align-items:flex-start}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-head strong{font-size:16px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-issue-entry-body{padding:12px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-main{height:260px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extra{height:100px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extras{gap:6px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-feature>span{font-size:11px;padding:7px}:is(#qualityPage,#lossPage,#internalQualityPage) .quality-photo-extra>span{display:none}.quality-photo-dialog{width:96vw;max-height:88vh}.quality-photo-dialog-image img{max-height:calc(88vh - 125px)}.quality-photo-dialog-head strong{font-size:14px}}
 </style>
 <style id="jwjmqc-month-delete-style">
 #removeShipmentFile:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
@@ -775,7 +775,7 @@ body.quality-photo-open{overflow:hidden}
 <button data-page="dashboard" type="button">⌂ &nbsp; 메인</button>
 <details class="jw-topnav-details jw-topnav-partial">
 <summary>▦ &nbsp; 부분별 현황 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
-<div class="jw-topnav-submenu"><button data-page="quality" type="button">◉ &nbsp; 고객유출불량</button><button data-page="loss" type="button">◉ &nbsp; 유출실패비용</button></div>
+<div class="jw-topnav-submenu"><button data-page="quality" type="button">◉ &nbsp; 고객유출불량</button><button data-page="loss" type="button">◉ &nbsp; 유출실패비용</button><button data-page="internalQuality" type="button">◉ &nbsp; 사내공정불량</button></div>
 </details>
 <details class="jw-topnav-details">
 <summary>▤ &nbsp; 상세 집계 <span class="jw-topnav-chevron" aria-hidden="true">⌄</span></summary>
@@ -787,7 +787,7 @@ body.quality-photo-open{overflow:hidden}
 </details></nav><div class="jw-cinema-sidefoot">JWJM · QUALITY KPI SYSTEM</div></aside><div class="layout"><aside><div class="brand"><div aria-label="JWJM 로고" class="jw-brand-mark" role="img">JWJM</div><span>전우정밀<br/>품질 KPI</span></div><div class="sub">MAIN</div><button class="nav active" data-page="dashboard">⌂ 메인페이지</button><div class="jw-side-menu-groups" aria-label="품질 관리 메뉴">
   <details class="jw-side-category-group" open>
 <summary class="jw-side-category">▦ 부분별 현황</summary>
-<div class="jw-side-children"><button class="nav" data-page="quality" type="button">◉ 고객유출불량</button><button class="nav" data-page="loss" type="button">◉ 유출실패비용</button></div>
+<div class="jw-side-children"><button class="nav" data-page="quality" type="button">◉ 고객유출불량</button><button class="nav" data-page="loss" type="button">◉ 유출실패비용</button><button class="nav" data-page="internalQuality" type="button">◉ 사내공정불량</button></div>
 </details>
   <details class="jw-side-category-group" open>
     <summary class="jw-side-category">▤ 상세 집계</summary>
@@ -918,6 +918,68 @@ body.quality-photo-open{overflow:hidden}
         <button type="button" class="quality-photo-close" id="qualityPhotoClose" aria-label="사진 확대창 닫기">✕ 닫기</button>
       </header>
       <div class="quality-photo-dialog-image"><img id="qualityPhotoFull" alt="불량사진 확대 보기" /></div>
+      <div class="quality-photo-dialog-bottom">사진을 자세히 확인한 뒤 우측 상단의 닫기 또는 Esc 키를 누르세요.</div>
+    </div>
+  </div>
+</section><section id="internalQualityPage" class="quality-page" aria-label="부분별 현황: 사내공정불량" hidden>
+  <header class="quality-head">
+    <div><div class="quality-eyebrow">QUALITY PERFORMANCE · ANNUAL KPI</div>
+    <h1>사내공정불량</h1>
+    <p>부분별 현황 · 연도별 목표는 직접 설정하고, 사내 공정품질 실적은 상세 집계의 공정품질실적을 자동 반영합니다.</p></div>
+    <div class="quality-source">● 상세 집계 공정품질실적 PPM 연동</div>
+  </header>
+  <div class="quality-toolbar">
+    <label class="quality-field">조회 연도 <select id="internalQualityYear" aria-label="부분별 현황 조회 연도"></select></label>
+    <label class="quality-field" data-edit>연간 목표 (PPM) <input id="internalQualityTargetInput" type="number" min="1" max="1000000" step="1" placeholder="목표 PPM 입력" inputmode="numeric" /></label>
+    <button id="internalQualitySaveGoal" type="button" class="quality-primary" data-edit>목표 저장</button>
+    <span id="internalQualitySavedTarget" class="quality-help" aria-live="polite"></span>
+  </div>
+  <div class="quality-cards">
+    <article class="quality-kpi"><span>연간 목표 PPM</span><strong id="internalQualityGoalKpi">—</strong><small>선택 연도 직접 설정</small></article>
+    <article class="quality-kpi"><span>사내 공정품질 실적 PPM</span><strong id="internalQualityActualKpi">—</strong><small>등록 월 전체 공정 합산 기준</small></article>
+    <article class="quality-kpi"><span>연간 목표 달성률</span><strong id="internalQualityAchievementKpi">—</strong><small>업로드 엑셀의 달성률 산식 기준</small></article>
+    <article class="quality-kpi"><span>연간 불량 / 생산 수량</span><strong id="internalQualityQuantityKpi">—</strong><small>EA · 등록된 월 실적 합산</small></article>
+  </div>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2 id="internalQualityYearTableTitle">2026년도 성과지표 상세 실적 현황</h2><span>단위: PPM · EA · %</span></div>
+    <div class="quality-table-scroll"><table class="quality-matrix" aria-label="연간 사내 공정품질 실적">
+      <thead><tr><th scope="col">항목</th><th scope="col">1월</th><th scope="col">2월</th><th scope="col">3월</th><th scope="col">4월</th><th scope="col">5월</th><th scope="col">6월</th><th scope="col">7월</th><th scope="col">8월</th><th scope="col">9월</th><th scope="col">10월</th><th scope="col">11월</th><th scope="col">12월</th><th scope="col">연간</th></tr></thead>
+      <tbody id="internalQualityMatrixRows"></tbody>
+    </table></div>
+    <p class="quality-footnote">미등록 월은 ‘—’로 표시합니다. 연간 PPM은 월별 PPM 단순 평균이 아닌 불량수량 합계 ÷ 생산수량 합계 × 1,000,000으로 계산합니다.</p>
+  </article>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2>월별 목표 대비 사내 공정품질 실적 (PPM)</h2><span>선형: 실적 / 점선: 목표</span></div>
+    <div id="internalQualityMonthlyChart" class="quality-chart"></div>
+  </article>
+  <article class="quality-panel">
+    <div class="quality-section-title"><h2>특기사항 · 문제점 및 개선 현황</h2><span>연도별 개별 관리</span></div>
+    <div class="quality-issues-gallery" id="internalQualityIssuesRows" aria-label="사내 공정불량 특기사항"></div>
+    <form id="internalQualityIssueForm" class="quality-issue-form" data-edit>
+      <div class="quality-form-title" id="internalQualityIssueFormTitle">특기사항 추가</div>
+      <div class="quality-issue-fields">
+       <label>문제점 및 원인 · 현상<textarea name="problem" rows="3" required placeholder="발생 품목, 현상 및 원인을 입력"></textarea></label>
+       <label>처리 및 개선 현황<textarea name="action" rows="3" placeholder="처리 및 개선 계획, 진행 내용 입력"></textarea></label>
+       <label>추진 일정<input name="schedule" type="text" placeholder="예: 12월 15일 완료 예정" /></label>
+       <label>담당자<input name="owner" type="text" placeholder="담당자" /></label>
+       <label>비고<input name="note" type="text" placeholder="비고" /></label>
+      </div>
+      <div class="quality-photo-field">
+        <label for="internalQualityIssuePhotos">사진 첨부 <small>(특기사항당 최대 4장 · JPG/PNG/WebP · 자동 용량 최적화)</small></label>
+        <input id="internalQualityIssuePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        <div class="quality-photo-status" id="internalQualityPhotoStatus" aria-live="polite">첨부한 사진은 다른 PC에서도 확인할 수 있습니다.</div>
+        <div class="quality-photo-preview" id="internalQualityPhotoPreview"></div>
+      </div>
+      <div class="quality-actions"><button class="quality-primary" type="submit" id="internalQualityIssueSubmit">특기사항 저장</button><button type="button" id="internalQualityIssueCancel" class="quality-secondary" hidden>편집 취소</button></div>
+    </form>
+  </article>
+  <div id="internalQualityPhotoLightbox" class="quality-photo-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="internalQualityPhotoCaption">
+    <div class="quality-photo-dialog">
+      <header class="quality-photo-dialog-head">
+        <strong id="internalQualityPhotoCaption">불량사진 확대 보기</strong>
+        <button type="button" class="quality-photo-close" id="internalQualityPhotoClose" aria-label="사진 확대창 닫기">✕ 닫기</button>
+      </header>
+      <div class="quality-photo-dialog-image"><img id="internalQualityPhotoFull" alt="불량사진 확대 보기" /></div>
       <div class="quality-photo-dialog-bottom">사진을 자세히 확인한 뒤 우측 상단의 닫기 또는 Esc 키를 누르세요.</div>
     </div>
   </div>
@@ -1096,7 +1158,7 @@ $('removeShipmentFile').onclick=()=>{const key=monthKey();const existing=shipmen
 $('shipmentFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadSheetJS();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});let found=null;for(const sheet of wb.SheetNames){const raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:''});const parsed=[];for(const row of raw){const customer=String(row[1]??'').trim();const typ=String(row[11]??'').trim();if(!customer||/\[.*(?:거래처계|합\s*계|소계|총계).*\]|^(합\s*계|총계|소계|total)$/i.test(customer))continue;if(typ!=='출하'&&typ!=='출하반품')continue;const money=amount(row[10]),qty=amount(row[8]);if(!money&&!qty)continue;parsed.push({customer,type:typ,qty,money})}if(parsed.length){found={rows:parsed,sheet};break}}if(!found)throw new Error('MES 원본 양식(B/I/K/L열)의 출하·출하반품 데이터를 찾지 못했습니다.');const key=monthKey();if(shipmentStore[key]&&!confirm(`${key}에 이미 등록된 자료가 있습니다. 새 엑셀로 교체할까요?`))return;const previous=shipmentStore[key];shipmentStore[key]={file:file.name,uploaded:new Date().toISOString(),rows:found.rows};try{localStorage.setItem(SHIPMENT_KEY,JSON.stringify(shipmentStore))}catch{if(previous)shipmentStore[key]=previous;else delete shipmentStore[key];throw new Error('브라우저 저장 공간이 부족합니다.')}renderShipments();alert(`${key} 자료 ${found.rows.length}행을 MES SUMIFS 방식으로 집계했습니다.`)}catch(err){console.error(err);alert('업로드 실패: '+err.message)}finally{e.target.value=''}};
 $('downloadShipmentBtn').onclick=async()=>{try{if(!window.ExcelJS)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});const wb=new ExcelJS.Workbook();const sh=wb.addWorksheet('고객별 출하반품');[20,19,19,22,22,19,18].forEach((w,i)=>sh.getColumn(i+1).width=w);sh.mergeCells('A1:G2');sh.getCell('A1').value=`JWJMQC | ${$('yearFilter').value}년 ${shipmentMonth}월 고객별 출하·반품 현황`;sh.getCell('A1').font={size:16,bold:true,color:{argb:'FFFFFFFF'}};sh.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF17365D'}};sh.getCell('A1').alignment={vertical:'middle',horizontal:'center'};sh.getRow(4).values=['고객사','출하수량 (EA)','반품수량 (EA)','출하금액 (원)','반품금액 (원)','수량 반품률 (PPM)','금액 반품률 (%)'];const group=totalsFor(monthKey());let a=0,b=0;CLIENTS.forEach((c,i)=>{const v=group[c];a+=v.shipment;b+=v.returns;sh.getRow(5+i).values=[c,v.shipmentQty,v.returnQty,v.shipment,v.returns,v.shipmentQty?Math.abs(v.returnQty/v.shipmentQty)*1000000:null,v.shipment?Math.abs(v.returns/v.shipment):null]});sh.getRow(11).values=['합계',group['합계'].shipmentQty,group['합계'].returnQty,group['합계'].shipment,group['합계'].returns,group['합계'].shipmentQty?Math.abs(group['합계'].returnQty/group['합계'].shipmentQty)*1000000:null,group['합계'].shipment?Math.abs(group['합계'].returns/group['합계'].shipment):null];for(let i=4;i<=11;i++){const row=sh.getRow(i);row.height=25;row.eachCell({includeEmpty:true},cell=>{cell.border={bottom:{style:'thin',color:{argb:'FFDCE5F0'}}};cell.alignment={vertical:'middle',horizontal:cell.col===1?'left':'right'};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:i===4||i===11?'FF17365D':i%2?'FFFFFFFF':'FFF2F6FB'}};if(i===4||i===11)cell.font={bold:true,color:{argb:'FFFFFFFF'}}});if(i>4){row.getCell(2).numFmt='#,##0';row.getCell(3).numFmt='#,##0';row.getCell(4).numFmt='#,##0';row.getCell(5).numFmt='#,##0';row.getCell(6).numFmt='#,##0 "PPM"';row.getCell(7).numFmt='0.00%'}}sh.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1};const buf=await wb.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const link=document.createElement('a');link.href=url;link.download=`JWJMQC_출하반품_${monthKey()}.xlsx`;link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(err){alert('엑셀 다운로드 실패: '+err.message)}};
 $('yearFilter').addEventListener('change',renderShipments);$('monthFilter').addEventListener('change',()=>{const m=Number($('monthFilter').value);if(Number.isInteger(m)&&m>=1&&m<=12&&m!==shipmentMonth){shipmentMonth=m;$('shipmentFile').value='';renderShipments()}});renderShipments();
-function showPage(page){document.body.classList.toggle('jw-landing',page==='dashboard');const customer=page==='customer',process=page==='process',vendor=page==='vendor',quality=page==='quality',loss=page==='loss';$('homePage').hidden=customer||process||vendor||quality||loss;$('lossPage').hidden=!loss;$('customerPage').hidden=!customer;$('processPage').hidden=!process;$('vendorPage').hidden=!vendor;$('qualityPage').hidden=!quality;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent='고객 유출불량 현황';$('pageDesc').textContent='고객 유출불량을 등록하고 월별 현황을 관리하세요.';if(quality&&window.renderPartialQuality)window.renderPartialQuality();if(loss&&window.renderPartialLoss)window.renderPartialLoss();window.scrollTo({top:0,behavior:'instant'})}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('topKpi').onclick=()=>showPage('customer');$('topHome').onclick=()=>showPage('dashboard');showPage('dashboard');render();
+function showPage(page){document.body.classList.toggle('jw-landing',page==='dashboard');const customer=page==='customer',process=page==='process',vendor=page==='vendor',quality=page==='quality',loss=page==='loss',internalQuality=page==='internalQuality';$('homePage').hidden=customer||process||vendor||quality||loss||internalQuality;$('internalQualityPage').hidden=!internalQuality;$('lossPage').hidden=!loss;$('customerPage').hidden=!customer;$('processPage').hidden=!process;$('vendorPage').hidden=!vendor;$('qualityPage').hidden=!quality;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent='고객 유출불량 현황';$('pageDesc').textContent='고객 유출불량을 등록하고 월별 현황을 관리하세요.';if(quality&&window.renderPartialQuality)window.renderPartialQuality();if(loss&&window.renderPartialLoss)window.renderPartialLoss();if(internalQuality&&window.renderPartialInternalQuality)window.renderPartialInternalQuality();window.scrollTo({top:0,behavior:'instant'})}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('topKpi').onclick=()=>showPage('customer');$('topHome').onclick=()=>showPage('dashboard');showPage('dashboard');render();
 
 // JWJMQC: unified current-data Excel export (MES aggregate values are never recomputed differently).
 async function exportCurrentMESReport(){
@@ -1188,11 +1250,11 @@ function extractMonthEquipmentMap(raw){
  }
  return {map,row:sourceRow+1,count:Object.keys(map).length};
 }
-function monthEquipmentLine(month,workplace,equipment,code){
+function monthEquipmentLine(month,workplace,equipment,code,record=processData[String(month)]){
  const w=String(workplace||'').trim(),name=String(equipment||'').trim().replace(/\s+/g,' ').toUpperCase();
  if(w==='조립검사반')return '조립검사반';
  if(w!=='프레스반')return null;
- const monthMap=processData[String(month)]?.equipmentMap;
+ const monthMap=record?.equipmentMap;
  return (monthMap&&monthMap[name])||PROCESS_EQUIPMENT_NAMES[equipment]||null;
 }
 function processLineFor(workplace,equipment,code){
@@ -1202,7 +1264,7 @@ function processLineFor(workplace,equipment,code){
  return null;
 }
 function emptyProcess(line){return {line,production:0,defects:0,cost:0,types:Object.fromEntries(PROCESS_TYPES.map(t=>[t,0])),unpriced:0,records:0}}
-function monthProcess(m){const rows=processData[String(m)]?.rows||[];const groups=Object.fromEntries(PROCESS_LINES.map(l=>[l,emptyProcess(l)]));let unclassified=0,unpriced=0,mismatch=0;for(const r of rows){const line=monthEquipmentLine(m,r.workplace,r.equipment,r.code);if(!line){unclassified++;continue}const g=groups[line];g.records++;g.production+=r.production;g.defects+=r.defects;const unit=priceFor(r.part);if(r.defects>0&&unit===null){g.unpriced++;unpriced++}else{g.cost+=r.defects*(unit??0)};for(const [k,v] of Object.entries(r.types||{})){const category=(k==='불량 미분류'||k==='미분류')?'도장불량':k;g.types[category]=(g.types[category]||0)+v;}const t=Object.values(r.types||{}).reduce((a,b)=>a+b,0);if(Math.abs(t-r.defects)>0.01){g.types['도장불량']=(g.types['도장불량']||0)+r.defects-t;mismatch++}}return {groups,unclassified,unpriced,mismatch,rows:rows.length}}
+function monthProcess(m,record=processData[String(m)]){const rows=record?.rows||[];const groups=Object.fromEntries(PROCESS_LINES.map(l=>[l,emptyProcess(l)]));let unclassified=0,unpriced=0,mismatch=0;for(const r of rows){const line=monthEquipmentLine(m,r.workplace,r.equipment,r.code,record);if(!line){unclassified++;continue}const g=groups[line];g.records++;g.production+=r.production;g.defects+=r.defects;const unit=priceFor(r.part);if(r.defects>0&&unit===null){g.unpriced++;unpriced++}else{g.cost+=r.defects*(unit??0)};for(const [k,v] of Object.entries(r.types||{})){const category=(k==='불량 미분류'||k==='미분류')?'도장불량':k;g.types[category]=(g.types[category]||0)+v;}const t=Object.values(r.types||{}).reduce((a,b)=>a+b,0);if(Math.abs(t-r.defects)>0.01){g.types['도장불량']=(g.types['도장불량']||0)+r.defects-t;mismatch++}}return {groups,unclassified,unpriced,mismatch,rows:rows.length}}
 function combineProcess(months){const combined=Object.fromEntries(PROCESS_LINES.map(l=>[l,emptyProcess(l)]));let unclassified=0,unpriced=0,mismatch=0,rows=0;for(const m of months){const x=monthProcess(m);unclassified+=x.unclassified;unpriced+=x.unpriced;mismatch+=x.mismatch;rows+=x.rows;for(const l of PROCESS_LINES){const a=combined[l],b=x.groups[l];a.production+=b.production;a.defects+=b.defects;a.cost+=b.cost;a.records+=b.records;for(const t of PROCESS_TYPES)a.types[t]+=b.types[t]||0}}return {groups:combined,unclassified,unpriced,mismatch,rows}}
 const processMonth=$('processMonth');
 processMonth.innerHTML='<option value="all">연간 전체</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===9?'selected':''}>${i+1}월</option>`).join('');
@@ -2002,6 +2064,249 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   });
   window.renderPartialLoss=render;
   render();
+})();</script><script id="embedded-kpi-part-internal-quality" type="text/plain">(function(){
+  'use strict';
+  const root=document.getElementById('internalQualityPage');if(!root||typeof shipmentStore==='undefined'||typeof monthProcess!=='function')return;
+  const q=id=>document.getElementById(id);
+  const META='__internalProcessQualityAnnual';
+  const defaultGoal=year=>year==='2026'?4000:null;
+  const getMeta=()=>{const x=shipmentStore[META];return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
+  const getYear=()=>q('internalQualityYear').value||'2026';
+  const getYearRecord=year=>getMeta()[year]||{};
+  const getGoal=year=>{
+    const record=getYearRecord(year);
+    if(Object.prototype.hasOwnProperty.call(record,'goal')){
+      const n=Number(record.goal);return Number.isFinite(n)&&n>0?n:null;
+    }
+    return defaultGoal(year);
+  };
+  const isAdmin=()=>sessionStorage.getItem('jwjmqc_login_role')==='admin';
+  const number=v=>Math.round(Number(v)||0).toLocaleString('ko-KR');
+  const percent=v=>Number.isFinite(v)?(v*100).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
+  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Read all classified production/defects using the same aggregation as 상세 집계.
+  const monthData=year=>Array.from({length:12},(_,i)=>{
+    const month=i+1,record=processYears[year]?.[String(month)];
+    if(!record)return {month,has:false,shipment:0,returns:0,ppm:null};
+    const result=monthProcess(month,record);
+    const groups=PROCESS_LINES.map(line=>result.groups[line]);
+    const shipment=groups.reduce((n,g)=>n+(Number(g.production)||0),0);
+    const returns=groups.reduce((n,g)=>n+(Number(g.defects)||0),0);
+    return {month,has:true,shipment,returns,ppm:shipment>0?returns/shipment*1000000:null};
+  });
+  const achievement=(goal,actual)=>goal>0&&actual!==null&&actual!==0?2-actual/goal:null;
+  function persist(next){
+    if(!isAdmin())throw Error('관리자만 수정할 수 있습니다.');
+    if(document.documentElement.classList.contains('jwjmqc-cache-pending')||!q('kpi-sync-warning').hidden)throw Error('서버 데이터 확인 후 수정해 주세요.');
+    const old=shipmentStore[META];shipmentStore[META]=next;
+    try{localStorage.setItem('jwjmqc_shipments_v1',JSON.stringify(shipmentStore))}
+    catch(err){if(old===undefined)delete shipmentStore[META];else shipmentStore[META]=old;throw err}
+  }
+  function editYear(patch){const year=getYear(),before=getMeta(),next={...before,[year]:{...getYearRecord(year),...patch}};persist(next)}
+  function drawChart(data,goal){
+    const host=q('internalQualityMonthlyChart'),has=data.filter(d=>d.has&&d.ppm!==null);
+    if(!has.length){host.innerHTML='<div class="quality-chart-empty">상세 집계 → 공정품질실적에서 월별 MES 자료를 등록하면 PPM 실적이 자동으로 표시됩니다.</div>';return}
+    const W=1100,H=320,L=76,R=28,T=51,B=46,pw=W-L-R,ph=H-T-B,base=T+ph;
+    const max=Math.max(1,...has.map(x=>x.ppm),goal||0)*1.19;
+    const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;
+    const lines=[];
+    lines.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 사내 공정품질 실적 PPM과 설정 목표 PPM 비교">`);
+    for(let k=0;k<=4;k++){const val=max*k/4,yy=y(val);lines.push(`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e0e9f4"/><text x="${L-11}" y="${yy+5}" font-size="13" text-anchor="end" fill="#64758a">${number(val)}</text>`)}
+    for(let m=1;m<=12;m++)lines.push(`<text x="${x(m)}" y="${H-13}" font-size="14" text-anchor="middle" fill="#5e7892">${m}월</text>`);
+    if(goal){const gy=y(goal);lines.push(`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="#e18f52" stroke-width="3" stroke-dasharray="8 6"/><text x="${W-R-5}" y="${Math.max(16,gy-9)}" text-anchor="end" font-size="14" font-weight="800" fill="#bd6631">목표 ${number(goal)} PPM</text>`)}
+    for(let i=1;i<has.length;i++)if(has[i].month===has[i-1].month+1)lines.push(`<line x1="${x(has[i-1].month)}" y1="${y(has[i-1].ppm)}" x2="${x(has[i].month)}" y2="${y(has[i].ppm)}" stroke="#276dbf" stroke-width="3.5" stroke-linecap="round"/>`);
+    for(const d of has){const xx=x(d.month),yy=y(d.ppm);lines.push(`<circle cx="${xx}" cy="${yy}" r="6" fill="#276dbf" stroke="white" stroke-width="2"><title>${d.month}월: ${number(d.ppm)} PPM</title></circle>`)}
+    for(const d of has){const xx=x(d.month),yy=y(d.ppm);lines.push(`<text x="${xx}" y="${Math.max(20,yy-14)}" text-anchor="middle" font-size="13" font-weight="800" fill="#234b78">${number(d.ppm)}</text>`)}
+    lines.push('</svg>');host.innerHTML=lines.join('');
+  }
+  let editingIssueId=null;
+  let issuePhotos=[];
+  let photoProcessing=false;
+  const MAX_PHOTOS=4, MAX_ORIGINAL=15*1024*1024, MAX_PHOTO_BYTES=150*1024;
+  const getIssuePhotos=item=>Array.isArray(item?.photos)?item.photos.filter(p=>p&&typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,')):[];
+  function setPhotoStatus(message){q('internalQualityPhotoStatus').textContent=message}
+  let focusBeforePhoto=null;
+  function lightbox(photo){
+    if(!photo?.data||!photo.data.startsWith('data:image/jpeg;base64,'))return;
+    focusBeforePhoto=document.activeElement;
+    q('internalQualityPhotoFull').src=photo.data;
+    q('internalQualityPhotoFull').alt=(photo.name||'불량사진')+' 확대 보기';
+    q('internalQualityPhotoCaption').textContent=photo.name||'불량사진 확대 보기';
+    q('internalQualityPhotoLightbox').hidden=false;
+    document.body.classList.add('quality-photo-open');
+    q('internalQualityPhotoClose').focus({preventScroll:true});
+  }
+  function closeLightbox(){
+    q('internalQualityPhotoLightbox').hidden=true;
+    q('internalQualityPhotoFull').removeAttribute('src');
+    document.body.classList.remove('quality-photo-open');
+    if(focusBeforePhoto?.isConnected)focusBeforePhoto.focus({preventScroll:true});
+    focusBeforePhoto=null;
+  }
+  q('internalQualityPhotoClose').onclick=closeLightbox;
+  q('internalQualityPhotoLightbox').addEventListener('click',e=>{if(e.target===q('internalQualityPhotoLightbox'))closeLightbox()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('internalQualityPhotoLightbox').hidden)closeLightbox()});
+  function displayPhotoPreview(){
+    const host=q('internalQualityPhotoPreview');host.replaceChildren();
+    issuePhotos.forEach((p,i)=>{
+      const card=document.createElement('div');card.className='quality-photo-card';
+      const image=document.createElement('img');image.src=p.data;image.alt=p.name||'첨부 사진';image.title='클릭하여 확대';image.onclick=()=>lightbox(p);card.append(image);
+      const name=document.createElement('span');name.textContent=p.name||'첨부 사진';card.append(name);
+      const remove=document.createElement('button');remove.type='button';remove.className='quality-photo-remove';remove.textContent='×';remove.title='사진 제거';remove.setAttribute('aria-label',`사진 ${i+1} 제거`);
+      remove.disabled=photoProcessing;
+      remove.onclick=()=>{if(photoProcessing)return;issuePhotos.splice(i,1);displayPhotoPreview()};card.append(remove);host.append(card);
+    });
+    if(!photoProcessing)setPhotoStatus(`${issuePhotos.length}/${MAX_PHOTOS}장 선택 · 사진은 특기사항 저장 시 함께 등록됩니다.`);
+  }
+  function compressPhoto(file){
+    return new Promise((resolve,reject)=>{
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){reject(Error('JPG, PNG, WebP 사진만 첨부할 수 있습니다.'));return}
+      if(file.size>MAX_ORIGINAL){reject(Error('사진 한 장은 15MB 이하로 선택해 주세요.'));return}
+      const url=URL.createObjectURL(file),img=new Image();
+      const cleanup=()=>URL.revokeObjectURL(url);
+      img.onerror=()=>{cleanup();reject(Error(file.name+' 사진을 읽을 수 없습니다.'))};
+      img.onload=()=>{
+        cleanup();
+        try{
+          const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+          if(!ctx)throw Error('브라우저에서 사진을 변환할 수 없습니다.');
+          const maxSide=Math.max(img.naturalWidth,img.naturalHeight);
+          if(maxSide<=0)throw Error('사진 크기를 확인할 수 없습니다.');
+          let bound=1280,output=null;
+          for(let scale=0;scale<5&&!output;scale++){
+            const ratio=Math.min(1,bound/maxSide),w=Math.max(1,Math.round(img.naturalWidth*ratio)),h=Math.max(1,Math.round(img.naturalHeight*ratio));
+            canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+            for(const quality of [0.78,0.68,0.57,0.45]){
+              const data=canvas.toDataURL('image/jpeg',quality);
+              if(data.startsWith('data:image/jpeg;')&&Math.ceil((data.length-data.indexOf(',')-1)*3/4)<=MAX_PHOTO_BYTES){output=data;break}
+            }
+            bound=Math.round(bound*0.77);
+          }
+          canvas.width=canvas.height=0;
+          if(!output)throw Error('사진 크기를 충분히 줄이지 못했습니다. 더 작은 사진을 선택해 주세요.');
+          resolve({name:file.name.slice(0,100),data:output});
+        }catch(err){reject(err)}
+      };
+      img.src=url;
+    });
+  }
+  function resetIssueForm(){editingIssueId=null;issuePhotos=[];photoProcessing=false;q('internalQualityIssueForm').reset();q('internalQualityIssueFormTitle').textContent='특기사항 추가';q('internalQualityIssueSubmit').textContent='특기사항 저장';q('internalQualityIssueSubmit').disabled=false;q('internalQualityIssueCancel').hidden=true;displayPhotoPreview()}
+  q('internalQualityIssuePhotos').addEventListener('change',async e=>{
+    const input=e.currentTarget,files=Array.from(input.files||[]);input.value='';
+    if(!files.length)return;
+    if(photoProcessing)return;
+    if(files.length+issuePhotos.length>MAX_PHOTOS){alert(`특기사항 하나에 사진은 최대 ${MAX_PHOTOS}장까지 등록할 수 있습니다.`);return}
+    photoProcessing=true;q('internalQualityIssueSubmit').disabled=true;setPhotoStatus('사진 용량을 줄이고 있습니다…');
+    try{
+      const converted=[];
+      for(const file of files)converted.push(await compressPhoto(file));
+      issuePhotos.push(...converted);
+    }catch(err){alert('사진 첨부 실패: '+err.message)}
+    finally{photoProcessing=false;q('internalQualityIssueSubmit').disabled=false;displayPhotoPreview()}
+  });
+  function drawIssues(){
+    const list=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    q('internalQualityIssuesRows').innerHTML=list.length?list.map((item,i)=>{
+      const photos=getIssuePhotos(item);
+      const photoButton=(photo,index,primary=false)=>`<button type="button" class="quality-photo-feature ${primary?'quality-photo-main':'quality-photo-extra'}" data-internal-quality-photo-view="${escape(item.id)}:${index}" title="${escape(photo.name||'불량사진')} 확대해서 보기" aria-label="${index+1}번째 불량사진을 별도 창에서 확대 보기">
+          <img src="${photo.data}" alt="불량사진 ${index+1} — ${escape(photo.name||'첨부 사진')}" loading="lazy" />
+          <span>${primary?'대표 불량사진 · ':''}${escape(photo.name||'불량사진')} <em>확대 보기 ↗</em></span>
+        </button>`;
+      const gallery=photos.length?`<div class="quality-issue-photo-gallery">
+          ${photoButton(photos[0],0,true)}
+          ${photos.length>1?`<div class="quality-photo-extras">${photos.slice(1).map((photo,j)=>photoButton(photo,j+1)).join('')}</div>`:''}
+        </div>`:'<div class="quality-no-photo">첨부된 불량사진이 없습니다.</div>';
+      const detail=(label,text)=>`<div class="quality-issue-detail"><dt>${label}</dt><dd>${escape(text||'—')}</dd></div>`;
+      return `<article class="quality-issue-entry">
+        <header class="quality-issue-entry-head">
+          <div><span class="quality-issue-count">특기사항 ${i+1}</span><strong>${escape(item.problem||'불량 현황')}</strong></div>
+          <div class="quality-issue-actions" data-edit><button type="button" data-internal-quality-edit="${escape(item.id)}">수정</button><button type="button" data-delete data-internal-quality-delete="${escape(item.id)}">삭제</button></div>
+        </header>
+        <div class="quality-issue-entry-body">
+          <section class="quality-issue-photo-panel" aria-label="첨부된 불량사진">
+            <div class="quality-issue-photo-heading"><strong>불량사진</strong><span>${photos.length}장 · 사진 클릭 시 확대</span></div>
+            ${gallery}
+          </section>
+          <dl class="quality-issue-details">
+            ${detail('문제점 및 원인 · 현상',item.problem)}
+            ${detail('처리 및 개선 현황',item.action)}
+            ${detail('추진 일정',item.schedule)}
+            ${detail('담당자',item.owner)}
+            ${detail('비고',item.note)}
+          </dl>
+        </div>
+      </article>`;
+    }).join(''):'<div class="quality-issues-empty">등록된 특기사항이 없습니다.</div>';
+    q('internalQualityIssueForm').hidden=!isAdmin();
+  }
+  function render(){
+    const year=getYear(),goal=getGoal(year),data=monthData(year);
+    const valid=data.filter(x=>x.has),returnSum=valid.reduce((a,x)=>a+x.returns,0),shipmentSum=valid.reduce((a,x)=>a+x.shipment,0);
+    const actual=shipmentSum?returnSum/shipmentSum*1000000:null,ach=achievement(goal,actual);
+    q('internalQualityYearTableTitle').textContent=`${year}년도 성과지표 상세 실적 현황`;
+    q('internalQualityTargetInput').value=goal===null?'':String(goal);
+    q('internalQualitySavedTarget').textContent=goal===null?'이 연도의 목표 PPM을 입력해 주세요.':`${year}년 목표 ${number(goal)} PPM`;
+    q('internalQualityGoalKpi').textContent=goal===null?'미설정':number(goal)+' PPM';
+    q('internalQualityActualKpi').textContent=actual===null?'미등록':number(actual)+' PPM';
+    q('internalQualityAchievementKpi').textContent=ach===null?'—':percent(ach);
+    q('internalQualityQuantityKpi').textContent=valid.length?`${number(returnSum)} / ${number(shipmentSum)}`:'—';
+    const row=(name,cells,last,cls='')=>`<tr class="${cls}"><td>${name}</td>${cells.map(v=>`<td>${v}</td>`).join('')}<td>${last}</td></tr>`;
+    const goals=data.map(()=>goal===null?'—':number(goal));
+    const actuals=data.map(d=>d.has&&d.ppm!==null?number(d.ppm):'—');
+    const achieved=data.map(d=>{
+      const value=achievement(goal,d.ppm);
+      if(!d.has||value===null)return '—';
+      return `<span class="${value>=1?'quality-ok':'quality-bad'}">${percent(value)}</span>`;
+    });
+    q('internalQualityMatrixRows').innerHTML=[
+      row('사내 공정품질 목표 (PPM)',goals,goal===null?'—':number(goal)),
+      row('사내 공정품질 실적 (PPM)',actuals,actual===null?'—':number(actual),'quality-row-actual'),
+      row('목표 달성률 (%)',achieved,ach===null?'—':percent(ach),'quality-row-rate'),
+      row('불량수량 (EA)',data.map(d=>d.has?number(d.returns):'—'),valid.length?number(returnSum):'—'),
+      row('생산수량 (EA)',data.map(d=>d.has?number(d.shipment):'—'),valid.length?number(shipmentSum):'—')
+    ].join('');
+    drawChart(data,goal);drawIssues();
+    root.querySelectorAll('[data-edit]').forEach(el=>{if(!isAdmin())el.style.display='none';else el.style.removeProperty('display')});
+  }
+  const selector=q('internalQualityYear');for(let year=2026;year<=2050;year++)selector.add(new Option(year+'년',String(year)));
+  selector.value='2026';selector.addEventListener('change',()=>{resetIssueForm();render()});
+  q('internalQualitySaveGoal').addEventListener('click',()=>{
+    const v=Number(q('internalQualityTargetInput').value);
+    if(!Number.isFinite(v)||!Number.isInteger(v)||v<=0||v>1000000){alert('목표 PPM을 1~1,000,000 사이의 정수로 입력해 주세요.');return}
+    try{editYear({goal:v});render()}catch(err){alert('목표 저장 실패: '+err.message)}
+  });
+  q('internalQualityIssueForm').addEventListener('submit',e=>{
+    e.preventDefault();if(photoProcessing){alert('사진을 처리하고 있습니다. 완료 후 저장해 주세요.');return}
+    const f=e.currentTarget;
+    const issue={id:editingIssueId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+      problem:f.elements.problem.value.trim(),action:f.elements.action.value.trim(),schedule:f.elements.schedule.value.trim(),owner:f.elements.owner.value.trim(),note:f.elements.note.value.trim(),photos:issuePhotos.slice()};
+    if(!issue.problem){alert('문제점 및 원인·현상을 입력해 주세요.');return}
+    const old=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    const next=editingIssueId?old.map(x=>x.id===editingIssueId?issue:x):[...old,issue];
+    const meta=getMeta(),year=getYear(),all={...meta,[year]:{...getYearRecord(year),issues:next}};
+    const totalPhotoBytes=[...Object.values(all),...Object.values(shipmentStore.__qualityGoalAnnual||{}),...Object.values(shipmentStore.__qualityLossAnnual||{})].reduce((sum,record)=>sum+(Array.isArray(record?.issues)?record.issues:[]).reduce((a,item)=>a+getIssuePhotos(item).reduce((b,p)=>b+p.data.length,0),0),0);
+    if(totalPhotoBytes>2.4*1024*1024){alert('사진의 총 저장 용량 한도(약 2.4MB)를 넘었습니다. 기존 사진을 줄이거나 삭제해 주세요.');return}
+    try{editYear({issues:next});resetIssueForm();render()}catch(err){alert('특기사항 저장 실패: '+err.message)}
+  });
+  q('internalQualityIssueCancel').addEventListener('click',resetIssueForm);
+  q('internalQualityIssuesRows').addEventListener('click',e=>{
+    const view=e.target.closest('[data-internal-quality-photo-view]');
+    if(view){const token=view.dataset.internalQualityPhotoView||'',sep=token.lastIndexOf(':'),id=token.slice(0,sep),index=Number(token.slice(sep+1));
+      const record=(getYearRecord(getYear()).issues||[]).find(item=>item.id===id);
+      const photo=getIssuePhotos(record)[index];if(photo)lightbox(photo);return}
+    const edit=e.target.closest('[data-internal-quality-edit]'),del=e.target.closest('[data-internal-quality-delete]');if(!isAdmin()||(!edit&&!del))return;
+    const id=edit?.dataset.internalQualityEdit||del?.dataset.internalQualityDelete;
+    const items=Array.isArray(getYearRecord(getYear()).issues)?getYearRecord(getYear()).issues:[];
+    if(edit){const item=items.find(x=>x.id===id);if(!item)return;editingIssueId=id;
+      for(const name of ['problem','action','schedule','owner','note'])q('internalQualityIssueForm').elements[name].value=item[name]||'';
+      issuePhotos=getIssuePhotos(item).slice();displayPhotoPreview();
+      q('internalQualityIssueFormTitle').textContent='특기사항 수정';q('internalQualityIssueSubmit').textContent='수정 저장';q('internalQualityIssueCancel').hidden=false;q('internalQualityIssueForm').scrollIntoView({behavior:'smooth',block:'center'});
+    }else if(del){if(!confirm('선택한 특기사항을 삭제할까요?'))return;
+      try{editYear({issues:items.filter(x=>x.id!==id)});resetIssueForm();render()}catch(err){alert('삭제 실패: '+err.message)}
+    }
+  });
+  window.renderPartialInternalQuality=render;
+  render();
 })();</script><style id="kpi-gate-css">body{visibility:hidden}#kpi-gate{visibility:visible;position:fixed;inset:0;z-index:2147483647;background:#080e1d;color:#e8f1ff;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}#kpi-gate .panel{width:min(360px,90vw);background:#131f33;border:1px solid #355071;border-radius:20px;padding:28px;text-align:center;box-shadow:0 18px 70px #0008}#kpi-gate input{width:100%;box-sizing:border-box;padding:14px;font-size:22px;letter-spacing:9px;text-align:center;border-radius:9px;border:1px solid #5278a6;background:#081223;color:white}#kpi-gate button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:9px;background:#36a4f5;color:#06101d;font-weight:bold;cursor:pointer}#kpi-gate small{display:block;margin-top:14px;color:#aebbd1}body.kpi-ready{visibility:visible}body.kpi-ready #kpi-gate{display:none}</style>
 <div id="kpi-gate"><div class="panel"><h2>JWJMQC 품질 KPI</h2><p>접속 비밀번호 4자리</p><form id="kpi-login"><input autocomplete="off" autofocus="" id="kpi-pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required="" type="password"/><button type="submit">접속하기</button></form><small id="kpi-login-status">관리자 / 조회자 구분</small></div></div>
 <script>
@@ -2038,6 +2343,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   {const enhancement=document.createElement('script');enhancement.textContent="(function(){\n const yearSelect=document.getElementById('yearFilter');\n if(!yearSelect||typeof totalsFor!=='function'||typeof renderQuantityCharts!=='function')return;\n const previously=Number(yearSelect.value);\n yearSelect.replaceChildren();\n for(let year=2050;year>=2026;year--)yearSelect.add(new Option(year+'년',String(year)));\n yearSelect.value=String(previously>=2026&&previously<=2050?previously:2026);\n const graphs=document.getElementById('returnQtyChart');\n const title=graphs?.parentElement?.querySelector('h3');\n if(title)title.textContent='월별 반품수량 (EA) · 수량 반품률 (PPM)';\n const wrapper=document.getElementById('customerPage');\n const section=document.createElement('section');section.className='card';section.id='customerAnnualSection';section.style.marginTop='20px';\n section.innerHTML='<div class=\"toolbar\" style=\"margin:0 0 12px;gap:12px;flex-wrap:wrap\"><h2 style=\"margin:0\">고객유출불량 연간 집계</h2><button type=\"button\" class=\"btn\" id=\"customerAnnualToggle\">연간 집계 보기</button></div><div id=\"customerAnnualContent\" hidden><p style=\"margin:0 0 12px;opacity:.8\">선택한 연도의 1~12월 출하·반품 실적 및 연간 합계 (등록된 월만 합산)</p><div class=\"tablewrap\" style=\"overflow-x:auto\"><table class=\"process-table\" style=\"width:100%;min-width:770px;text-align:right\"><thead><tr><th>월</th><th>출하수량 (EA)</th><th>반품수량 (EA)</th><th>수량 반품률 (PPM)</th><th>출하금액 (원)</th><th>반품금액 (원)</th><th>금액 반품률 (%)</th></tr></thead><tbody id=\"customerAnnualRows\"></tbody></table></div></div>';\n const charts=wrapper.querySelector('.grid2');charts.insertAdjacentElement('afterend',section);\n const style=document.createElement('style');style.textContent='#returnQtyChart.jw-ppm-chart{display:block!important;height:auto!important;min-height:245px!important;overflow-x:auto}#returnQtyChart.jw-ppm-chart svg{display:block;width:100%;min-width:550px;height:auto;max-height:300px}#customerAnnualSection .tablewrap td,#customerAnnualSection .tablewrap th{padding:9px 12px;white-space:nowrap}#customerAnnualSection .jw-total{font-weight:800;background:rgba(78,144,235,.12)}';document.head.appendChild(style);\n let open=false;\n document.getElementById('customerAnnualToggle').onclick=()=>{open=!open;document.getElementById('customerAnnualContent').hidden=!open;document.getElementById('customerAnnualToggle').textContent=open?'연간 집계 닫기':'연간 집계 보기';if(open)renderAnnual()};\n const fmt=n=>Math.round(n).toLocaleString('ko-KR');\n function monthly(){const year=yearSelect.value;return Array.from({length:12},(_,i)=>{const key=year+'-'+String(i+1).padStart(2,'0');const present=!!shipmentStore[key];const x=present?totalsFor(key)['합계']:null;return {month:i+1,present,shipmentQty:x?Math.abs(Number(x.shipmentQty)||0):0,returnQty:x?Math.abs(Number(x.returnQty)||0):0,shipment:x?Math.abs(Number(x.shipment)||0):0,returns:x?Math.abs(Number(x.returns)||0):0}})}\n function renderAnnual(){if(!open)return;const data=monthly(),total={shipmentQty:0,returnQty:0,shipment:0,returns:0};const rows=data.map(d=>{if(d.present)for(const k of Object.keys(total))total[k]+=d[k];const ppm=d.shipmentQty?fmt(d.returnQty/d.shipmentQty*1e6):'—',rate=d.shipment?(d.returns/d.shipment*100).toFixed(2)+'%':'—';return '<tr><td>'+d.month+'월'+(d.present?'':' (미등록)')+'</td><td>'+(d.present?fmt(d.shipmentQty):'—')+'</td><td>'+(d.present?fmt(d.returnQty):'—')+'</td><td>'+ppm+'</td><td>'+(d.present?fmt(d.shipment):'—')+'</td><td>'+(d.present?fmt(d.returns):'—')+'</td><td>'+rate+'</td></tr>'});rows.push('<tr class=\"jw-total\"><td>연간 합계</td><td>'+fmt(total.shipmentQty)+'</td><td>'+fmt(total.returnQty)+'</td><td>'+(total.shipmentQty?fmt(total.returnQty/total.shipmentQty*1e6):'—')+'</td><td>'+fmt(total.shipment)+'</td><td>'+fmt(total.returns)+'</td><td>'+(total.shipment?(total.returns/total.shipment*100).toFixed(2)+'%':'—')+'</td></tr>');document.getElementById('customerAnnualRows').innerHTML=rows.join('')}\n function renderPpmOnly(){\n  const host=document.getElementById('customerPpmChart');\n  if(!host)return;\n  const data=monthly(),W=800,H=298,L=68,R=22,T=72,B=41,pw=W-L-R,ph=H-T-B,base=T+ph;\n  const available=data.filter(d=>d.present&&d.shipmentQty>0).map(d=>({...d,ppm:d.returnQty/d.shipmentQty*1000000}));\n  if(!available.length){host.innerHTML='<div class=\"process-trend-empty\">월별 출하·반품 자료를 등록하면 PPM 추이가 표시됩니다.</div>';return;}\n  const max=Math.max(1,...available.map(d=>d.ppm))*1.18;\n  const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;\n  let parts=[`<svg class=\"kpi-precise-svg kpi-customer-svg\" viewBox=\"0 0 ${W} ${H}\" role=\"img\" aria-label=\"월별 수량 반품률 PPM 선형그래프\">`];\n  for(let k=0;k<=4;k++){\n   const yy=base-k*ph/4;\n   parts.push(`<line x1=\"${L}\" y1=\"${yy}\" x2=\"${W-R}\" y2=\"${yy}\" class=\"kpi-plot-line\"/><text x=\"${L-10}\" y=\"${yy+4}\" text-anchor=\"end\" class=\"kpi-axis-label\">${kpiChartAxis(max*k/4)}</text>`);\n  }\n  for(let m=1;m<=12;m++)parts.push(`<text x=\"${x(m)}\" y=\"${H-14}\" text-anchor=\"middle\" class=\"kpi-month-label\">${m}월</text>`);\n  // Missing monthly records break the line: never display an unregistered month as 0 PPM.\n  const points=available.map(d=>({m:d.month,x:x(d.month),y:y(d.ppm),ppm:d.ppm}));\n  for(let i=1;i<points.length;i++){\n   const a=points[i-1],b=points[i];\n   if(b.m===a.m+1)parts.push(`<line x1=\"${a.x}\" y1=\"${a.y}\" x2=\"${b.x}\" y2=\"${b.y}\" stroke=\"#8b6dcb\" stroke-width=\"3.3\" stroke-linecap=\"round\"/>`);\n  }\n  for(const p of points)parts.push(`<circle cx=\"${p.x}\" cy=\"${p.y}\" r=\"5\" fill=\"#8b6dcb\" stroke=\"#fff\" stroke-width=\"1.5\"><title>${p.m}월 ${kpiChartNumber(p.ppm)} PPM</title></circle>`);\n  const labels=points.map(p=>({x:p.x,y:p.y-14,text:kpiChartNumber(p.ppm),title:`${p.m}월 ${kpiChartNumber(p.ppm)} PPM`}));\n  for(const label of kpiSafeLabels(labels,[],24))parts.push(`<text x=\"${label.x}\" y=\"${Math.max(18,label.y)}\" class=\"kpi-exact-label\" text-anchor=\"middle\"><title>${label.title}</title>${label.text}</text>`);\n  parts.push('</svg>');\n  const totalShipment=available.reduce((sum,d)=>sum+d.shipmentQty,0);\n  const totalReturns=available.reduce((sum,d)=>sum+d.returnQty,0);\n  const totalPpm=totalShipment?kpiChartNumber(totalReturns/totalShipment*1000000):'—';\n  host.classList.add('kpi-precise-host');\n  host.innerHTML=`<div class=\"process-trend-body\">${parts.join('')}<div class=\"process-trend-meta\">${available.length}개월 등록 · 연간 종합 <b style=\"color:#17365d\">${totalPpm} PPM</b></div></div>`;\n }\n\n const original=window.renderQuantityCharts;\n window.renderQuantityCharts=function(){original();renderPpmOnly();renderAnnual()};\n window.renderQuantityCharts();\n yearSelect.dispatchEvent(new Event('change'));\n})();";document.body.appendChild(enhancement)}
   {const partial=document.getElementById('embedded-kpi-part-quality');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
   {const partial=document.getElementById('embedded-kpi-part-loss');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
+  {const partial=document.getElementById('embedded-kpi-part-internal-quality');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
   if(result.role!=='admin'){
    document.querySelectorAll('input[type="file"]').forEach(x=>{x.disabled=true;x.style.display='none'});
    const ob=new MutationObserver(()=>{document.querySelectorAll('[data-edit],[data-delete]').forEach(x=>x.style.display='none')});ob.observe(document.body,{childList:true,subtree:true});
@@ -2045,7 +2351,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   // 새로고침 시에는 앞서 보던 KPI 화면을 복원한다.
   if(quick){
    const page=sessionStorage.getItem('jwjmqc_open_page');
-   if(['customer','process','vendor','quality','loss','dashboard'].includes(page)&&typeof showPage==='function')showPage(page);
+   if(['customer','process','vendor','quality','loss','internalQuality','dashboard'].includes(page)&&typeof showPage==='function')showPage(page);
   }
   document.documentElement.classList.add('jwjmqc-app-loaded');
   if(quick){
@@ -2097,7 +2403,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const btn=e.target.closest?.('[data-page],#topHome,#topKpi');
   if(!btn)return;
   const page=btn.id==='topHome'?'dashboard':btn.id==='topKpi'?'customer':btn.dataset.page;
-  if(['dashboard','customer','process','vendor','quality','loss'].includes(page))sessionStorage.setItem('jwjmqc_open_page',page);
+  if(['dashboard','customer','process','vendor','quality','loss','internalQuality'].includes(page))sessionStorage.setItem('jwjmqc_open_page',page);
  },true);
  document.getElementById('kpi-login').addEventListener('submit',async e=>{e.preventDefault();status.textContent='연결 중...';try{await request('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('kpi-pin').value})});await start();sessionStorage.setItem(loginFlag,'1')}catch(err){status.textContent=err.message}});
  if(isReload&&sessionStorage.getItem(loginFlag)==='1'){try{await start({quick:true})}catch(e){sessionStorage.removeItem(loginFlag);document.documentElement.classList.remove('kpi-reload-session');status.textContent='비밀번호를 입력해 주세요.'}}
@@ -2298,7 +2604,7 @@ body.jw-landing #homePage > #jwHomeGroupPanel.jw-home-category-panel[hidden],
  const heading=document.getElementById('jwHomeGroupTitle');
  const cards=Array.from(document.querySelectorAll('#homePage [data-home-group]'));
  const groups={
-  partial:{title:'부분별 현황',items:[['quality','고객유출불량'],['loss','유출실패비용']]},
+  partial:{title:'부분별 현황',items:[['quality','고객유출불량'],['loss','유출실패비용'],['internalQuality','사내공정불량']]},
   detail:{title:'상세 집계',items:[['customer','고객유출불량'],['process','공정품질실적'],['vendor','외주불량 현황']]}
  };
  let active=null;
