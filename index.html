@@ -1778,7 +1778,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
     return defaultGoal(year);
   };
   const isAdmin=()=>sessionStorage.getItem('jwjmqc_login_role')==='admin';
-  const number=v=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:20});
+  const number=v=>Math.trunc(Number(v)).toLocaleString('ko-KR',{maximumFractionDigits:0});
   const rate=v=>Number.isFinite(v)?v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—';
   const percent=v=>Number.isFinite(v)?(v*100).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—';
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
