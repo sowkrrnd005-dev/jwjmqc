@@ -757,7 +757,11 @@ body.quality-photo-open{overflow:hidden}
   background:#fff7e7;color:#8a4b0d;font-size:13px;font-weight:800;
   cursor:pointer;white-space:normal;text-align:center;line-height:1.35;
 }
-#processPage .process-missing-price-btn:hover{background:#ffedcc;border-color:#b87519}
+#processPage .process-missing-price-panel{flex:1 0 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-sizing:border-box;padding:10px 12px;background:#f4f8fc;border:1px solid #dbe5ef;border-radius:9px;color:#26364d;font-size:14px}
+#processPage .process-missing-price-panel.has-missing{background:#fff7e7;border-color:#d19a43;color:#8a4b0d}
+#processPage .process-missing-price-panel .process-missing-price-btn{margin:0}
+#processPage .process-missing-price-btn:disabled{opacity:.55;cursor:not-allowed}
+#processPage .process-missing-price-btn:not(:disabled):hover{background:#ffedcc;border-color:#b87519}
 #processPage .process-missing-price-btn:focus-visible{outline:3px solid #f5ad44;outline-offset:2px}
 </style>
 
@@ -833,8 +837,12 @@ body.quality-photo-open{overflow:hidden}
 <label class="btn primary" style="cursor:pointer;background:#0e7490">단가표 엑셀 업로드 <input accept=".xlsx,.xls" id="processPriceFile" style="display:none" type="file"/></label>
 <button class="btn" id="processPriceTemplate" type="button">단가표 양식 다운로드</button>
 <div class="process-note" id="processPriceStatus" style="margin:0;flex:1;min-width:250px"></div>
+<div id="processMissingPricePanel" class="process-missing-price-panel">
+ <strong id="processMissingPriceCount" aria-live="polite">단가 누락 확인 중</strong>
+ <button id="processMissingPriceDownload" class="process-missing-price-btn" type="button" disabled title="선택 기간의 단가 누락 품번을 엑셀로 다운로드">누락 품번 엑셀 다운로드</button>
 </div>
-<div class="process-kpis"><div class="process-kpi"><div class="label">생산수량</div><div class="value" id="pkProduction">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">불량수량</div><div class="value" id="pkDefects">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">공정 불량률</div><div class="value" id="pkPpm">—</div><div class="unit">PPM</div></div><div class="process-kpi process-cost-kpi"><div class="label">실패비용</div><div class="value" id="pkCost">—</div><div class="unit">등록 단가표 기준</div><button id="processMissingPriceDownload" class="process-missing-price-btn" type="button" style="display:none" title="선택 기간의 단가 누락 품번을 엑셀로 다운로드">누락 품번 확인 (엑셀)</button></div></div>
+</div>
+<div class="process-kpis"><div class="process-kpi"><div class="label">생산수량</div><div class="value" id="pkProduction">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">불량수량</div><div class="value" id="pkDefects">—</div><div class="unit">EA</div></div><div class="process-kpi"><div class="label">공정 불량률</div><div class="value" id="pkPpm">—</div><div class="unit">PPM</div></div><div class="process-kpi process-cost-kpi"><div class="label">실패비용</div><div class="value" id="pkCost">—</div><div class="unit">등록 단가표 기준</div></div></div>
 <div class="process-tabs"><button class="active" data-ptab="overview" type="button">공정별 실적</button><button data-ptab="defects" type="button">불량 유형별 현황</button><button data-ptab="monthly" type="button">월별 추이</button></div>
 <div id="processOverview"><div class="process-panel"><h2>공정별 생산 · 품질 실적</h2><p class="process-hint">프레스반 소계 및 전체 합계 포함</p><div class="tablewrap"><table class="process-table"><thead><tr><th>공정</th><th>생산수량 (EA)</th><th>불량수량 (EA)</th><th>PPM</th><th>실패비용 (원)</th></tr></thead><tbody id="processSummaryRows"></tbody></table></div></div><div class="process-two"><div class="process-panel"><h2>공정별 불량률 비교</h2><div class="process-graph" id="processPpmGraph"></div></div><div class="process-panel"><h2>공정별 실패비용</h2><div class="process-graph" id="processCostGraph"></div></div></div><div class="process-two"><div class="process-panel"><h2>불량 유형 WORST 5</h2><p class="process-hint">선택한 월·공정의 불량수량 기준 상위 5개</p><div id="processWorstTypes"></div></div><div class="process-panel"><h2>설비별 WORST 5</h2><p class="process-hint">선택한 월·공정의 설비별 불량수량 기준 상위 5개</p><div id="processWorstEquipment"></div></div></div></div>
 <div hidden="" id="processDefects"><div class="process-panel"><h2>공정별 불량 유형 상세</h2><p class="process-hint">공정품질실적 불량 유형별 상세 · 가로 스크롤 가능</p><div class="tablewrap"><table class="process-table" id="processDefectTable"></table></div>
@@ -1283,19 +1291,19 @@ function renderProcessUploadControls(){
  $('processUploadMonthTabs').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1;return `<button type="button" class="month-tab ${m===month?'selected':''} ${processData[String(m)]?'has-data':''}" data-process-month="${m}" title="${year}년 ${m}월 선택">${m}월</button>`}).join('');
 }
 
-// 단가 누락은 MES의 공정 분류 및 실패비용 산식과 동일한 조건으로 찾는다.
+// 단가표 점검은 선택 기간·공정의 MES 품번 전체를 대상으로 한다. 실패비용 집계 방식은 유지한다.
 function processMissingPriceRows(months,lineFilter){
  const missing=[];
  for(const month of months){
   const record=processData[String(month)];
   for(const row of record?.rows||[]){
-   const assigned=monthEquipmentLine(month,row.workplace,row.equipment,row.code);
-   if(!assigned||(lineFilter!=='all'&&assigned!==lineFilter))continue;
+   const assigned=monthEquipmentLine(month,row.workplace,row.equipment,row.code,record);
+   if(lineFilter!=='all'&&assigned!==lineFilter)continue;
    const defects=Number(row.defects)||0;
-   if(defects<=0||priceFor(row.part)!==null)continue;
+   if(priceFor(row.part)!==null)continue;
    missing.push({
     month,part:normPart(row.part)||'(품번 없음)',defects,
-    line:assigned,workplace:String(row.workplace||''),
+    line:assigned||'미분류',workplace:String(row.workplace||''),
     equipment:String(row.equipment||''),code:String(row.code||''),
     file:String(record?.file||'')
    });
@@ -1303,37 +1311,86 @@ function processMissingPriceRows(months,lineFilter){
  }
  return missing;
 }
+
+// 단가 누락 보고서는 두 개의 표로 구성된 XLSX이다.
+// SheetJS가 아직 로딩되지 않은 조회 PC에서도 다운로드할 수 있도록 동일한 표를 표준 OOXML/ZIP으로 생성한다.
+function downloadMissingPriceWorkbook(filename,sheets){
+ const enc=new TextEncoder();
+ const xml=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const col=i=>{let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+ const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const files=[
+ ['[Content_Types].xml',decl+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'],
+ ['_rels/.rels',decl+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',decl+'<workbook xmlns="'+main+'" xmlns:r="'+rels+'"><sheets>'+sheets.map((sheet,i)=>'<sheet name="'+xml(sheet.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels',decl+'<Relationships xmlns="'+pkg+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rels+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>']
+ ];
+ sheets.forEach((sheet,i)=>{
+  const last=col(sheet.widths.length-1);
+  const rows=sheet.rows.map((row,r)=>'<row r="'+(r+1)+'">'+row.map((v,c)=>{
+   if(v===null||v===undefined||v==='')return '';
+   const ref=col(c)+(r+1);
+   return typeof v==='number'&&Number.isFinite(v)?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  const cols=sheet.widths.map((w,c)=>'<col min="'+(c+1)+'" max="'+(c+1)+'" width="'+w+'" customWidth="1"/>').join('');
+  files.push(['xl/worksheets/sheet'+(i+1)+'.xml',decl+'<worksheet xmlns="'+main+'"><dimension ref="A1:'+last+sheet.rows.length+'"/><cols>'+cols+'</cols><sheetData>'+rows+'</sheetData><autoFilter ref="A4:'+last+sheet.rows.length+'"/><mergeCells count="2"><mergeCell ref="A1:'+last+'1"/><mergeCell ref="A2:'+last+'2"/></mergeCells></worksheet>']);
+ });
+ // ZIP stored entries: no external compression library required. UTF-8 filenames, CRC-32, central directory.
+ const table=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+ const crc32=bytes=>{let n=0xFFFFFFFF;for(const b of bytes)n=table[(n^b)&255]^(n>>>8);return (n^0xFFFFFFFF)>>>0};
+ const header=n=>{const bytes=new Uint8Array(n),view=new DataView(bytes.buffer);return {bytes,u16:(i,v)=>view.setUint16(i,v,true),u32:(i,v)=>view.setUint32(i,v,true)}};
+ const chunks=[],central=[];let offset=0,centralSize=0;
+ for(const [path,content] of files){
+  const name=enc.encode(path),body=enc.encode(content),crc=crc32(body);
+  const h=header(30);h.u32(0,0x04034b50);h.u16(4,20);h.u16(6,0x800);h.u16(12,33);h.u32(14,crc);h.u32(18,body.length);h.u32(22,body.length);h.u16(26,name.length);
+  const c=header(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u16(8,0x800);c.u16(14,33);c.u32(16,crc);c.u32(20,body.length);c.u32(24,body.length);c.u16(28,name.length);c.u32(42,offset);
+  chunks.push(h.bytes,name,body);central.push(c.bytes,name);
+  offset+=h.bytes.length+name.length+body.length;centralSize+=c.bytes.length+name.length;
+ }
+ const end=header(22);end.u32(0,0x06054b50);end.u16(8,files.length);end.u16(10,files.length);end.u32(12,centralSize);end.u32(16,offset);
+ const blob=new Blob([...chunks,...central,end.bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
 async function downloadProcessMissingPriceExcel(){
+ const year=processYear.value;
  const monthValue=processMonth.value;
  const months=monthValue==='all'?Array.from({length:12},(_,i)=>i+1):[Number(monthValue)];
  const lineFilter=$('processLine').value;
  const missing=processMissingPriceRows(months,lineFilter);
  if(!missing.length){alert('선택한 기간·공정에 단가 누락 품번이 없습니다.');return;}
  try{
-  await loadSheetJS();
   const byPart=new Map();
   for(const r of missing){
    if(!byPart.has(r.part))byPart.set(r.part,{part:r.part,qty:0,count:0,months:new Set(),lines:new Set(),equipment:new Set()});
    const g=byPart.get(r.part);g.qty+=r.defects;g.count++;g.months.add(r.month+'월');g.lines.add(r.line);if(r.equipment)g.equipment.add(r.equipment);
   }
-  const year=processYear.value;
   const period=monthValue==='all'?'연간 전체':monthValue+'월';
   const label=year+'년 '+period+' · '+(lineFilter==='all'?'전체 공정':lineFilter);
   const summary=Array.from(byPart.values()).sort((a,b)=>b.qty-a.qty||a.part.localeCompare(b.part,'ko'));
   const summaryRows=[
-   ['공정품질 실패비용 · 단가 누락 품번 확인'],
+   ['공정품질 · 단가표 누락 품번 확인'],
    [label+' / 누락 '+summary.length+'개 품번 · '+missing.length+'개 MES 행'],
    [],
    ['No.','누락 품번','누락 불량수량 (EA)','MES 행 수','발생 월','공정','설비명'],
    ...summary.map((r,i)=>[i+1,r.part,r.qty,r.count,[...r.months].join(', '),[...r.lines].join(', '),[...r.equipment].join(', ')])
   ];
   const detailRows=[
-   ['공정품질 실패비용 · 단가 누락 상세 내역'],
+   ['공정품질 · 단가표 누락 상세 내역'],
    [label+' / 등록된 단가표에 없는 MES 품번'],
    [],
    ['연도','월','누락 품번','공정','작업장','설비명','설비코드','불량수량 (EA)','원본 MES 파일'],
    ...missing.sort((a,b)=>a.month-b.month||a.part.localeCompare(b.part,'ko')).map(r=>[Number(year),r.month,r.part,r.line,r.workplace,r.equipment,r.code,r.defects,r.file])
   ];
+  const filename='JWJMQC_Missing_Unit_Prices_'+year+'_'+(monthValue==='all'?'Annual':monthValue.padStart(2,'0'))+'.xlsx';
+  if(!window.XLSX){
+   downloadMissingPriceWorkbook(filename,[
+    {name:'누락 품번 요약',rows:summaryRows,widths:[6,28,21,14,24,28,48]},
+    {name:'월별 상세',rows:detailRows,widths:[9,8,27,19,17,28,15,20,42]}
+   ]);
+   return;
+  }
   const wb=XLSX.utils.book_new();
   const ws1=XLSX.utils.aoa_to_sheet(summaryRows);
   ws1['!cols']=[{wch:6},{wch:28},{wch:21},{wch:14},{wch:24},{wch:28},{wch:48}];
@@ -1345,16 +1402,20 @@ async function downloadProcessMissingPriceExcel(){
   ws2['!merges']=[{s:{r:0,c:0},e:{r:0,c:8}},{s:{r:1,c:0},e:{r:1,c:8}}];
   ws2['!autofilter']={ref:'A4:I'+detailRows.length};
   XLSX.utils.book_append_sheet(wb,ws2,'월별 상세');
-  XLSX.writeFile(wb,'JWJMQC_Missing_Unit_Prices_'+year+'_'+(monthValue==='all'?'Annual':monthValue.padStart(2,'0'))+'.xlsx');
+  XLSX.writeFile(wb,filename);
  }catch(error){console.error('단가 누락 목록 다운로드 실패',error);alert('누락 품번 엑셀 다운로드 실패: '+error.message);}
 }
 $('processMissingPriceDownload').addEventListener('click',downloadProcessMissingPriceExcel);
 function renderProcess(){const mo=processMonth.value,line=$('processLine').value;$('processPeriodLabel').textContent=mo==='all'?'연간 전체 (등록된 월 합계)':mo+'월 실적';$('processAnnualBtn').textContent=mo==='all'?'월별 집계 보기':'연간 집계 보기';const months=mo==='all'?Array.from({length:12},(_,i)=>i+1):[Number(mo)];const result=combineProcess(months);const all=PROCESS_LINES.map(l=>result.groups[l]);const selected=line==='all'?all:all.filter(x=>x.line===line);const sum=(arr,k)=>arr.reduce((a,x)=>a+(x[k]||0),0);const p=sum(selected,'production'),d=sum(selected,'defects'),cost=sum(selected,'cost');const available=months.some(m=>processData[String(m)]);
 $('pkProduction').textContent=available?pf(p):'—';$('pkDefects').textContent=available?pf(d):'—';$('pkPpm').textContent=available?pf(ppm(d,p)):'—';const missingPriceRows=available?processMissingPriceRows(months,line):[];
-$('pkCost').innerHTML=available?pf(cost)+'원'+(missingPriceRows.length?'<span class="price-missing-note">(단가 누락)</span>':''):'—';
+const missingParts=new Set(missingPriceRows.map(r=>r.part)).size;
+const missingCostRows=missingPriceRows.filter(r=>r.line!=='미분류'&&r.defects>0).length;
+$('pkCost').innerHTML=available?pf(cost)+'원'+(missingCostRows?'<span class="price-missing-note">(단가 누락 '+pf(missingCostRows)+'건)</span>':''):'—';
 const missingPriceButton=$('processMissingPriceDownload');
-missingPriceButton.style.display=missingPriceRows.length?'inline-flex':'none';
-missingPriceButton.title=missingPriceRows.length?`${missingPriceRows.length.toLocaleString('ko-KR')}개 MES 행의 단가 누락 품번을 엑셀로 다운로드`:'';
+$('processMissingPriceCount').textContent=available?`단가 누락 ${pf(missingParts)}개 품번 · ${pf(missingPriceRows.length)}건 (MES 행)`:'단가 누락 — (조회 기간 MES 미등록)';
+$('processMissingPricePanel').classList.toggle('has-missing',missingPriceRows.length>0);
+missingPriceButton.disabled=!missingPriceRows.length;
+missingPriceButton.title=missingPriceRows.length?`${pf(missingParts)}개 품번 / ${pf(missingPriceRows.length)}건 엑셀 다운로드`:'선택한 기간·공정에 단가 누락 품번이 없습니다.';
 priceRefresh();
 $('processStatus').textContent=available?`업로드 ${months.filter(m=>processData[String(m)]).map(m=>m+'월').join(', ')} · ${pf(result.rows)}행 · 미분류 ${pf(result.unclassified)}건 · 단가누락 ${pf(missingPriceRows.length)}건 · 불량수량 불일치 ${pf(result.mismatch)}건`:'업로드된 MES 자료 없음';
 const fmtRow=(name,arr,cls='')=>{const q=sum(arr,'production'),z=sum(arr,'defects');return `<tr class="${cls}"><td>${name}</td><td>${pf(q)}</td><td>${pf(z)}</td><td>${q?pf(ppm(z,q)):'—'}</td><td>${pf(sum(arr,'cost'))}</td></tr>`};
@@ -2383,7 +2444,11 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
  const keys=['manufacturing_kpi_customer_defects_v1','jwjmqc_shipments_v1','jwjmqc_process_prices_v1','jwjmqc_process_mes_v1','jwjmqc_vendor_summary_v1'];
  const status=document.getElementById('kpi-login-status');
  async function request(url,opts){const r=await fetch(url,{credentials:'same-origin',...opts});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'서버 연결 실패');return j}
+ let appStarted=false,appStarting=false,loginPending=false;
  async function start(options={}){
+  if(appStarted||appStarting)return;
+  appStarting=true;
+  try{
   const quick=options.quick===true;
   const result=quick?{role:sessionStorage.getItem('jwjmqc_login_role')||'viewer',data:{}}:await request('/api/kpi');
   if(!quick)sessionStorage.setItem('jwjmqc_login_role',result.role);
@@ -2409,7 +2474,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
    const css=document.createElement('style');css.textContent='[data-edit],[data-delete],#addBtn,#shipmentFile,#removeShipmentFile,#processFile,#processRemove,#vendorFile,#vendorClear{display:none!important}';document.head.appendChild(css);
   }
   for(let i=1;i<=2;i++){const src=document.getElementById('embedded-kpi-part-'+i).textContent;const sc=document.createElement('script');sc.textContent=src;document.body.appendChild(sc)}
-  {const enhancement=document.createElement('script');enhancement.textContent="(function(){\n const yearSelect=document.getElementById('yearFilter');\n if(!yearSelect||typeof totalsFor!=='function'||typeof renderQuantityCharts!=='function')return;\n const previously=Number(yearSelect.value);\n yearSelect.replaceChildren();\n for(let year=2050;year>=2026;year--)yearSelect.add(new Option(year+'년',String(year)));\n yearSelect.value=String(previously>=2026&&previously<=2050?previously:2026);\n const graphs=document.getElementById('returnQtyChart');\n const title=graphs?.parentElement?.querySelector('h3');\n if(title)title.textContent='월별 반품수량 (EA) · 수량 반품률 (PPM)';\n const wrapper=document.getElementById('customerPage');\n const section=document.createElement('section');section.className='card';section.id='customerAnnualSection';section.style.marginTop='20px';\n section.innerHTML='<div class=\"toolbar\" style=\"margin:0 0 12px;gap:12px;flex-wrap:wrap\"><h2 style=\"margin:0\">고객유출불량 연간 집계</h2><button type=\"button\" class=\"btn\" id=\"customerAnnualToggle\">연간 집계 보기</button></div><div id=\"customerAnnualContent\" hidden><p style=\"margin:0 0 12px;opacity:.8\">선택한 연도의 1~12월 출하·반품 실적 및 연간 합계 (등록된 월만 합산)</p><div class=\"tablewrap\" style=\"overflow-x:auto\"><table class=\"process-table\" style=\"width:100%;min-width:770px;text-align:right\"><thead><tr><th>월</th><th>출하수량 (EA)</th><th>반품수량 (EA)</th><th>수량 반품률 (PPM)</th><th>출하금액 (원)</th><th>반품금액 (원)</th><th>금액 반품률 (%)</th></tr></thead><tbody id=\"customerAnnualRows\"></tbody></table></div></div>';\n const charts=wrapper.querySelector('.grid2');charts.insertAdjacentElement('afterend',section);\n const style=document.createElement('style');style.textContent='#returnQtyChart.jw-ppm-chart{display:block!important;height:auto!important;min-height:245px!important;overflow-x:auto}#returnQtyChart.jw-ppm-chart svg{display:block;width:100%;min-width:550px;height:auto;max-height:300px}#customerAnnualSection .tablewrap td,#customerAnnualSection .tablewrap th{padding:9px 12px;white-space:nowrap}#customerAnnualSection .jw-total{font-weight:800;background:rgba(78,144,235,.12)}';document.head.appendChild(style);\n let open=false;\n document.getElementById('customerAnnualToggle').onclick=()=>{open=!open;document.getElementById('customerAnnualContent').hidden=!open;document.getElementById('customerAnnualToggle').textContent=open?'연간 집계 닫기':'연간 집계 보기';if(open)renderAnnual()};\n const fmt=n=>Math.round(n).toLocaleString('ko-KR');\n function monthly(){const year=yearSelect.value;return Array.from({length:12},(_,i)=>{const key=year+'-'+String(i+1).padStart(2,'0');const present=!!shipmentStore[key];const x=present?totalsFor(key)['합계']:null;return {month:i+1,present,shipmentQty:x?Math.abs(Number(x.shipmentQty)||0):0,returnQty:x?Math.abs(Number(x.returnQty)||0):0,shipment:x?Math.abs(Number(x.shipment)||0):0,returns:x?Math.abs(Number(x.returns)||0):0}})}\n function renderAnnual(){if(!open)return;const data=monthly(),total={shipmentQty:0,returnQty:0,shipment:0,returns:0};const rows=data.map(d=>{if(d.present)for(const k of Object.keys(total))total[k]+=d[k];const ppm=d.shipmentQty?fmt(d.returnQty/d.shipmentQty*1e6):'—',rate=d.shipment?(d.returns/d.shipment*100).toFixed(2)+'%':'—';return '<tr><td>'+d.month+'월'+(d.present?'':' (미등록)')+'</td><td>'+(d.present?fmt(d.shipmentQty):'—')+'</td><td>'+(d.present?fmt(d.returnQty):'—')+'</td><td>'+ppm+'</td><td>'+(d.present?fmt(d.shipment):'—')+'</td><td>'+(d.present?fmt(d.returns):'—')+'</td><td>'+rate+'</td></tr>'});rows.push('<tr class=\"jw-total\"><td>연간 합계</td><td>'+fmt(total.shipmentQty)+'</td><td>'+fmt(total.returnQty)+'</td><td>'+(total.shipmentQty?fmt(total.returnQty/total.shipmentQty*1e6):'—')+'</td><td>'+fmt(total.shipment)+'</td><td>'+fmt(total.returns)+'</td><td>'+(total.shipment?(total.returns/total.shipment*100).toFixed(2)+'%':'—')+'</td></tr>');document.getElementById('customerAnnualRows').innerHTML=rows.join('')}\n function renderPpmOnly(){\n  const host=document.getElementById('customerPpmChart');\n  if(!host)return;\n  const data=monthly(),W=800,H=298,L=68,R=22,T=72,B=41,pw=W-L-R,ph=H-T-B,base=T+ph;\n  const available=data.filter(d=>d.present&&d.shipmentQty>0).map(d=>({...d,ppm:d.returnQty/d.shipmentQty*1000000}));\n  if(!available.length){host.innerHTML='<div class=\"process-trend-empty\">월별 출하·반품 자료를 등록하면 PPM 추이가 표시됩니다.</div>';return;}\n  const max=Math.max(1,...available.map(d=>d.ppm))*1.18;\n  const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;\n  let parts=[`<svg class=\"kpi-precise-svg kpi-customer-svg\" viewBox=\"0 0 ${W} ${H}\" role=\"img\" aria-label=\"월별 수량 반품률 PPM 선형그래프\">`];\n  for(let k=0;k<=4;k++){\n   const yy=base-k*ph/4;\n   parts.push(`<line x1=\"${L}\" y1=\"${yy}\" x2=\"${W-R}\" y2=\"${yy}\" class=\"kpi-plot-line\"/><text x=\"${L-10}\" y=\"${yy+4}\" text-anchor=\"end\" class=\"kpi-axis-label\">${kpiChartAxis(max*k/4)}</text>`);\n  }\n  for(let m=1;m<=12;m++)parts.push(`<text x=\"${x(m)}\" y=\"${H-14}\" text-anchor=\"middle\" class=\"kpi-month-label\">${m}월</text>`);\n  // Missing monthly records break the line: never display an unregistered month as 0 PPM.\n  const points=available.map(d=>({m:d.month,x:x(d.month),y:y(d.ppm),ppm:d.ppm}));\n  for(let i=1;i<points.length;i++){\n   const a=points[i-1],b=points[i];\n   if(b.m===a.m+1)parts.push(`<line x1=\"${a.x}\" y1=\"${a.y}\" x2=\"${b.x}\" y2=\"${b.y}\" stroke=\"#8b6dcb\" stroke-width=\"3.3\" stroke-linecap=\"round\"/>`);\n  }\n  for(const p of points)parts.push(`<circle cx=\"${p.x}\" cy=\"${p.y}\" r=\"5\" fill=\"#8b6dcb\" stroke=\"#fff\" stroke-width=\"1.5\"><title>${p.m}월 ${kpiChartNumber(p.ppm)} PPM</title></circle>`);\n  const labels=points.map(p=>({x:p.x,y:p.y-14,text:kpiChartNumber(p.ppm),title:`${p.m}월 ${kpiChartNumber(p.ppm)} PPM`}));\n  for(const label of kpiSafeLabels(labels,[],24))parts.push(`<text x=\"${label.x}\" y=\"${Math.max(18,label.y)}\" class=\"kpi-exact-label\" text-anchor=\"middle\"><title>${label.title}</title>${label.text}</text>`);\n  parts.push('</svg>');\n  const totalShipment=available.reduce((sum,d)=>sum+d.shipmentQty,0);\n  const totalReturns=available.reduce((sum,d)=>sum+d.returnQty,0);\n  const totalPpm=totalShipment?kpiChartNumber(totalReturns/totalShipment*1000000):'—';\n  host.classList.add('kpi-precise-host');\n  host.innerHTML=`<div class=\"process-trend-body\">${parts.join('')}<div class=\"process-trend-meta\">${available.length}개월 등록 · 연간 종합 <b style=\"color:#17365d\">${totalPpm} PPM</b></div></div>`;\n }\n\n const original=window.renderQuantityCharts;\n window.renderQuantityCharts=function(){original();renderPpmOnly();renderAnnual()};\n window.renderQuantityCharts();\n yearSelect.dispatchEvent(new Event('change'));\n})();";document.body.appendChild(enhancement)}
+  {const enhancement=document.createElement('script');enhancement.textContent="(function(){\n const annualSections=[...document.querySelectorAll('#customerPage #customerAnnualSection')];\n if(annualSections.length){annualSections.slice(1).forEach(section=>section.remove());return;}\n const yearSelect=document.getElementById('yearFilter');\n if(!yearSelect||typeof totalsFor!=='function'||typeof renderQuantityCharts!=='function')return;\n const previously=Number(yearSelect.value);\n yearSelect.replaceChildren();\n for(let year=2050;year>=2026;year--)yearSelect.add(new Option(year+'년',String(year)));\n yearSelect.value=String(previously>=2026&&previously<=2050?previously:2026);\n const graphs=document.getElementById('returnQtyChart');\n const title=graphs?.parentElement?.querySelector('h3');\n if(title)title.textContent='월별 반품수량 (EA) · 수량 반품률 (PPM)';\n const wrapper=document.getElementById('customerPage');\n const section=document.createElement('section');section.className='card';section.id='customerAnnualSection';section.style.marginTop='20px';\n section.innerHTML='<div class=\"toolbar\" style=\"margin:0 0 12px;gap:12px;flex-wrap:wrap\"><h2 style=\"margin:0\">고객유출불량 연간 집계</h2><button type=\"button\" class=\"btn\" id=\"customerAnnualToggle\">연간 집계 보기</button></div><div id=\"customerAnnualContent\" hidden><p style=\"margin:0 0 12px;opacity:.8\">선택한 연도의 1~12월 출하·반품 실적 및 연간 합계 (등록된 월만 합산)</p><div class=\"tablewrap\" style=\"overflow-x:auto\"><table class=\"process-table\" style=\"width:100%;min-width:770px;text-align:right\"><thead><tr><th>월</th><th>출하수량 (EA)</th><th>반품수량 (EA)</th><th>수량 반품률 (PPM)</th><th>출하금액 (원)</th><th>반품금액 (원)</th><th>금액 반품률 (%)</th></tr></thead><tbody id=\"customerAnnualRows\"></tbody></table></div></div>';\n const charts=wrapper.querySelector('.grid2');charts.insertAdjacentElement('afterend',section);\n const style=document.createElement('style');style.textContent='#returnQtyChart.jw-ppm-chart{display:block!important;height:auto!important;min-height:245px!important;overflow-x:auto}#returnQtyChart.jw-ppm-chart svg{display:block;width:100%;min-width:550px;height:auto;max-height:300px}#customerAnnualSection .tablewrap td,#customerAnnualSection .tablewrap th{padding:9px 12px;white-space:nowrap}#customerAnnualSection .jw-total{font-weight:800;background:rgba(78,144,235,.12)}';document.head.appendChild(style);\n let open=false;\n document.getElementById('customerAnnualToggle').onclick=()=>{open=!open;document.getElementById('customerAnnualContent').hidden=!open;document.getElementById('customerAnnualToggle').textContent=open?'연간 집계 닫기':'연간 집계 보기';if(open)renderAnnual()};\n const fmt=n=>Math.round(n).toLocaleString('ko-KR');\n function monthly(){const year=yearSelect.value;return Array.from({length:12},(_,i)=>{const key=year+'-'+String(i+1).padStart(2,'0');const present=!!shipmentStore[key];const x=present?totalsFor(key)['합계']:null;return {month:i+1,present,shipmentQty:x?Math.abs(Number(x.shipmentQty)||0):0,returnQty:x?Math.abs(Number(x.returnQty)||0):0,shipment:x?Math.abs(Number(x.shipment)||0):0,returns:x?Math.abs(Number(x.returns)||0):0}})}\n function renderAnnual(){if(!open)return;const data=monthly(),total={shipmentQty:0,returnQty:0,shipment:0,returns:0};const rows=data.map(d=>{if(d.present)for(const k of Object.keys(total))total[k]+=d[k];const ppm=d.shipmentQty?fmt(d.returnQty/d.shipmentQty*1e6):'—',rate=d.shipment?(d.returns/d.shipment*100).toFixed(2)+'%':'—';return '<tr><td>'+d.month+'월'+(d.present?'':' (미등록)')+'</td><td>'+(d.present?fmt(d.shipmentQty):'—')+'</td><td>'+(d.present?fmt(d.returnQty):'—')+'</td><td>'+ppm+'</td><td>'+(d.present?fmt(d.shipment):'—')+'</td><td>'+(d.present?fmt(d.returns):'—')+'</td><td>'+rate+'</td></tr>'});rows.push('<tr class=\"jw-total\"><td>연간 합계</td><td>'+fmt(total.shipmentQty)+'</td><td>'+fmt(total.returnQty)+'</td><td>'+(total.shipmentQty?fmt(total.returnQty/total.shipmentQty*1e6):'—')+'</td><td>'+fmt(total.shipment)+'</td><td>'+fmt(total.returns)+'</td><td>'+(total.shipment?(total.returns/total.shipment*100).toFixed(2)+'%':'—')+'</td></tr>');document.getElementById('customerAnnualRows').innerHTML=rows.join('')}\n function renderPpmOnly(){\n  const host=document.getElementById('customerPpmChart');\n  if(!host)return;\n  const data=monthly(),W=800,H=298,L=68,R=22,T=72,B=41,pw=W-L-R,ph=H-T-B,base=T+ph;\n  const available=data.filter(d=>d.present&&d.shipmentQty>0).map(d=>({...d,ppm:d.returnQty/d.shipmentQty*1000000}));\n  if(!available.length){host.innerHTML='<div class=\"process-trend-empty\">월별 출하·반품 자료를 등록하면 PPM 추이가 표시됩니다.</div>';return;}\n  const max=Math.max(1,...available.map(d=>d.ppm))*1.18;\n  const x=m=>L+(m-.5)*pw/12,y=v=>base-v/max*ph;\n  let parts=[`<svg class=\"kpi-precise-svg kpi-customer-svg\" viewBox=\"0 0 ${W} ${H}\" role=\"img\" aria-label=\"월별 수량 반품률 PPM 선형그래프\">`];\n  for(let k=0;k<=4;k++){\n   const yy=base-k*ph/4;\n   parts.push(`<line x1=\"${L}\" y1=\"${yy}\" x2=\"${W-R}\" y2=\"${yy}\" class=\"kpi-plot-line\"/><text x=\"${L-10}\" y=\"${yy+4}\" text-anchor=\"end\" class=\"kpi-axis-label\">${kpiChartAxis(max*k/4)}</text>`);\n  }\n  for(let m=1;m<=12;m++)parts.push(`<text x=\"${x(m)}\" y=\"${H-14}\" text-anchor=\"middle\" class=\"kpi-month-label\">${m}월</text>`);\n  // Missing monthly records break the line: never display an unregistered month as 0 PPM.\n  const points=available.map(d=>({m:d.month,x:x(d.month),y:y(d.ppm),ppm:d.ppm}));\n  for(let i=1;i<points.length;i++){\n   const a=points[i-1],b=points[i];\n   if(b.m===a.m+1)parts.push(`<line x1=\"${a.x}\" y1=\"${a.y}\" x2=\"${b.x}\" y2=\"${b.y}\" stroke=\"#8b6dcb\" stroke-width=\"3.3\" stroke-linecap=\"round\"/>`);\n  }\n  for(const p of points)parts.push(`<circle cx=\"${p.x}\" cy=\"${p.y}\" r=\"5\" fill=\"#8b6dcb\" stroke=\"#fff\" stroke-width=\"1.5\"><title>${p.m}월 ${kpiChartNumber(p.ppm)} PPM</title></circle>`);\n  const labels=points.map(p=>({x:p.x,y:p.y-14,text:kpiChartNumber(p.ppm),title:`${p.m}월 ${kpiChartNumber(p.ppm)} PPM`}));\n  for(const label of kpiSafeLabels(labels,[],24))parts.push(`<text x=\"${label.x}\" y=\"${Math.max(18,label.y)}\" class=\"kpi-exact-label\" text-anchor=\"middle\"><title>${label.title}</title>${label.text}</text>`);\n  parts.push('</svg>');\n  const totalShipment=available.reduce((sum,d)=>sum+d.shipmentQty,0);\n  const totalReturns=available.reduce((sum,d)=>sum+d.returnQty,0);\n  const totalPpm=totalShipment?kpiChartNumber(totalReturns/totalShipment*1000000):'—';\n  host.classList.add('kpi-precise-host');\n  host.innerHTML=`<div class=\"process-trend-body\">${parts.join('')}<div class=\"process-trend-meta\">${available.length}개월 등록 · 연간 종합 <b style=\"color:#17365d\">${totalPpm} PPM</b></div></div>`;\n }\n\n const original=window.renderQuantityCharts;\n window.renderQuantityCharts=function(){original();renderPpmOnly();renderAnnual()};\n window.renderQuantityCharts();\n yearSelect.dispatchEvent(new Event('change'));\n})();";document.body.appendChild(enhancement)}
   {const partial=document.getElementById('embedded-kpi-part-quality');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
   {const partial=document.getElementById('embedded-kpi-part-loss');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
   {const partial=document.getElementById('embedded-kpi-part-internal-quality');if(partial){const sc=document.createElement('script');sc.textContent=partial.textContent;document.body.appendChild(sc)}}
@@ -2423,6 +2488,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
    if(['customer','process','vendor','quality','loss','internalQuality','dashboard'].includes(page)&&typeof showPage==='function')showPage(page);
   }
   document.documentElement.classList.add('jwjmqc-app-loaded');
+  appStarted=true;
   if(quick){
    // 네트워크는 화면을 가리지 않고 뒤에서 검증한다. 검증 전 수정은 잠근다.
    request('/api/kpi').then(server=>{
@@ -2464,6 +2530,7 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
     if(p){p.textContent='서버 연결을 확인할 수 없어 조회만 가능합니다. 새로고침 후 다시 시도해 주세요.';p.hidden=false;}
    });
   }
+  }finally{appStarting=false;}
  }
  const loginFlag='jwjmqc_login_this_page';
  const isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
@@ -2474,7 +2541,14 @@ $v('vendorYear').addEventListener('change',e=>{selectedVendorYear=e.target.value
   const page=btn.id==='topHome'?'dashboard':btn.id==='topKpi'?'customer':btn.dataset.page;
   if(['dashboard','customer','process','vendor','quality','loss','internalQuality'].includes(page))sessionStorage.setItem('jwjmqc_open_page',page);
  },true);
- document.getElementById('kpi-login').addEventListener('submit',async e=>{e.preventDefault();status.textContent='연결 중...';try{await request('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('kpi-pin').value})});await start();sessionStorage.setItem(loginFlag,'1')}catch(err){status.textContent=err.message}});
+ document.getElementById('kpi-login').addEventListener('submit',async e=>{
+  e.preventDefault();if(loginPending||appStarted||appStarting)return;
+  loginPending=true;const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+  status.textContent='연결 중...';
+  try{await request('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('kpi-pin').value})});await start();if(appStarted)sessionStorage.setItem(loginFlag,'1')}
+  catch(err){status.textContent=err.message}
+  finally{loginPending=false;button.disabled=appStarted;}
+ });
  if(isReload&&sessionStorage.getItem(loginFlag)==='1'){try{await start({quick:true})}catch(e){sessionStorage.removeItem(loginFlag);document.documentElement.classList.remove('kpi-reload-session');status.textContent='비밀번호를 입력해 주세요.'}}
 })();
 </script>
